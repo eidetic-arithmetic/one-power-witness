@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,amsthm}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\title{Five and six powers at one scale\\
+\large Successive substitutions with a common list of small differences}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For signs of rational linear expressions on two power grids,
+an irrational relative ratio can be moved to a rational one
+as long as a finite collection of systems uses at most six
+powers apiece. Every simultaneous sign vector at the new point
+occurs at the original point. A vanishing row retains the
+exact formal coefficients contributed by its slots. The proof
+freezes successively smaller powers until all remaining
+arguments are below one cutoff. We choose the cutoffs by
+nested empty bands before solving a single linear problem
+for all the resulting small differences. This is a local
+theorem at a single scale, with no claim that arbitrary
+systems at different scales can be realized together.
+\end{abstract}
+
+\section{All integer shifts}\label{s:main}
+Fix independent integer bases $a,b>1$ and write
+\[
+       P_a(h;r)=a^h,\qquad P_b(h;r)=r b^h,
+                    \quad r>0,\ h\in\Z .
+\]
+Here independence means multiplicative independence.
+Take $t\in\R^n$ such that $1,r,t_1,\ldots,t_n$ are
+linearly independent over $\Q$. A system consists of
+finitely many rows
+\begin{equation}\label{eq:original}
+        T(1,r,t)+\sum_{j=1}^l c_j P_{g_j}(h_j;r),
+       \qquad g_j\in\{a,b\},\quad l\le6 ,
+\end{equation}
+where $T$ is rational linear and the $c_j$ rational.
+The bases and the choice of shifts are common to
+all rows of the system. Each row has a \emph{formal pair},
+the coefficients on $1,r$ from its slot sum only.
+
+\begin{theorem}\label{t:main}
+For any finite collection of such systems, arbitrarily
+close to $(r,t)$ there is a point $(r^*,t^*)$ with
+positive rational $r^*$ for which every simultaneous
+sign vector of each system occurs at $(r,t)$. For
+a zero row the new shifts and their match both give
+identities in the formal coordinates $1,r,t$, with the
+same formal pair. In particular a row vanishes at given
+shifts at the new point if and only if it vanishes at
+those very shifts at the old point. One can require
+$r^*$ to avoid any fixed finite list of families
+of centers from \cite[Section~1]{Centers}.
+\end{theorem}
+
+This extends the local result of
+\cite[Lemma~2.1]{Four}. We first prove a statement for
+up to four remaining slots with arbitrary lower shifts.
+The input in \cite{Transport} concerns homogeneous sign
+conditions on small thresholds. It will be applied after
+substitutions have created all small thresholds that can
+occur in a single decision about the remaining slots.
+
+\section{Four slots with bounded upper shifts}\label{s:window}
+Let $N\to\infty$, $L=\log N$, $E\ge1$ with $E L^j=o(N)$
+for each fixed $j$. Suppose for some fixed $g\ge1$ and
+every fixed $j$ the following holds eventually for
+rational $A,B$ of logarithmic heights at most $w$,
+$1\le w\le E L^j$:
+\begin{equation}\label{eq:sep}
+             |A+B r|\ge\exp(-C_j w L^g)
+                                \quad\text{if } A+B r\ne0 .
+\end{equation}
+Height is the larger of the absolute numerator and
+positive denominator in lowest terms. Allow at each $N$
+any finite collection of tests on four slots with
+rows
+\begin{equation}\label{eq:row}
+ U_i+\sum_{\nu=1}^4\gamma_{i\nu}P_{g_\nu}(h_\nu;r),
+ \qquad U_i=u_i\cdot t+A_i+B_i r,\qquad h_\nu\le H_\nu .
+\end{equation}
+Use fixed finite rational lists $\U,\G$ for $u_i,\gamma_{i\nu}$
+respectively, including zero. The rational coefficients
+$A_i,B_i$ have logarithmic heights $O(E)$, and the
+integer bounds satisfy $|H_\nu|=O(E)$, uniformly.
+One may pad with unused slots. Let $\cD$ be the set of
+all positive cancellation centers for reduced mixed sums
+of up to four slots with coefficients in $\G$, including
+truncations as in \cite[Section~1]{Centers}.
+
+\begin{theorem}[Comparison in a window]\label{t:window}
+For all sufficiently large $N$ there are bounded $t^*$
+and $\eps_N=\exp(-o(N))$ such that whenever
+\[
+             |r'-r|+\|t'-t^*\|<\eps_N,\qquad r'\notin\cD ,
+\]
+every simultaneous sign vector at $(r',t')$ of any
+test occurs at $(r,t)$, respecting its upper bounds.
+A zero has the identity and formal-pair properties
+of Theorem~\ref{t:main}.
+\end{theorem}
+
+\subsection{Successive cuts}\label{s:cuts}
+Put $M=|\U|$, choose a fixed integer $p>4g+20$ and let
+\[
+           w_j=E L^{pj}\quad(j\ge0),\qquad
+           b_0=0,\quad b_l=(M+1)(1+b_{l-1}) .
+\]
+Use indices only through $b_4+1$. In any collection
+of expressions $u\cdot t+A+B r$ with $u\in\U$ and
+coefficient heights of logarithm $O(w_j)$ there
+are at most $M$ distinct nonzero expressions of
+magnitude below $\exp(-w_{j+1})$. Indeed two with
+the same $u$ have a difference of the type in
+\eqref{eq:sep} with logarithmic heights $O(w_j)$.
+This difference must vanish. Independence gives
+formal equality, and the same argument excludes
+$u=0$ among the small nonzero expressions.
+
+Let $\mathcal E_1$ consist of all $U_i$. We will
+choose indices $0=j_0<j_1<\dots<j_4\le b_4$ and
+cutoffs $D_l=\lceil20w_{j_l}\rceil$. At step $l$
+adjoin to $\mathcal E_l$ all expressions after
+substituting the first $l$ slots in \emph{any} order
+at allowed shifts, each of the $l$ substitutions
+having shift $\ge-D_v$ at its own step $v=1,\ldots,l$.
+Call the enlarged list $\mathcal E_{l+1}$. These are
+finite lists since every shift is bounded above.
+The choices will ensure, with $W=w_{j_4}$,
+\begin{equation}\label{eq:cuts}
+ \text{for }U\in\mathcal E_l,\ 1\le l\le4,\ U\ne0,
+ \qquad
+ |U|\ge \exp(-w_{j_l})
+       \quad\text{or}\quad |U|<\exp(-W L^p).
+\end{equation}
+
+To see this, at step $l$ the current list has
+logarithmic heights $O(w_{j_{l-1}})$. Try the $M+1$
+indices
+\[
+             j=j_{l-1}+1+i(1+b_{4-l}),
+                              \qquad 0\le i\le M .
+\]
+Their disjoint bands
+\[
+          [\exp(-w_{j+b_{4-l}+1}),\exp(-w_j))
+\]
+cannot all contain nonzero magnitudes by the observation.
+Take $j_l$ at an empty band. The recursive budget gives
+$j_l+b_{4-l}\le j_{l-1}+b_{5-l}$, so every later index
+through $j_4$ remains at most $j_l+b_{4-l}$.
+This proves \eqref{eq:cuts}. Call the two sides large
+and small. The list $y$ of all distinct small expressions
+in $\mathcal E_4$ has at most $M$ entries indexed by
+distinct nonzero $u$, again by the observation. It
+includes every small entry of every earlier list.
+
+\subsection{A single projection}\label{s:projection}
+Keep $(r,t)$ in a fixed open rational box with ratio
+bounded away from zero. Impose these conditions, first
+at the old point.
+\begin{enumerate}
+\item For all large expressions in each $\mathcal E_l$,
+$1\le l\le4$, keep the strict sign with magnitude
+$>2^{-4\lceil w_{j_l}\rceil}$.
+\item Keep all nonzero signs in $\mathcal E_5$ strictly,
+including the fully substituted expressions.
+Zeros are identities by independence.
+\item For each small entry keep its sign strictly
+and impose its defining equation
+$y_u=u\cdot t+A_u+B_u r$.
+\end{enumerate}
+Introduce a common slack $\lambda>0$, writing each
+strict inequality $b>0$ as $b\ge\lambda$, leaving
+equations exact. Eliminate $t$ by Fourier--Motzkin
+elimination. As in \cite[Section~4]{Window}, the
+conditions for a lift have the form
+\begin{equation}\label{eq:project}
+              v\cdot y+A+B r\ \ge\ c\lambda .
+\end{equation}
+Here $c\ge0$, $v,c$ come from fixed finite lists,
+and $A,B$ have logarithmic heights $O(W)$.
+Indeed the columns of $1,r$ alone have varying
+coefficients initially, apart from choices from
+fixed finite sets. The multipliers in each elimination
+step come only from the eliminated column, the number
+of steps is fixed, and each combined row uses two
+earlier rows. The number of input rows is immaterial.
+
+By \eqref{eq:sep}, a nonzero offset $A+B r$ in
+\eqref{eq:project} has magnitude at least
+$\exp(-C W L^g)$, and must be positive since the
+original system works with some positive slack and
+$\|y\|=O(\exp(-W L^p))$. The other offsets have
+$A=B=0$. Keep for them the homogeneous requirements
+\begin{equation}\label{eq:hom}
+            v\cdot y>0\ \ (c>0),\qquad
+            v\cdot y\ge0\ \ (c=0).
+\end{equation}
+
+\subsection{A common matching of the remaining slots}
+\begin{proof}[Proof of Theorem~\ref{t:window}]
+For a nonempty small list, record the following diagram.
+Keep \eqref{eq:hom} and the signs of the coordinates
+of $y$. For every ordered assignment of four bases
+record as allowed exactly the simultaneous vectors
+of all rows
+\[
+         y_u+\sum_{\nu=1}^4\gamma_\nu P_\nu,
+                \qquad \sum_{\nu=1}^4\gamma_\nu P_\nu
+                       \qquad(\gamma_\nu\in\G)
+\]
+on the old grids at cap
+\[
+                     H=\min(a^{-D_4-1},r b^{-D_4-1}).
+\]
+All nonpure rows are strict even with omissions because
+the coefficient $u$ on $t$ is nonzero. We have
+$H/\|y\|\to\infty$ by \eqref{eq:cuts}. Only finitely
+many diagrams occur. For each recurring infinitely
+often use \cite[Theorem~1.1]{Transport}, then
+\cite[Theorem~1.2]{Transport} with $m=4$ and parameter
+$W$. Its separation hypothesis follows from
+\eqref{eq:sep} since $W=E L^{pj_4}$ and $j_4$ comes
+from a fixed finite set. We get $y'$ with
+\begin{equation}\label{eq:move}
+       \|y'\|=O(a^{-s}),\qquad
+                  W L^{g+4}\le s\le2W L^{4g+9},
+\end{equation}
+satisfying the homogeneous requirements, with strict
+margins $\gg a^{-s}$. Every simultaneous vector at
+cap one belongs to the record. This membership
+persists under $o(a^{-s})$ changes of $y'$ and $r$,
+keeping the new ratio outside $\cD$.
+
+The projected rows \eqref{eq:project} hold at $y',r$
+with $\lambda=a^{-2s}$. Positive offsets dominate
+both $\|y'\|$ and $\lambda$ by \eqref{eq:move}.
+Zero offsets use \eqref{eq:hom} and the strict margins.
+If the list was empty take $s=\lceil W L^{g+4}\rceil$
+and apply the same argument directly. Lift to $t^*$
+in the prescribed box. With $\eps_N=a^{-4s}=\exp(-o(N))$,
+changes in all finite comparisons are at most
+$\exp(O(W))a^{-4s}=o(a^{-2s})$. In particular all
+strict signs and imposed lower bounds persist.
+The small entries move by the values of their actual
+defining expressions, hence by $o(a^{-s})$, as required
+for membership in the record. No exact homogeneous
+condition on the small list is used after the perturbation.
+
+Take a new tuple of shifts for one test and order its
+slots by nonincreasing shift. At step $l$ keep the
+shift fixed and substitute it if it is $\ge-D_l$.
+If all four steps pass we have a comparison in
+$\mathcal E_5$ at the same shifts. Otherwise stop
+at the first failure. The expressions remaining
+before the unspecialized slots are added belong
+to $\mathcal E_l$, and all remaining shifts are
+below $-D_l$. Every large expression dominates
+these terms, as $O(2^{-D_l})$ is smaller than its
+imposed lower bound. For every small expression
+and every identity use the relevant portion of the
+common record, taking unused coefficients zero.
+The new powers are below one. A single old tuple
+from the record therefore gives the same signs
+for all these rows. Every one of its shifts lies
+below $-D_4$, so respects the old upper bounds
+and still leaves every large sign unaffected.
+If the entire small list was empty, match the pure
+sums directly by preserving within-base exponent
+differences and using arbitrarily negative shifts
+on the old grids. Zeros are separate by base since
+$r'\notin\cD$. The strict signs impose one open
+condition on the relative ratio met by density of
+the irrational rotation.
+
+Any zero in the fully substituted case is a formal
+identity. In a stopped comparison a zero requires
+an identity in the partially substituted expression
+and separate same-base cancellations among the
+remaining terms, at both the old and new choices.
+In all cases the formal pair is unchanged.
+\end{proof}
+
+\section{Removing all shift bounds}\label{s:all}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Include the center lists of all sums of slot terms and
+their sublists, the exceptional families of the preceding
+section for all needed coefficient lists, and any fixed
+additional families. Take a common bound $m\ge6$ on the
+number of terms in their definitions. By
+\cite[Theorem~2.1]{Centers}, there are arbitrarily large
+$N$ with $D=\lfloor N/2\rfloor$, $E\ge1$ fixed or tending
+to infinity, $E(\log N)^j=o(N)$ for each fixed $j$, and
+\[
+  \operatorname{dist}(r,\cc_d)>a^{-d/2}\quad(E<d\le D).
+\]
+At $E\to\infty$ we have \eqref{eq:sep} with $g=m-1$,
+also with $E\log N$ in place of $E$.
+That theorem gives rational $r^*$ avoiding every
+center and satisfying
+\begin{equation}\label{eq:purge}
+ |r^*-r|<a^{-2D/3},\qquad
+ \operatorname{dist}(r^*,\cc_d)>a^{D/5-d}\quad(d>D).
+\end{equation}
+
+If $E\to\infty$, treat every subset of the slots of
+each system, omitting the rest. Freeze up to two slots
+in that subset at arbitrary shifts of absolute value
+at most $\lceil E\log N\rceil$, whenever this leaves
+at most four slots. Give the others the same upper
+bound, without any lower bound. The frozen slots change
+only the two coefficients on $1,r$ and give logarithmic
+heights $O(E\log N)$. Apply Theorem~\ref{t:window} with
+$E\log N$ as its budget. Its radius contains the ratio
+chosen in \eqref{eq:purge}. All these tests thus have
+simultaneous matching, retaining the frozen shifts and
+the full formal pair in a zero row. We may take
+$t^*\to t$ by using successively smaller fixed rational
+boxes in the proof of Theorem~\ref{t:window} and taking
+a diagonal sequence. For fixed $E$ set $t^*=t$.
+
+Suppose infinitely many of the chosen points fail.
+Take failing tuples for one system and pass to a
+subsequence on which each log slot magnitude divided
+by $E$ stays bounded, tends to positive infinity or
+tends to negative infinity. Call slots of the second
+kind high. For every row, the sum of its high terms
+vanishes separately by base or has magnitude exceeding
+$\exp(C E)$ eventually for every fixed $C$. Indeed
+after deleting zero subsums only a mixed cancellation
+can cause trouble, and its largest surviving $a$-depth
+$d$ has $d/E\to\infty$. At $d\le D$ the change
+\eqref{eq:purge} leaves magnitude $\gg a^{d/2}$ by
+the center comparison of \cite[Section~1]{Centers}.
+At $d>D$ it gives magnitude $\gg a^{D/5}$. This
+proves the assertion, passing to subsequences for
+the deletion patterns. Thus any surviving high sum
+decides its row.
+
+First match the system with all high slots omitted.
+If $E\to\infty$ and at least two remaining log magnitudes
+are $O(E)$ in absolute value, freeze two such slots.
+The preceding tests apply, since all remaining shifts
+are bounded above by $O(E)$ and those two have absolute
+size $O(E)$. In every other case, at most one remaining
+slot may tend to infinity, and if it does, all others
+tend to zero. Indeed for fixed $E$ all remaining powers
+are bounded, and in the other case at most one has
+logarithm $O(E)$ in magnitude. Pass to subsequences
+so bounded powers have fixed shifts or tend to zero.
+Omit any single growing slot temporarily and restore
+it afterwards by dominance, choosing its old shift
+as large as needed.
+
+Keep all the fixed shifts. A comparison using only
+these and the threshold either has nonzero limit,
+or vanishes identically at both points by independence
+of the old coordinates. In the latter rows the signs
+of the vanishing slots can be reproduced together,
+with all zeros separate by base by \eqref{eq:purge}.
+Keep the within-base exponent differences and translate
+each group arbitrarily far down, meeting the strict
+relative-ratio conditions by density. The nonzero
+limits in the other rows retain their signs.
+Any zero has unchanged formal pair.
+
+Finally reproduce all high sums, preserving within-base
+exponent differences and translating each base group
+arbitrarily far up on the old grids. Use a compact
+subinterval in the open interval specified by their
+strict signs so that every nonzero sum dominates the
+already matched terms. Zeros here are again separate
+by base and add the zero formal pair. With a single
+base one common translation suffices. This gives a
+simultaneous match, a contradiction. Every old formal
+identity persists at the same shifts at the new point,
+which also proves the last assertion about zeros.
+\end{proof}
+
+\paragraph{Finite check.}
+The companion \path{check_five_window.py} uses four free
+slots after substitution, with cutoffs $6,15,29,48$ and
+fifteen shifts per slot. At successive substitutions
+the thresholds $1+y$, $1+r3^{-8}+y$ and
+$1+r3^{-8}+2^{-17}+y$ can all expose $y$.
+The ratio changes from $(4/5)3^{665}2^{-1054}$ to
+$4/5$ and $y$ is multiplied by $2^{1054}$.
+The test matches all sixteen signs on each of
+$50{,}625$ tuples. For zero through three shifts
+frozen before stopping, respectively
+$15{,}836$, $6{,}900$, $6{,}075$ and $4{,}914$
+tuples require changing an index. All $6{,}183$
+fully frozen tuples retain their signs. This tests
+simultaneous matching on rational examples only.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Four} \emph{Five is the first undecidable universal
+block}, companion manuscript \path{four-challenges.tex}.
+\bibitem{Centers} \emph{Four summands and the placement of power
+scales}, companion manuscript \path{four-centers.tex}.
+\bibitem{Transport} \emph{Transport of three and four powers},
+companion manuscript \path{three-transport.tex}.
+\bibitem{Window} \emph{Two powers inside a window of comparisons},
+companion manuscript \path{four-window.tex}.
+\end{thebibliography}
+\end{document}

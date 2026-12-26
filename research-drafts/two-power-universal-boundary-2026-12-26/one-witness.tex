@@ -1,0 +1,547 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\spn}{\operatorname{span}_{\Q}}
+\newcommand{\scal}{\operatorname{sc}}
+\newcommand{\below}{\prec}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\emergencystretch}{1em}
+\title{How many powers have to be small?\\
+\large Five universal integers against one power, and unrestricted tests at the top scale}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In ordered addition with predicates for the powers of two independent
+integer bases, five universal integers after an arbitrary existential
+block give recursively enumerable completeness. Against a single
+existential power we prove decision, including infinitude. More
+generally a universal clause may use any number of powers at least a
+fixed fraction of the largest outer power in addition to four free
+powers. Five free powers are possible when the thresholds only see
+the largest scale, subject to a condition on the extra slots.
+The main local input allows simultaneous comparisons of arbitrarily
+many powers at an irrational ratio. At a scale with no independent
+threshold coordinates, a large gap between exceptional approximations
+controls every such comparison, including all negative shifts.
+\end{abstract}
+
+\section{An asymmetric boundary}
+
+Let $a,b$ be integers greater than one and
+$\pp_c=\{c^n:n\in\N\}$ with $0\in\N$. The language on the integers
+or on the naturals consists of order, addition, integer constants,
+fixed congruences and unary predicates $\pp_a,\pp_b$.
+\begin{theorem}\label{t:one}
+The truth of
+\[
+               \exists X\in\pp_c\quad\forall y\quad \varphi(X,y)
+\]
+is decidable for $c=a$ or $b$, quantifier-free $\varphi$, and
+a tuple $y$ of at most five ordinary variables. With any number of
+ordinary variables in $y$, it suffices that the coefficient rows
+on $y$ of the positive power tests in each conjunctive alternative
+of $\neg\varphi$ have rank at most five. One can decide infinitude
+of the solution set of $X$ and list it if finite. The decision
+conclusion also holds for the dual prefix.
+\end{theorem}
+
+By contrast, five existential powers and five universal powers
+already give recursively enumerable completeness for multiplicatively
+independent bases, even with all later variables bounded by the first
+\cite{Five}. To see which feature makes the difference, consider a
+tuple $x$ of existential powers in prescribed bases, one of them
+designated $X$, and require $x_i\le X$. Allow arbitrary linear
+outer tests on $x$. In a clause consider finitely many simultaneous
+signs of
+\begin{equation}\label{e:rows}
+              T(x)+\sum_j c_j P_j,
+\end{equation}
+where $T$ is rational affine, the $c_j$ are rational and the
+$P_j$ vary independently over powers in prescribed bases. Require
+an arbitrary Boolean condition on these signs. The clause may
+contain \emph{large slots} $P_j$ guarded by $P_j\ge\epsilon X$
+for a fixed positive rational $\epsilon$. This means that the
+requirement applies to every tuple meeting all the guards.
+The other slots are free. The number of large slots is unrestricted.
+
+\begin{theorem}\label{t:outer}
+One can decide existence and infinitude, and list every finite
+outer solution set, if each clause takes one of the following forms.
+\begin{enumerate}
+\item At most four free slots. All thresholds and large slots are
+allowed.
+\item At most five free slots and no large slots. Each threshold
+is constant or has $|T(x)|\ge\epsilon X$ on the allowed outer
+tuples.
+\item At most five free slots. The large slots and $X$ have the
+same base, and all thresholds in this clause are rational affine
+functions of $X$ alone.
+\end{enumerate}
+The positive rational bounds can vary. The clauses of all three
+types may be combined, with the same existential tuple.
+\end{theorem}
+
+In type 2 one can require the lower bounds as outer tests.
+For example, all nonconstant thresholds may individually be
+comparable to $X$ while their differences are arbitrarily small.
+For the first type, it would be insufficient simply to expand
+each large slot as a finite list of shifts, since the ratio
+$P_j/X$ has no upper bound. In the third type the common base
+prevents the large slots by themselves from revealing a smaller
+growing threshold.
+
+When the bases are dependent all assertions follow by automatic
+presentations in a common base, with canonical digit expansions.
+Assume independence from now on.
+
+\begin{proof}[Reduction of Theorem~\ref{t:one} to Theorem~\ref{t:outer}]
+Apply the violation reduction of \cite[Section 2]{Two} with the
+rank bound five. To recall the slot count, choose a basis of
+the positive power rows in the variables $y$ and name only those
+powers. The other positive tests then use affine expressions in
+$X$ and the named powers. On each choice of the nearly tight
+inequality rows, fix their bounded slacks. A common integral
+direction preserving these rows, residues and basis equations
+can avoid all moving negative power tests by a bounded walk.
+Indeed a moving test excludes only $O(\log(2+N))$ positions
+among $N$ successive points uniformly in the offset. Choose
+$N$ first for each row subset, then a common slack cutoff
+exceeding every variation in such a walk. The tests constant
+in the remaining directions depend just on the named parameters.
+Presburger elimination removes the linear variables.
+
+There is no outer integer to replace by a cut. In particular
+no new outer power is needed. Membership on affine expressions
+in the powers reduces to linear comparisons by the pure powers
+lemma \cite[Lemma 1.3]{Two}, by projecting out the extra power
+in an equality. For fixed moduli split each sequence of powers
+into a finite prefix and eventual residue progressions with a
+common step per base. After rescaling by fixed constants and
+changing to fixed powers of the bases, the single outer value
+is constant or a fixed multiple of one power $X$. In the latter
+case all clauses have type 3 without large slots. Constant
+choices are tested by existential decision for a violation
+\cite{KLNOW}. The finite disjunction and rescaling preserve
+the assertions on solution sets. Apply negation for the dual.
+\end{proof}
+
+\section{An arbitrary number of simultaneous comparisons}
+
+Work at a positive irrational ratio $r$ on the two grids
+$a^\Z$, $r b^\Z$, allowing all integer shifts. Consider a
+finite collection of systems, each with rows
+\begin{equation}\label{e:local}
+                 A+B r+\sum_{i=1}^k c_i P_i
+\end{equation}
+with rational coefficients. Each slot $P_i$ has a specified
+grid. There is no universal bound on $k$. Fixing all shifts
+gives a rational pair, the coefficients of $1,r$ after collecting
+the two groups. The absence of any further real coordinates
+is the hypothesis that permits arbitrary arity.
+
+\begin{lemma}\label{l:top}
+There are positive rationals $r^*$ arbitrarily close to $r$
+such that every sign vector of every system at $r^*$ occurs
+at $r$. In a vanishing row the rational pair is zero at both
+choices of shifts. In particular whether a row vanishes at
+any \emph{specified} shifts is unchanged. The ratio $r^*$
+can avoid any further fixed finite list of families of centers
+as in \cite[Section 1]{Centers}.
+\end{lemma}
+\begin{proof}
+Use the center lists of \cite{Centers} for all sublists of the
+summands of a row, including the terms $A,B r$ as powers at
+shift zero. Include all truncations and any additional families.
+Take the arity bound $m$ large enough for all lists and at least
+two. Write $R=m-2$. We recall the two facts used below.
+
+After removing all same-base zero subsums, each remaining base
+group is comparable in absolute value to its largest power,
+uniformly in the shifts. A reduced mixed sum can be small
+relative to its largest power only if both leading powers are
+comparable. In that case its magnitude equals, up to fixed
+positive factors, $a^d$ times the distance of the ratio from
+the cancellation center at depth $d$, with $a^d$ the largest
+remaining $a$-power. These facts follow by dividing each group
+by its largest power and using the single-base bound
+\cite[Section 1]{Centers}.
+
+By \cite[Theorem 2.1]{Centers} there are $N\to\infty$,
+$D=\lfloor N/2\rfloor$ and $E\ge1$ with $E$ fixed or tending
+to infinity, $E\log^j N=o(N)$ for every fixed $j$. At depths
+$E<d\le D$ the distance of $r$ to every listed center exceeds
+$a^{-d/2}$. Choose $r^*=r^*(N)$ there with
+\begin{equation}\label{e:avoid}
+ |r^*-r|<a^{-2D/3}, \quad r^*\text{ unequal to every center},
+ \quad |r^*-\rho|>a^{D/5-d}\quad(d>D)
+\end{equation}
+for every listed center $\rho$ at the indicated depths.
+If $E\to\infty$, for rational $U,V$ of logarithmic heights
+at most $w$ with $1\le w\le E\log^j N$ one further has
+\begin{equation}\label{e:sep}
+            |U+Vr|\ge\exp(-C_j w\log^{R+1}N)
+                       \qquad ((U,V)\ne(0,0)).
+\end{equation}
+
+Zeros at specified shifts already have the required property
+by avoidance and irrationality. Suppose along an infinite
+subsequence one system has a tuple at each $r^*$ whose signs
+cannot be matched. Pass to a subsequence on which the logarithm
+of each slot value divided by $E$ is bounded or tends to one
+of the two infinities. Call slots tending to positive infinity
+in this normalization high. Each nonzero row sum on the high
+slots alone eventually dominates $\exp(C E)$ for every fixed
+$C$. Indeed delete same-base zero subsums. For a possible mixed
+cancellation the remaining leading depth has $d/E\to\infty$.
+At $d\le D$ we have magnitude $\gg a^{d/2}$ by the distance
+bound and \eqref{e:avoid}, and at $d>D$ magnitude
+$\gg a^{D/5}$. In the other cases the single-base bound
+or dominance suffices.
+
+First ignore the high slots. When $E$ is fixed, pass to a
+subsequence so all remaining shifts are fixed or tend to
+$-\infty$. Keep the fixed shifts. For any row, their sum with
+the threshold has a nonzero limiting value, or both collected
+coefficients vanish by irrationality. In the first case the
+sign is decided at both ratios. In the second the row is
+decided by the slots tending to zero, termed small below.
+
+Suppose now $E\to\infty$. Separate the finitely many negative
+shifts by the cutoffs
+\[
+             L_j=E(\log N)^{1+(R+3)j},\qquad
+                         0\le j\le k+1 .
+\]
+One of the $k+1$ intervals $(L_j,L_{j+1}]$ contains no
+absolute value of a negative shift. Keep all non-high shifts
+of absolute value at most $L_j$. This includes all the
+remaining nonnegative shifts for large $N$. Call the others
+small. Each sum of kept terms with its threshold has collected
+coefficients of logarithmic height $O(L_j)$, since the number
+of terms is fixed. Unless both coefficients vanish, its
+magnitude at $r$ is at least
+\[
+                          \exp(-O(L_j\log^{R+1}N))
+\]
+by \eqref{e:sep}, using one larger log exponent to absorb the
+implicit height constant. The change from $r$ to $r^*$ costs
+at most $\exp(O(L_j))a^{-2D/3}$. This is negligible, as is
+the total of all small slots, $O(2^{-L_{j+1}})$. Thus in
+both cases each row on the non-high slots has either a
+deciding kept part or a formally zero kept part.
+
+At each sufficiently late index, restore the small slots at
+the old ratio $r$, translating all exponents from each base
+by one common integer for that base. Preserve the signs of
+all sums on the small slots alone. Indeed each zero sum is a
+separate cancellation in each base by \eqref{e:avoid}. All
+strict signs give an open interval in the relative scaling of
+the two groups, containing the value for $r^*$. By density of
+the irrational rotation, using $r$ one can meet a compact
+subinterval of positive length with both translations arbitrarily
+negative. Thus the small terms can be kept negligible in all
+rows with a deciding kept part. With one base simply translate
+downwards. Finally restore the high slots by the same argument
+with arbitrarily positive translations. On a compact subinterval
+inside the allowed interval all their nonzero sums can be made
+to dominate all previously fixed terms. These choices are made
+for the individual tuple. There is no demand for a uniform
+translation. This matches the whole vector and proves the lemma.
+\end{proof}
+
+\section{Only four lower slots when a new threshold is visible}
+
+We use the menu of \cite[Theorem 1.3]{Four}, starting with
+the outer powers, $1$ and all fixed powers. Iteratively allow
+power floors in either base of rational combinations of earlier
+terms, and fixed shifts of exponents, clamping at $1$ when
+necessary. The finite test on any finite list asks for an
+outer tuple meeting the outer conditions and all clauses on
+all appropriate tuples from that list, with the guards in
+force. It is decidable by existential decision, since the
+graph of every such term is existential. We will prove that
+success on every finite list implies existence.
+
+Take a sequence passing an increasing exhaustion. Pass to a
+subsequence on which all rational combinations of menu terms
+have eventual signs, and all ratios with eventually nonzero
+denominator have limits on the extended line. Identify eventual
+equalities. A scale is an equivalence class of nonzero elements
+under positive finite limiting ratio in absolute value, ordered by
+size. Use $0$ for the constant scale. If $X$ is bounded all
+outer powers are eventually constant, and every fixed tuple
+is tested. Otherwise $X\to\infty$. Write $h$ for its scale.
+Take menu anchors $A_h,B_h$ by taking both power floors of $X$.
+Pass from the usual original space to
+\[
+                   V_0=\spn(1,x,A_h,B_h).
+\]
+This is still spanned by $1$ and powers. All scales constructed
+from it by linear combinations and adjoining anchors are at
+most $h$. Its top quotient is spanned by just $A_h,B_h$, since
+every outer power of that scale is a fixed shift of one of
+these anchors. This is the reason Lemma~\ref{l:top} applies.
+
+\subsection{The lower comparison systems}
+
+Include the guards as additional sign rows. For each choice
+of slots at $h$ or above, omit the slots strictly above $h$ for
+now. At $h$ use arbitrary integer shifts of $A_h,B_h$. Evaluate
+the rows in the leading quotient at $h$, with below-$h$ slots
+temporarily omitted, and with normalization by $A_h$. When
+$r=\lim B_h/A_h$ is irrational use Lemma~\ref{l:top}, for all
+clauses and all such choices together, including outer tests
+and sublists. The lemma allows the additional finite center lists
+needed for placement. At a rational $r$ keep the same ratio and
+the same shifts.
+
+For the rows vanishing at $h$, retain the exact threshold
+\begin{equation}\label{e:lower}
+               T(x)+\sum_{j\text{ at }h}c_j P_j
+                        \quad\text{in }V_0 .
+\end{equation}
+Across all shifts this gives a \emph{finite} list of elements of
+$V_0$ for each row. At irrational $r$ the two coefficients of
+the top slots are fixed by formal vanishing. At rational $r$
+use the proof of \cite[Lemma 2.2]{Four} at the actual arity.
+In a minimal zero subsum containing the fixed nonzero threshold
+coefficient, the $S$-unit theorem fixes the ratios up to finitely
+many choices and hence gives finitely many values. A minimal
+mixed zero subsum without it also gives finitely many values,
+since the ratio of powers from opposite bases determines their
+exponents. A single-base zero subsum contributes the zero pair.
+This proves the finiteness assertion. In either case matching
+the top signs preserves the exact threshold \eqref{e:lower} in
+every vanishing row. The individual shifts can change.
+
+For those choices with at most four slots below $h$, take
+the resulting finite systems of lower rows with thresholds
+\eqref{e:lower}, including sublists and rows with thresholds
+removed. These are auxiliary sign comparisons, with no
+independent demand that all combinations of the finite list
+be realized as actual clauses. All nonzero thresholds have
+scale strictly below $h$.
+
+\subsection{One placement}
+
+Here are details of the application of \cite[Sections 3--5]{Four},
+to specify where the arity restriction is used. In that proof
+start with the enlarged $V_0$ above, form $V_{j+1}$ by adjoining
+both anchors at all scales of $V_j$, and mark the scales of
+$V_3$. At boundaries $b_0$ of $V_1$ in descending order, form
+$W$ from $V_1$ and both anchors at any at most three already
+marked scales above $b_0$. Adjoin both anchors at the scales
+of $W$ at or below $b_0$, and mark the resulting scales at or
+below $b_0$. This is the same finite rule as in that proof.
+The three-slot cutoff here concerns only the lower systems
+with an interference. No additional top slot has to be counted
+in this rule. Both anchors there are already in $V_0$.
+
+Let $V$ be the span of all marked anchors and $1$, and call
+its other scales passive. Independence of distinct positive
+anchors and $1$ follows from the pure powers lemma as in
+\cite[Section 3]{Four}. In the filtered basis of $V$ the
+top quotient is unchanged. For instance if $r$ is rational,
+$B_h-rA_h$ belongs to lower levels of that basis.
+Use the prescribed choice at $h$. For the lower systems use
+the finite incoming expressions of \cite[Section 4.1]{Four},
+the four-shift lemma there at irrational marked scales, unchanged
+leading coefficients at rational marked scales and the passive
+multipliers avoiding rational cancellation. No lower system
+requires a slot at $h$. In particular changing the top ratio
+does not alter a formally vanishing top contribution in a
+lower threshold. A rational defect is retained as a lower
+expression and that expression is evaluated on the lower basis.
+
+Perform the placement of \cite[Section 4.2]{Four} using
+\cite[Theorems 4.1 and 5.2]{Centers}, taking the bound on the
+number of summands in the gap estimates and the final tail
+to be the maximum arity over the original clauses, increased
+to four if necessary. Use all sublists of their coefficients.
+Those estimates allow any fixed arity. We obtain actual outer
+tuples and sizes $S_i$ for the finitely many scales, with
+$S_0=1$ and successive ratios tending to infinity. As there,
+one may work uniformly over the phase interval and above a
+cutoff at each stage, excepting individual tuples with a
+large mixed near cancellation in the final tail. We detail
+the certificates below.
+
+For clarity, we spell out the consequences for this use.
+\begin{enumerate}
+\item Outer signs are correct. For fixed shifts at $h$ a
+nonzero leading part has magnitude comparable to $S_h$ with
+the prescribed new sign. A vanishing leading part leaves the
+exact formal lower expression \eqref{e:lower}, up to the
+placement errors. These errors are negligible even at the
+smallest growing scale. For a formally constant row the
+errors are absent, since all positive anchor coefficients
+cancel identically by independence.
+\item In every lower system, simultaneous signs on any
+sequence of at most four powers $o(S_h)$ can be matched by
+fixed menu terms on the original sequence after passing to
+a subsequence. Here the signs on the placements are taken
+eventually after subselection. To see this, the tracking
+argument of \cite[Section 4.3]{Four} applies to all fixed
+shifts at marked scales strictly below $h$. Nonzero marked
+rows retain their scales, and the same signs at those scales
+are obtained with one choice of old shifts. The proof uses
+only sign matching at the scales with slots, and preservation
+of the incoming expression in case of zero.
+
+For the remaining powers use the argument in the proof of
+\cite[Theorem 1.3]{Four}. If no occupied passive scale occurs
+in the span of $V_0$ and the marked slot values, move all
+other groups between consecutive scales of that span.
+Their separate zero sums hold base by base, and every
+nonzero sum stays in the gap, by placement and the passive
+multipliers. A single pair of translations per group matches
+all signs by density. Otherwise \cite[Lemma 3.1]{Four}
+applies with at most three marked slots. After absorbing
+marked slots at available scales it places at least two
+remaining marked slots in the gap of interference and
+keeps all their nonzero combinations inside. This whole
+group, including a passive slot, moves together, leaving
+at most one other slot. The argument works for arbitrary
+finite lists of thresholds in $V_0$ and is independent of
+whether any given sign vector was prescribed. In both cases
+all matched lower powers are $o(X)$ on the original sequence,
+since $h$ is already a boundary and the translations are
+fixed at strictly lower scales.
+\item For slots strictly above $h$, meaning their ratios
+to $S_h$ tend to infinity, each sum is zero separately by
+base or dominates $S_h$ in absolute value, under the tail
+exemptions. Match all their signs at once by fixed shifts
+above the original anchors at $h$, making every nonzero
+sum dominate any specified fixed multiple of $X$. This is
+the pure translation argument of \cite[Lemma 5.1]{Four},
+valid for arbitrary finite arity.
+\end{enumerate}
+
+\subsection{A fifth lower power}
+
+Suppose a nonexempt violation is possible at arbitrarily late
+stages. Fix the clause and pass to subsequences so each slot
+is strictly above $h$, at $h$ with a fixed shift, or strictly
+below $h$. Stabilize all the signs in the preceding comparisons.
+The guard excludes the last possibility for a large slot.
+First match the simultaneous signs at $h$ by the top comparison,
+including the signs of the guards there. For the remaining rows
+with at most four lower slots match the lower system as just
+proved.
+
+If five slots are strictly below $h$, the clause has type 2
+or type 3 and all free slots are below $h$. For type 2 there
+are no top slots, and every threshold with zero leading part
+is constant. For type 3 every slot at $h$ is a fixed shift
+of $X$ in its own base, hence a fixed rational multiple of
+$X$. A threshold plus such slots is rational affine in $X$.
+Again, a zero leading part leaves only a constant, the same
+on the placements and the original sequence.
+
+Consequently every remaining comparison on the five lower
+slots is an ordinary comparison with a fixed constant.
+Choose \emph{one actual tuple} of these five powers from
+a late placement with the stabilized signs. Use them as
+fixed constants on the original sequence. There they are
+$o(X)$, even when they have to be very large to realize the
+signs. This matches all the lower rows without marking or
+transporting five slots. The rows already decided at $h$
+keep their signs. Finally match the slots strictly above
+$h$ by translation with sufficient dominance for the finitely
+many rows, retaining every zero group. This also enforces
+their guards. Thus the whole violation, including all guards,
+occurs on the original sequence at a fixed tuple of menu
+terms, which is impossible.
+
+\subsection{Effective conclusions}
+The preceding argument proves eventual success on every
+nonexempt tuple. We recall the last step to clarify that
+the proof decides infinitude as well as existence.
+At each stage the outer tuple consists of constants or
+fixed shifts of
+\[
+                        A=a^n,\qquad
+                        B=b^{\lfloor n\log_b a\rfloor}
+\]
+on an interval of $B/A$, with a lower cutoff on $n$.
+For each row exempt a tuple when some sublist of the power
+terms has both bases present, no nonempty same-base zero
+subsum, largest participating $a$-power greater than $a^F A$
+and sum of absolute value at most $K A$. Here $F,K$ are
+integers fixed at the stage. The effective upper density
+bound \cite[Theorem 5.2]{Centers} for indices allowing any
+exemption can be taken smaller than one tenth of the interval's
+phase length, as in \cite[Section 4.2]{Four}. Hence actual
+solutions exist at every sufficiently late stage.
+
+For existence run two searches, testing successive actual tuples
+for violations by existential decision and finite menu lists
+for failure. For infinitude a search for an upper bound on $X$
+uses the same decision procedure with an added outer test.
+Conversely if $X$ is unbounded, start the proof from genuine
+solutions with $X\to\infty$. This gives a certificate with
+nonconstant $X$ as above. Enumerate shifts, constants, cutoffs,
+$F,K$ and intervals with rational endpoints in $B/A$, checking
+the strict density inequality with half the phase length,
+using a smaller interval if needed. Absence of a nonexempt
+failure is decidable by existential decision for the contrary:
+$B\le A<bB$ expresses the phase convention, the sublist
+conditions are finite Boolean combinations of comparisons,
+and all shifts are fixed rational multiples. Require the
+cutoff large enough for all exponents. Such a certificate
+ensures an unbounded set of $X$ of effectively positive lower
+density in its exponents. Indeed the permissible $n$ have
+positive lower density, and the exponent map from $n$ has
+linear growth with bounded fibers. Thus one of the searches
+terminates. A bound on $X$ permits listing all solutions.
+This proves Theorem~\ref{t:outer}.
+
+\paragraph{Scope.}
+The one-power conclusion requires the existential witness
+itself to be a power. Replacing an unrestricted outer integer
+by a nearby cut can introduce several outer powers, including
+smaller ones. Even when the first value is a power, a large
+slot of the other base can measure a growing error smaller
+than the top. In type 1 this is allowed since only four free
+slots remain. In type 3 the common-base assumption is used
+precisely in the five-lower-slot case.
+
+\paragraph{Checks.}
+The companion \path{check_one_witness.py} tests the distinction
+between the two kinds of large slot, the finite sign matching
+at a change of ratio, and the copying of the lower tuple. The
+unbounded shift and decision assertions use the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Two}\emph{Two universal integers in arithmetic with two
+power predicates}, \path{two-challenges.tex}.
+\bibitem{Four}\emph{Five is the first undecidable universal block},
+\path{four-challenges.tex}.
+\bibitem{Five}\emph{Five power challenges suffice},
+\path{five-challenges.tex}.
+\bibitem{Centers}\emph{Four summands and the placement of power
+scales}, \path{four-centers.tex}.
+\bibitem{KLNOW} T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine and
+J. Worrell, \emph{On the Decidability of Presburger Arithmetic
+Expanded with Powers},
+\href{https://arxiv.org/abs/2407.05191v2}{arXiv:2407.05191v2}.
+\end{thebibliography}
+\end{document}

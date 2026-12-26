@@ -1,12 +1,29 @@
 # Two-power universal boundary — research drafts, 26 December 2026 UTC
 
-A dated continuation of the two-power definability and decision program. The previous public manuscript concerns **one outer existential power**. The new papers permit an arbitrary finite existential block, with at most the stated number of universally quantified powers. Consequently they do not settle the one-outer-power question in the previous manuscript.
+A dated continuation of the two-power definability and decision program. The root paper gives a one-outer-power hardness construction; this draft collection claims a **sharp quantifier boundary**, including that single-witness problem. All statements below are research drafts, not independently certified theorems.
 
-## Reading order and scope
+## 26 December continuation: exact witness budgets
 
+[Budgets](budgets.pdf) · [source](budgets.tex) · [checker](check_budgets.py) states the following sharp boundary in ordered addition over integers or naturals with predicates for powers of two fixed multiplicatively independent integer bases.
+
+| Existential witnesses | Decidable through | Recursively enumerable complete from |
+|---|---:|---:|
+| One power, prescribed base | 6 | 7 |
+| One ordinary integer | 5 | 6 |
+| At least two, any fixed prescribed sorts | 4 | 5 |
+
+The hardship reductions still allow all universal variables to be bounded by a witness. Decision includes infinitude and enumerating finite witness sets; the precise positive-power row rank version is in the manuscript. Dependent bases are decidable by common-base automatic presentations. The one-integer counting dichotomy gives sharp polylogarithmic local sparsity or long residue intervals with few holes.
+
+- [One-witness](one-witness.pdf), [Six](one-six.pdf), [Seven](one-seven.pdf), [Seven sorted](one-seven-sorted.pdf): decision through six and hardness at seven; the last manuscript fixes the base of every challenge (four of one, three of the other), with pure linear comparisons.
+- [Three and four power transport](three-transport.pdf), [Five and six powers at one scale](five-window.pdf): supporting local comparison/transport theorems, with their separation assumptions.
+- [One inequality on two power grids](comparison-arity.pdf): for the two-sorted relational vocabulary and independent bases, a single mixed-sign, mixed-sort affine inequality with at least three nonzero argument coefficients interprets finite directed graphs, making first-order theory undecidable. Without such an inequality the manuscript proves monadic second-order decidability; it does not give undecidability of ordinary Presburger arithmetic.
+- [Integer dimension on arbitrary arithmetic grids](grid-dimension.pdf): an integer grid dimension and uniform skew-grid counting even for arbitrary smooth-number relations and quantifier prefixes; effective dimension and sharp logarithmic exponent for the stated restricted two-power prefixes.
+
+## Earlier same-day reading order
 - [Two challenges](two-challenges.pdf), [Three challenges](three-challenges.pdf), [Four challenges](four-challenges.pdf): effective decision and solution-set structure for the indicated number of universal challenges under the stated two-power formula restrictions. Four is the sharp decidable side in this draft series.
 - [Five challenges](five-challenges.pdf): a recursively enumerable-complete family with five universally quantified powers and a bounded witness arrangement after an initial existential index; see the precise formula and quantifier scopes in the paper.
 - [Transport](transport.pdf), [Four-window](four-window.pdf), [Four-centers](four-centers.pdf): refinements and sharper finite descriptions.
 - The supporting [One challenge](dependencies/one-challenge.pdf), [Sparse images](dependencies/sparse-images.pdf), and [Power threshold](dependencies/power-threshold.pdf) give the directly imported exponential-orbit results. Other number-theoretic inputs are cited in these manuscripts. They have not been independently re-proved for this release.
 
-The original PDF, TeX and Python checks are preserved byte-for-byte. [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) identifies source paths and blob IDs at the pinned source revision; [SHA256SUMS](SHA256SUMS) gives byte checksums. The original paper, its one-outer claim and existing Lean package remain unchanged. Archived checkers are source-reported, not a fresh independent replay, formal proof or LaTeX rebuild. The research drafts require mathematical review.
+## Verification and date
+Continuation pinned at source revision `0266f41f8148e0b816d5b913bd5e220e95959f37` (26 December 2026 UTC). All 27 newly added original PDFs, TeX and Python checkers are copied byte-for-byte. The earlier originals and root paper/Lean remain unchanged. All nine new original checkers ran successfully in a fresh local replay, including 593,775 six-slot profiles, 3,040 calibration states, 335,360 binary block comparisons, 12,791,610 truncated transport configurations, and the power-budget and grid-dimension checks. Finite checks are not an independent proof of the unrestricted logical or number-theoretic arguments; no fresh Lean or LaTeX build is claimed. [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) and [SHA256SUMS](SHA256SUMS) identify the exact files. External review remains welcome.

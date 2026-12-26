@@ -1,0 +1,707 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,amsthm}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\title{Seven universal integers suffice against one power\\
+\large Cancelling an address before testing the precision}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two multiplicatively independent integer bases, truth
+with one existential power and seven universal integers is
+recursively enumerable complete. All universal variables
+can be bounded by the witness. Combined with the six-variable
+decision theorem this determines the first undecidable
+universal block against one power. The witness determines
+a collection of scales through differences and two kinds
+of power floors. Five universal power values verify a
+link between adjacent readings using a coarse bound. The
+register update cancels their shared address, so four
+values suffice when the precision must be recovered as
+well. The shortened test no longer knows the address that
+was cancelled. We exclude unintended applications of it
+using separation with corrections on both power grids.
+\end{abstract}
+
+\section{The statement}\label{s:main}
+Fix multiplicatively independent integers $a,b>1$ and
+write $\PP_g=g^\N$ with $0\in\N$. Work in ordered addition
+on $\N$ or $\Z$ with constants and the two unary predicates
+for $\PP_a,\PP_b$.
+
+\begin{theorem}\label{t:main}
+Truth of
+\[
+               \exists F_*\in\PP_b\quad
+               \forall y_1,\ldots,y_7\quad\varphi
+\]
+for quantifier-free $\varphi$ is recursively enumerable
+complete under computable many-one reductions. One may
+bound all seven variables between zero and $F_*$.
+The matrix can be a conjunction of implications, each
+guarding its used variables by power predicates of
+specified bases and otherwise using only linear
+comparisons. Interchanging $a,b$ is allowed.
+\end{theorem}
+
+\begin{corollary}\label{c:sharp}
+For a single existential power the least number of
+ordinary universal integers giving undecidability is
+exactly seven. The same holds if the seven challenges
+are restricted to powers with bases specified separately
+in each implication.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{t:main} and \cite[Theorem~1.1]{Six}.
+\end{proof}
+
+The base guards can vary across implications using the
+same seven integer variables. We will also give the count
+for a common assignment of bases throughout the matrix.
+One may replace the two predicates by their union using
+the characterization of a $b$-power on the union by
+membership of its $b$-multiple \cite[Section~1]{Five},
+and likewise for $a$. The upper complexity bound follows
+by enumerating witnesses and testing for a violation
+by existential decision \cite{KLNOW}, or by finite
+search in the bounded case.
+
+We use the approximate product register of \cite{Five},
+with a different calibration and different verification
+of the arithmetic. The reduction is from halting of a
+deterministic two-counter machine with initial counters
+zero \cite{Minsky}. As in \cite[Section~2]{Five}, take
+the machine to have no repeated true configuration,
+including the state. Indeed add a third counter for time,
+then encode the three counters by the exponents of
+$2,3,5$ in a single positive integer, using the second
+counter as scratch. Multiplication and division with
+remainder by a fixed prime use terminating transfers
+through the scratch counter. Restore the number on a
+nonzero remainder. Initialize the encoded register at
+one. On an infinite execution the values at instruction
+boundaries are unbounded, excluding any repeated
+configuration by determinism. A terminating execution
+cannot repeat before halting. Write $s$ for the number
+of states after this compilation and fix an integer
+$C\ge10^6 b(s+1)$.
+
+\section{The parameters and the readings}\label{s:register}
+Use a $b$-power $F$, where the final witness $F_*$
+will be a fixed multiple of $F$. Use the following
+quantities, all recovered by universal queries. Write
+$\lfloor z\rfloor_g$ for the largest $g$-power at
+most $z$ when $z\ge1$.
+\begin{equation}\label{eq:parameters}
+\begin{aligned}
+ & V_*\in\PP_a,\quad F<V_*\le aF,\qquad D=V_*-F,\\
+ & J=\lfloor D\rfloor_b,\qquad A=D-J,\qquad
+   H=\lfloor D\rfloor_a,\qquad M=D-H,\\
+ & P=\lfloor A\rfloor_a,\qquad K=A-P,\qquad
+   Q=\lfloor A\rfloor_b,\qquad T=A-Q,\\
+ & G=\lfloor M\rfloor_b,\qquad R=M-G,\qquad W=T/C .
+\end{aligned}
+\end{equation}
+Require $D,A,M,K,T,R\ge1$,
+\begin{equation}\label{eq:sizes}
+ K\ge100 bT,\qquad R\ge10K,\qquad A\ge100R ,
+ \qquad \operatorname{dist}(K,\PP_g)\le W\quad(g=a,b).
+\end{equation}
+All these letters denote expressions, not additional
+existential variables. The size $A$ will be used in
+the selection of addresses. The tighter upper bound
+$R$ only has to be read in separate tests at one
+address. The tolerance $W$ uses $V_*,J,Q$.
+
+\paragraph{Calibration.}
+Constrain every reading $L$ by $K/2\le L\le2R$.
+Require an initial list $L_0,\ldots,L_l$ with $l\ge1$,
+\begin{equation}\label{eq:cal}
+ \begin{gathered}
+ |L_0-K-T|\le W,\qquad |L_{i+1}-bL_i|\le W\quad(0\le i<l),\\
+ \operatorname{dist}(L_i,\PP_b)\le K/(32b)
+                 \quad(0\le i\le l),\qquad L_l\ge R/2.
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}\label{l:cal}
+The requirements imply $RT\le K^2$, hence $RW\le K^2/C$.
+\end{lemma}
+\begin{proof}
+Choose $K_b\in\PP_b$ within $W$ of $K$.
+The close powers $P_i\in\PP_b$ for the readings
+satisfy $P_0=K_b$ and $P_{i+1}=bP_i$.
+Indeed each $P_i>K/3$. The difference at the first
+claim is at most $K/(32b)+T+2W<K/3$, and in the
+second it is at most $(1+b)K/(32b)+W<K/3$.
+Different $b$-powers above $K/3$ cannot be this close.
+Iterating gives
+\[
+       |L_l-b^l(K_b+T)|\le3 b^l W .
+\]
+Hence $b^l T(1-3/C)\le K/(32b)$.
+Also $R/2\le L_l\le 2 b^l K$, proving the assertion.
+\end{proof}
+
+\paragraph{Machine segment.}
+After calibration start at the initial state with reading
+within $W$ of $K$. At any claimed transition require the
+stated control change and
+\begin{equation}\label{eq:update}
+          |L'-\mu L|\le W,\qquad
+            \mu\in\{1,a,b,1/a,1/b\}.
+\end{equation}
+The two increments use $a,b$, positive decrements use
+the respective inverses, and a zero branch uses $1$.
+At a test of the first counter require the zero branch
+exactly for $\operatorname{dist}(L,\PP_b)\le K/8$.
+At a test of the second use $\PP_a$ instead. End at halt.
+
+\begin{lemma}\label{l:machine}
+Every such list is a genuine halting run.
+\end{lemma}
+\begin{proof}
+Until the first putative wrong test we have reached
+actual configurations $(u_i,v_i)$ including the control
+state. Put $n_i=a^{u_i} b^{v_i}$. At the current index $j$,
+dividing each error by its ending product gives
+\[
+ \left|L_j/n_j-K\right|
+    \le W\sum_{i\le j}1/n_i
+    \le sW\sum_{u,v\ge0} a^{-u}b^{-v}\le4sW .
+\]
+Here the initial machine reading is included. The middle
+bound uses nonrepetition. Thus $n_j\le3R/K$ by the reading
+bound and $|L_j-Kn_j|\le 12sRW/K<K/100$ by
+Lemma~\ref{l:cal}. Choose $K_g\in\PP_g$ with
+$|K_g-K|\le W$ for either base. If $n_j=g^p$, then
+$K_g g^p$ is within $K/100+3RW/K<K/8$ of $L_j$.
+Conversely any $g$-power in the test interval is at
+least $K_g$ since the lower endpoint exceeds $K_g/g$.
+Writing it as $K_g g^p$ gives $g^p\le3R/K$ and hence
+\[
+                 K|n_j-g^p|\le K/100+K/8+3RW/K<K .
+\]
+Thus the two integers agree. Independence of the bases
+proves the test correct in either case, completing the
+induction.
+\end{proof}
+
+\section{An update without the shared address}\label{s:syntax}
+Use a start label, a dilation label and a final dilation
+label, followed by a distinguished entrance to the machine
+and the machine labels. More precisely the entrance is
+a separate copy of the initial state, with the same outgoing
+actions, including halt if appropriate. Refine each machine
+label by its branch when testing and by the multiplier of
+the incoming action. The entrance has incoming multiplier
+one. The start multiplier is also one. Both dilation
+labels have incoming multiplier $b$. Denote the multiplier
+of any label $\sigma$ by $\mu_\sigma$. The allowed label
+edges are start or dilation to either dilation label,
+final dilation to entrance, and the indicated machine
+actions from the entrance or machine labels to ordinary
+machine labels. There is no edge out of halt.
+All edges except final dilation to entrance require
+the arithmetic \eqref{eq:update}, using the multiplier
+at the destination.
+
+For distinct labels choose distinct primes $p_\sigma>
+\max(a,b,2)$ and put $\lambda_\sigma=1+1/p_\sigma$.
+The ratio of distinct labels is outside $a^\Z b^\Z$,
+as is each $\lambda_\sigma$. Use the larger prime
+in the ratio, which divides none of the other three
+integers since the primes are odd and distinct.
+Let $B=b^c$ be a sufficiently large fixed constant.
+All required lower bounds on $c$ below are effective
+and depend only on the machine and bases.
+
+An address is a $b$-power $Y$ in
+\begin{equation}\label{eq:domain}
+                          BA\le Y\le D/B .
+\end{equation}
+Require $G$ in this interval. For the unique $a$-power
+$Y<V\le aY$, a label $\sigma$ gives a candidate if
+\begin{equation}\label{eq:candidate}
+          BA/2\le C_\sigma=
+            (V/\lambda_\sigma-Y)/\mu_\sigma\le bY/B .
+\end{equation}
+At most one label qualifies, since $V/Y$ must be
+within $O(1/B)$ of its distinct $\lambda_\sigma$.
+Take the unique $b$-power $X$ with
+$X\le C_\sigma<bX$. The address is selected if
+the candidate passes
+\begin{equation}\label{eq:select}
+       BA/2\le X\le Y/B,\qquad
+       0<L=V/\lambda_\sigma-Y-\mu_\sigma X\le A .
+\end{equation}
+Here $X$ is the pointer, and $L$ the reading.
+
+Require $G$ selected at a halting label.
+At each selected address enforce the individual
+reading bounds $K/2\le L\le2R$ and the following.
+\begin{enumerate}
+\item At start require $X<BA$ and $|L-K-T|\le W$.
+At all calibration labels require the distance test
+of \eqref{eq:cal}, and at final dilation $L\ge R/2$.
+At entrance require $|L-K|\le W$. At machine tests,
+including any entrance test, require the stated branch
+equivalence.
+\item At every label except start require $X$ itself
+to be a selected address with an allowed edge from
+its label to the current one. Write $U,Z$ for the
+upper $a$-power and pointer at $X$, and $\rho$ for
+its label. This check uses five slots $Y,V,X,U,Z$
+in addition to $V_*,J$.
+\end{enumerate}
+
+For an arithmetic edge $\rho\to\sigma$, put
+$\mu=\mu_\sigma$, $\nu=\mu_\rho$. The current reading
+minus $\mu$ times the preceding one is
+\begin{equation}\label{eq:cancel}
+   (V/\lambda_\sigma-Y-\mu X)
+    -\mu(U/\lambda_\rho-X-\nu Z)
+    =V/\lambda_\sigma-Y-\mu U/\lambda_\rho+\mu\nu Z .
+\end{equation}
+Write $E$ for the right side and take $C_0=1+\max(a,b)$.
+Impose for \emph{all} $Y,Z\in\PP_b$, $V,U\in\PP_a$
+and every arithmetic edge the additional test
+\begin{equation}\label{eq:short}
+ \begin{gathered}
+ BA\le Y\le D/B,\quad Y<V\le aY,\quad
+ BA/2\le U\le aY/B,\quad BA/2\le Z\le U/B,\quad
+ |E|\le C_0 A\\
+                         \Longrightarrow\quad |E|\le W .
+ \end{gathered}
+\end{equation}
+It uses $V_*,J,Q$ besides the four displayed slots.
+There is no selection hypothesis here.
+
+\begin{lemma}\label{l:sound}
+The requirements imply halting.
+\end{lemma}
+\begin{proof}
+Follow pointers from $G$. They strictly decrease,
+so they must reach a start address. Reversing the
+list gives the required label sequence, because
+every nonstart points to an earlier selected address.
+At an arithmetic edge of this list,
+$X<U\le aX$, $Z\le X/B$ and $X\le Y/B$
+give the size tests of \eqref{eq:short}. Both readings
+are at most $A$, so \eqref{eq:cancel} gives
+$|E|\le C_0 A$. The shortened test therefore
+enforces \eqref{eq:update}. The calibration has at
+least one dilation. Apply Lemmas~\ref{l:cal}
+and~\ref{l:machine}.
+\end{proof}
+
+\paragraph{Expansion and bounds.}
+Every expression in \eqref{eq:parameters} uses its own
+floor dependencies only. Test $z\ge1$ before using
+the guard $p\le z<g p$ for its floor. Thus the successive
+existence checks are nonvacuous. For a distance test
+at $z$ with radius $w$ use the floor of $z+w$
+and compare it with $z-w$, taking the strict converse
+for absence. In all such uses $z+w\ge1$ by the size
+and reading requirements.
+
+To require that an address is selected, under its upper
+$a$-power guard require a successful candidate
+\eqref{eq:candidate} by a disjunction over the labels.
+For each successful candidate impose \eqref{eq:select}
+under its pointer floor guard. That guard has a solution
+by the lower bound in \eqref{eq:candidate}. Required
+labels or allowed incoming edges are checked only for
+the successful candidate. In particular for $X$ at
+a selected nonstart address this uses $U,Z$ with
+$X<U\le aX$, the candidate \eqref{eq:candidate}
+at $X,U,\rho$, and $Z\le C_\rho<b Z$ when checking
+the pointer. At $G$ the recovered address itself
+replaces $Y$.
+
+The table counts maxima for individual tests, including
+all parameter guards needed in that test. Use the
+bounds $K/2\le L\le2R$ as separate requirements, so
+no other test needs to repeat their full expansions.
+\[
+\begin{array}{l|l|l}
+ \text{test}&\text{parameter queries}&\text{further queries}\\ \hline
+ \text{parameter inequalities and distances}
+       & V_*,J,H,P,Q,G & \text{at most one power}\\
+ G\text{ selected}&V_*,J,H,G& V,X\\
+ \text{nonstart predecessor}&V_*,J& Y,V,X,U,Z\\
+ \text{short update}&V_*,J,Q& Y,V,U,Z\\
+ \text{start and entrance readings}&V_*,J,P,Q& Y,V,X\\
+ L\ge K/2&V_*,J,P& Y,V,X\\
+ L\le 2R,\ \text{final dilation lower bound}&V_*,J,H,G& Y,V,X\\
+ \text{calibration and branch distances}&V_*,J,P&
+                   Y,V,X,\ \text{one power}
+\end{array}
+\]
+The first line is a budget, since the separate
+distance tests need only the parameters for $K,W$.
+No line exceeds seven. All these universally guarded
+implications may share seven integer variables.
+With prescribed bases fixed across the entire block
+one may instead use four powers of each base, since no
+line uses more than four of either. All divisions have
+fixed positive integer denominators after clearing
+rational coefficients.
+
+For bounded quantification choose $e$ fixed with
+$b^e>10(a+b+1)^3$. Use $F_*=b^e F$, requiring
+$F_*\ge b^e$ and substituting $F=F_*/b^e$.
+Then $F\in\PP_b$. Every required upper power is
+at most $aF$ or $aD$, and $D\le aF$. All further
+parameter floors are at most $D$. The other distance
+queries at selected addresses have upper endpoints
+at most $A+K$ or $K+W$. A candidate pointer floor
+is at most $bD$. Thus every guard required in the
+soundness proof has a representative within the
+bound. These claims use the successive size checks
+before imposing later conditions. Completeness will
+hold even with no bounds on the universal slots.
+
+\section{Controlling the extra tests}\label{s:centers}
+The converse must ensure \eqref{eq:short} even when the
+four values come from unrelated addresses. We first
+record the required separation. In units of an as yet
+unspecified $b$-power use grids $b^h,a^{j-z}$,
+$0<z<1$. Write $Y=b^h$, $V=a^{j-z}$ in these units.
+An unintended selection or a trigger of \eqref{eq:short}
+requires
+\begin{equation}\label{eq:hit}
+       |a^{j-z} b^{-h}-\Lambda|\le C_1 \bar A b^{-h},
+\end{equation}
+where $\bar A$ is a fixed upper bound on $A$ in
+these units. Here $C_1$ is fixed and
+\begin{equation}\label{eq:families}
+ \Lambda=\lambda_\sigma(1+\mu b^{-q})
+ \quad\text{or}\quad
+ \Lambda=\lambda_\sigma
+      \frac{1-\mu\nu b^{-q}}
+           {1-\mu(\lambda_\sigma/\lambda_\rho)a^{-u}} .
+\end{equation}
+In the first case $X/Y=b^{-q}\le1/B$ and
+$\mu=\mu_\sigma$. In the second,
+$Z/Y=b^{-q}\le a/B^2$ and $U/V=a^{-u}\le a/B$.
+All corrections are therefore small, with denominators
+bounded away from zero. We may increase $B$ freely.
+Constants in this section are uniform for large $B$.
+
+\begin{lemma}\label{l:sep}
+Let $\lambda$ be a label value or $1$. If $w\ne0$
+is integral and $v\in\Z$, then
+\begin{equation}\label{eq:sep}
+          |\lambda a^v b^{-w}-\Lambda|
+                     \ge\exp(-C_2\log^3(2+|w|)).
+\end{equation}
+This holds for all indicated offsets after an effective
+lower bound on $B$. For each fixed $h$ and $0<\xi<1/2$,
+the phases satisfying
+$|a^{j-z} b^{-h}-\Lambda|\le\xi$
+for some $j$ and permitted offsets are covered
+by $O((1+\log(1/\xi))^2)$ intervals of length
+$O(\xi)$.
+\end{lemma}
+\begin{proof}
+The products $\Lambda a^{-v}b^w$ are precisely
+families of the form in \cite[Section~1]{Centers}
+with bases in order $b,a$ and up to two corrections.
+Include all truncations. Near a possible hit the factor
+$a^{-v}b^w$ lies in fixed compact positive bounds.
+Apply \cite[Lemma~1.1]{Centers} with rational target
+$\lambda$ at depth $w$. Equality even at a truncation
+forces $|w|\le C\log^2(2+|w|)$, hence gives an effective
+finite list of $w,v$. For $w\ne0$ the uncorrected
+equality $\lambda a^v b^{-w}=\lambda_\sigma$
+is impossible by independence and the prime choices.
+Increasing $B$ therefore avoids equality also on this
+finite list. This proves \eqref{eq:sep}. The interval
+cover follows by the same lemma or by truncating
+offsets beyond $C(1+\log(1/\xi))$. Only boundedly
+many $j$ occur, and the derivative in $z$ near a hit
+has magnitude bounded above and away from zero.
+\end{proof}
+
+\begin{lemma}[At a designated address]\label{l:unique}
+Suppose one has placed a list of selected addresses
+with the intended labels and pointers, in order, a
+start followed by successive allowed edges. Suppose
+their readings lie in $(0,A]$ and their intended
+arithmetic updates have error at most $W$. For
+sufficiently large fixed $B$, every application of
+\eqref{eq:short} at one of these addresses is valid.
+\end{lemma}
+\begin{proof}
+The actual upper power $V$ is unique. At this address
+$V/Y$ is within $O(1/B)$ of its intended label value,
+by \eqref{eq:candidate}. The antecedent of
+\eqref{eq:short} likewise puts it within $O(1/B)$
+of $\lambda_\sigma$ by \eqref{eq:families} and
+$Y\ge BA$. Thus $\sigma$ is the intended label.
+The start and entrance labels have no incoming
+arithmetic edge. In all remaining cases write $X$
+for the intended pointer. The inequality $|E|\le C_0 A$
+then gives
+\[
+              U/\lambda_\rho=X+\nu Z+O(A).
+\]
+Since $Z\le U/B$ and $X\ge BA/2$, this forces
+$U/X=\lambda_\rho+O(1/B)$. In particular $X<U<aX$,
+so $U$ is the intended upper power at $X$.
+The same separation of labels identifies $\rho$
+as its intended label. If $Z_0$ is the true pointer
+there, then
+\[
+                    \mu\nu|Z-Z_0|\le C_0 A+W.
+\]
+Both powers are at least $BA/2$, forcing equality
+for large $B$. Thus only the intended update is queried.
+All bounds on $B$ here follow by rational inequalities
+using finite label separation, the distances from
+$1,a$ and the fixed multipliers.
+\end{proof}
+
+Fix $B=b^c$ meeting the preceding bounds. Increase
+$c$ further so that for all $w\ge c$
+\begin{equation}\label{eq:c}
+          4 C_1 b^{-w}<
+                      \exp(-C_2\log^3(2+w)).
+\end{equation}
+All choices are computable by the effective logarithm
+estimate used in \cite[Lemma~1.1]{Centers}.
+
+\section{Placing a computation and the parameter floors}\label{s:placement}
+Suppose the compiled machine halts. Fix an integer
+$l\ge1$ with $R_0=b^l$ sufficiently large that every
+true product $a^u b^v$ is at most $R_0$ and $R_0\ge100$.
+We work in units of a future $b$-power $K_0=b^k$.
+Write normalized target values as
+\[
+             K_{\rm tar}=1,\qquad
+             T_0=1/(100bR_0),\qquad R_{\rm tar}=R_0.
+\]
+The calibration readings are
+$b^i(1+T_0)$ for $0\le i\le l$, with the last
+dilation final. They differ from $b^i$ by at most
+$1/(100b)$. The remaining readings are the true
+products, starting at the entrance. Denote this
+finite list with labels by $(\sigma_t,d_t)$ for
+$0\le t\le n$. All steps needing an arithmetic
+update have exactly the required multiplier.
+
+Write $\tau=\log_a b$. The normalized grids for now
+are $b^h,a^{j-z}$ with arbitrary integer exponents
+and $0<z<1$. Choose
+\[
+        0<\eps<\frac{T_0}{10^4 C(1+\max(a,b))}.
+\]
+Begin with a nonempty open interval where $|1-a^{-z}|<\eps$.
+This provides the normalized $a$-power needed near
+$K_{\rm tar}$, and $1$ is already on the $b$-grid.
+We will impose each prescription below to absolute
+accuracy $\eps$ in the normalized units.
+
+\paragraph{The lower parameter floors.}
+Choose a large integer $s_A$, set $Q=b^{s_A}$ in the
+normalized units, and put $A_0=Q+T_0$. Require an
+$a$-power $P$ within $\eps$ of $A_0-1$.
+Indeed for large $s$ the center
+\[
+                z_s=\{-s\tau-\log_a\lambda\}
+\]
+has $a^{j_s-z_s}=\lambda b^s$ for an integer $j_s$.
+For this first choice use $\lambda=1$ and $s=s_A$,
+placing $z_s$ in the middle half of the current interval
+by irrationality. Move it by $O(b^{-s})$ to solve the
+prescription exactly and retain an interval of radius
+$b^{-2s}$ about the solution. This is possible since
+the derivative has magnitude comparable to $b^s$.
+The whole interval gives the desired accuracy.
+
+Take $\bar A=2b^{s_A}$. For $s_A+c\le h\le s_A^2$
+the hit \eqref{eq:hit} is impossible on this interval.
+Indeed at $z_s$ use Lemma~\ref{l:sep} with
+$w=h-s$, $v=j-j_s$, and \eqref{eq:c}. The separation
+also exceeds twice the effect of the displacement for
+large $s$, since $w\le s^2$ and the derivative of
+$a^{j-z}b^{-h}$ near a hit is bounded. This starts
+the protection of the address domain.
+
+\paragraph{The address positions.}
+For each successive position choose a much larger
+integer $s=s_t$ and set $Y_t=b^s$.
+Prescribe $X_0=BQ$ and $X_t=Y_{t-1}$ for $t>0$.
+Require an $a$-power $V_t$ within $\eps$ of
+\begin{equation}\label{eq:write}
+          \lambda_{\sigma_t}
+            (Y_t+\mu_{\sigma_t}X_t+d_t).
+\end{equation}
+At each step use the above center with
+$\lambda=\lambda_{\sigma_t}$. The new center
+is displaced by $O_{\rm prev}(b^{-s})$, with
+constants fixed after all preceding choices, again
+retaining radius $b^{-2s}$. We protect all positions
+from $s_A+c$ through $s^2$ against \eqref{eq:hit}
+apart from the designated addresses themselves.
+The choice of centers achieving this is given below.
+
+\paragraph{The upper parameter floors and the witness.}
+After the final address put $G=b^{s_n}$,
+$M_0=G+R_0$. Choose a much larger $s_D$, set $J=b^{s_D}$
+and require an $a$-power $H$ within $\eps$ of
+\begin{equation}\label{eq:D}
+                         J + A_0-M_0 .
+\end{equation}
+This is one more center with $\lambda=1$ and
+displacement $O_{\rm prev}(b^{-s_D})$. Use the same
+protection except that $s_D$ itself is omitted as
+well. Finally take $s_F$ much larger again and prescribe
+\begin{equation}\label{eq:F}
+        F=b^{s_F},\qquad
+        |V_*-(F+J+A_0)|<\eps
+\end{equation}
+for an $a$-power $V_*$. The center with $\lambda=1$
+can be taken in the middle half of the retained
+interval by irrationality, and the same displacement
+argument suffices. No new positions need protection
+at this last step.
+
+\paragraph{Keeping the positions protected.}
+Suppose the last exponent was $s'$ with interval $I$
+of length $2b^{-2s'}$, protected through $D'=(s')^2$.
+Require as a reserve
+\begin{equation}\label{eq:reserve}
+      C_3\bar A \sum_{h>D'}(1+h)^2 b^{-h}<|I|/10
+\end{equation}
+for a large fixed constant $C_3$. This holds already
+at the first step for sufficiently large $s_A$.
+For the next center try $X_0'\le s<2X_0'$ along
+large convergent denominators $X_0'$ of $\tau$.
+The candidate centers have proportion $|I'|+O(1/X_0')$
+in any interval $I'$ modulo one by comparison with
+the translated convergent mesh. Take centers in
+the middle half of $I$, discarding those where
+\eqref{eq:hit} holds at twice the tolerance for any
+\[
+             D'<h\le (\log(2+2X_0'))^4 .
+\]
+Lemma~\ref{l:sep} covers this at each $h$ by
+$O((1+h)^2)$ intervals of length $O(\bar A b^{-h})$.
+By \eqref{eq:reserve} the discarded proportion is below
+$|I|/10+o(1)$, taking $C_3$ sufficiently large.
+Thus a center remains, and the displacement and
+new radius are negligible relative to $b^{-h}$
+throughout this range. At all remaining $h\le s^2$
+except $s$, Lemma~\ref{l:sep} at $w=h-s$ gives
+separation at the original center at least
+$\exp(-O(\log^3(2+s)))$. This beats both the
+displacement and the tolerance, since $\bar A$
+is now fixed and $h>(\log(2+2X_0'))^4$.
+Previous protections persist by nesting. The new
+reserve follows by taking $s$ sufficiently large.
+This proves the claimed choices.
+
+\paragraph{Verification on the actual grids.}
+Choose $k$ arbitrarily large with $\{k\tau\}$ in
+the last interval. Multiplication by $K_0=b^k$
+then gives actual power values, since every designated
+normalized $a$-power $a^{j-z}$ becomes
+$a^{j+\lfloor k\tau\rfloor}$. Take $k$ large enough
+also for the absolute lower bounds by one. We continue
+to express the checks in normalized units.
+
+Equation~\eqref{eq:F} gives the required upper neighbor
+of $F$ and $D=J+A_0+O(\eps)$ with error below $\eps$.
+Thus $J,H$ really are the two floors of $D$ by
+\eqref{eq:D}, since both are below $D$ and their
+positive differences from it are negligible relative
+to $J$. Consequently
+\[
+          |A-A_0|<\eps,\qquad |M-M_0|<2\eps .
+\]
+The floors of $A$ are $P,Q$, with
+$|K-1|<2\eps$ and $|T-T_0|<\eps$, and $G$ is
+the $b$-floor of $M$, with $|R-R_0|<2\eps$.
+The size and distance requirements hold by the
+initial phase interval and the choice of $\eps$,
+taking all exponent gaps sufficiently large.
+Here $A_0$ was chosen arbitrarily large over $R_0$,
+and $G$ arbitrarily large over $A_0$.
+
+Every designated $V_t$ is the upper neighbor of
+$Y_t$ since its ratio tends to the indicated
+$\lambda_{\sigma_t}\in(1,a)$ as the gap is increased.
+The reading is within $\eps$ of $d_t$ by
+\eqref{eq:write}. Thus $X_t$ is the pointer since
+$C_{\sigma_t}=X_t+L/\mu_{\sigma_t}$ and
+$0<L/\mu_{\sigma_t}\ll R_0\ll X_t$, with the last
+separation as large as needed. The first pointer
+lies between $BA/2$ and $BA$ and all subsequent
+ones are earlier addresses. Every pointer is at
+most $Y_t/B$ by the choice of gaps. The candidates
+and readings therefore pass selection. The calibration
+distances hold since $b^i T_0\le 1/(100b)$.
+All required update errors are at most
+$(1+\max(a,b))\eps<W$, and all start, entrance
+and size checks follow from the same accuracy.
+For the machine branch tests apply the estimates of
+Lemma~\ref{l:machine} to the actual execution with
+these reading errors.
+
+The address domain lies among
+$s_A+c\le h<s_D$, since $A>Q$ and $D/B<J$.
+All designated addresses belong to it. Every other
+address is protected against \eqref{eq:hit}, hence
+can neither be selected nor trigger \eqref{eq:short}.
+At the designated ones Lemma~\ref{l:unique} verifies
+the shortened test. Thus the entire sentence holds.
+This proves completeness and Theorem~\ref{t:main}.
+
+\paragraph{Finite checks.}
+The companion \path{check_one_seven.py} tests $3{,}040$
+calibration states with rational endpoint errors and
+computes the transitive parameter dependencies in the
+query table. In a separate test it uses actual addresses
+on bases $2,3$ with rational label values chosen for
+the prescribed readings. It finds sixteen intended
+selections among $443$ addresses. Over $6{,}202$
+address--edge pairs, solving the exact interval
+constraints for $U,Z$ gives fourteen triggers of
+\eqref{eq:short}, all and only the intended updates.
+This test varies the rational labels and starts with
+normalized parameters. Existence of a single phase
+for the fixed labels and parameter floors is proved
+by the placement argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Six} \emph{Six universal integers against one power},
+companion manuscript \path{one-six.tex}.
+\bibitem{Five} \emph{Five power challenges suffice},
+companion manuscript \path{five-challenges.tex}.
+\bibitem{Centers} \emph{Four summands and the placement of power scales},
+companion manuscript \path{four-centers.tex}.
+\bibitem{KLNOW} T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine and
+J. Worrell, \emph{On the Decidability of Presburger Arithmetic
+Expanded with Powers},
+\href{https://arxiv.org/abs/2407.05191v2}{arXiv:2407.05191v2}.
+\bibitem{Minsky} M. L. Minsky, \emph{Recursive unsolvability of
+Post's problem of \lq\lq tag\textquotedblright{} and other topics
+in theory of Turing machines}, Ann. of Math. (2) 74 (1961),
+437--455.
+\end{thebibliography}
+\end{document}

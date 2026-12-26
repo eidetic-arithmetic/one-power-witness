@@ -1,0 +1,450 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\title{One inequality on two power grids\\
+\large A comparison arity dichotomy for arbitrary quantifier prefixes}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On two sorts of integer powers, allow any vocabulary of
+rational affine comparisons and fixed congruences. There
+is a syntactic dichotomy. Either the full monadic
+second-order theory is decidable, or a single comparison
+already gives undecidable first-order theory.
+For independent bases, the second case occurs precisely
+when an inequality uses both sorts, both signs and at least
+three nonzero coefficients. Even without order or constants
+one can then represent every finite directed graph.
+A rotation writes arbitrary words as consecutive returns
+in a shrinking target problem. Convergent denominators
+exclude every unintended return between the chosen ones.
+We also recover the required orders on finite blocks
+from the comparison itself.
+\end{abstract}
+
+\section{A classification of vocabularies}\label{s:main}
+Fix integers $a,b>1$ and write $\PP_g=g^\N$, where
+$0\in\N$. Take two separate sorts $\PP_a,\PP_b$,
+even at values common to both.
+Each relation symbol specifies its argument sorts and
+one of the following tests on their values.
+\begin{itemize}
+\item A rational affine equality or disequality.
+\item A rational affine inequality, strict or weak.
+\item A fixed congruence on an integer affine expression.
+\end{itemize}
+These are relations, so every individual variable ranges
+over just one power grid. There is no operation forming
+new domain elements from the result of an addition.
+Fixed constants of either sort may also be named.
+The vocabulary may be infinite with the data supplied
+effectively for each symbol.
+
+
+\begin{theorem}\label{t:main}
+For multiplicatively independent $a,b$ consider whether
+the vocabulary has an inequality with all three properties
+below, after moving the two sides to one side.
+\begin{enumerate}
+\item At least three argument coefficients are nonzero.
+\item Both sorts occur among these arguments.
+\item Both signs occur among their coefficients.
+\end{enumerate}
+If none exists, the monadic second-order theory is decidable,
+uniformly in the bases and the supplied data.
+If one exists, its reduct with just this relation and equality
+has undecidable first-order theory. In fact a fixed interpretation
+with parameters represents every finite nonempty directed graph,
+and all graphs obtained with admissible parameters are finite.
+For multiplicatively dependent bases the monadic second-order
+theory is always decidable.
+\end{theorem}
+
+For example one may have both orders, all mixed binary
+affine comparisons, arbitrary affine equalities and all
+single-sort affine inequalities. Adding just
+\[
+          Y+X\le V \qquad(Y,X\in\PP_b,\ V\in\PP_a)
+\]
+then crosses the boundary. That relation on its own suffices.
+The restrictions on ordinary integer quantifiers in
+\cite{Budgets} apply in an ambient group with addition.
+Here there is no bound on the quantifier prefix.
+We use the mechanism of writing at chosen scales from
+\cite{Seven}. In the present setting a word of addresses
+suffices, and control between successive addresses
+requires only continued fractions.
+
+\section{Deciding the monadic theory}\label{s:decide}
+A single grid of base $g$ is represented by the ordered
+exponents. Every fixed single-grid sign can be expressed
+using order and fixed exponent differences. Indeed clear
+denominators, treat the constant as a term at exponent
+zero, and order the terms by decreasing exponent. Make
+a break at each gap larger than a fixed $D$ with $g^D$
+greater than twice the sum of absolute coefficients.
+Within a block all offsets from its smallest exponent
+are bounded, so the sign and vanishing of its sum
+are determined by finitely many offsets. A nonzero
+block sum is at least its smallest power in absolute
+value, which dominates all later blocks. This proves
+the assertion. Fixed congruences are covered by eventual
+periodicity of the powers modulo a fixed integer,
+and residue classes of exponents are monadically
+definable in order by a cyclic coloring beginning at zero.
+
+If the bases are dependent they are powers of a common
+integer base, as seen by proportionality of prime
+valuation vectors. Use two copies of the appropriate
+exponent progressions on that single grid. The preceding
+argument and decidability of the monadic theory of
+$(\N,<)$ give the result.
+
+
+Now suppose the bases independent. An affine equality
+in any number of powers is an effective finite union
+of fixed exponent assignments and fixed same-base
+exponent differences, by \cite[Lemma~1.3]{Two}.
+For inequalities with all nonzero argument coefficients
+of one sign, one sufficiently large participating power
+decides the answer, leaving only bounded cases.
+After the single-grid reduction, the remaining
+inequalities compare
+\begin{equation}\label{eq:binary}
+                  a^i\quad\text{with}\quad \lambda b^j+c,
+              \qquad \lambda\in\Q_{>0},\quad c\in\Q .
+\end{equation}
+One may omit $c$ apart from an effective finite set of pairs.
+For comparable leading powers the logarithm bound
+with a fixed rational factor in
+\cite[Section~1]{Two} gives, unless there is equality,
+\[
+              |a^i-\lambda b^j|\gg
+                \max(a^i,b^j)(2+i+j)^{-C}.
+\]
+The noncomparable case follows by dominance. Equality
+with $c$ omitted has at most one solution, computable
+using prime valuations at two independent rows.
+
+\paragraph{Encoding the remaining comparisons.}
+Put $\tau=\log_a b$. At position $j\in\N$ write the
+$b$-power $b^j$ and all the $a$-powers in $[b^j,b^{j+1})$.
+An $a$-power there is indexed by
+$i=\lfloor j\tau\rfloor+l$ for $0\le l\le\lceil\tau\rceil$.
+Write which of these slots are present, and for each
+one the comparisons to $\lambda b^{j+h}$ for
+$|h|\le H$, with $\lambda$ in the finite list of
+the sentence. A fixed computable $H$ suffices since
+the block itself decides the comparisons farther away.
+This gives a word on a finite alphabet. Each power sort
+is interpreted as a finite list of copies of positions
+with the indicated occupancy tests. Monadic variables
+are represented by one set per copy. Order, same-grid
+successor, fixed positions and all recorded comparisons
+are definable on this word. This includes the finite
+exceptions for \eqref{eq:binary}.
+
+
+All letters are determined by $\theta_j=\{j\tau\}$
+on the circle, by an interval partition with point
+tests at its endpoints. Indeed compare
+$a^{l-\theta_j}$ with $1,b$ and the finitely many
+$\lambda b^h$. Every endpoint $\xi\in[0,1)$ satisfies
+$a^\xi\in\Q$. Such points can be computed and ordered
+exactly using these rational representatives. Each
+is visited at most once, and the visit can be found
+or excluded by solving $b^j=a^u a^\xi$ in integers
+with $j\ge0$, again by valuations. Remove a computable
+prefix containing all visits.
+
+For a length $n$ factor of the remaining word use
+the partition by all translates of the endpoints
+by $-i\tau$ for $0\le i<n$. These still have rational
+representatives. Only the open cells are visited and
+every such cell occurs by density. For each open cell
+search for a finite initial segment of its backward
+translates covering the circle. This terminates by
+irrational rotation and compactness, and coverage
+is decidable by the exact endpoint comparisons.
+The resulting bound on gaps for every factor of length
+$n$ is effective. The remaining word is computable
+and effectively uniformly recurrent. Sem\"enov's
+monadic decision theorem \cite{MSU} applies. Restoring
+a known finite prefix preserves decidability, for
+example by advancing an automaton through it first.
+This proves the positive assertions of
+Theorem~\ref{t:main}.
+
+\section{Orders seen through one comparison}\label{s:profiles}
+Suppose an inequality meets all three conditions.
+Choose two arguments of opposite signs in different
+sorts. They exist since a coefficient in either sort
+having the same sign as every coefficient in the
+other sort would force that sign throughout if there
+were no opposite pair. Choose any third nonzero
+argument, and name its sort $\PP_b$ by interchanging
+bases if necessary. Freeze all other arguments at
+arbitrary parameters in their sorts.
+
+
+Write $Y\in\PP_b$ and $V\in\PP_a$ for the chosen pair
+and $X\in\PP_b$ for the third argument. Negating the
+test if necessary, write the resulting relation as
+\begin{equation}\label{eq:R}
+    R(Y,X,V)\quad\Longleftrightarrow\quad
+       X\ \triangleleft\ H(Y,V),\qquad
+       H(Y,V)=\eta(V-\lambda Y)+\kappa ,
+\end{equation}
+where $\triangleleft$ is either $<$ or $\le$,
+$\lambda>0$ and $\eta\ne0$. The parameter contribution
+is in $\kappa$. Only the relation $R$ is used in the
+interpretation.
+
+There are two definable total preorders on the $b$-sort.
+Define $X\preceq_x X'$ if
+\[
+           \forall Y,V\quad R(Y,X',V)\ \Longrightarrow\ R(Y,X,V).
+\]
+Define $Y\preceq_y Y'$ if
+\[
+           \forall X,V\quad R(Y',X,V)\ \Longrightarrow\ R(Y,X,V)
+\]
+when $\eta>0$, reversing this implication when $\eta<0$.
+Both preorders extend the ordinary non-strict order
+in the sense that $X\le X'$ implies $X\preceq_x X'$,
+and likewise for $Y$. Write $\sim_x,\sim_y$ for
+their equivalences. Each equivalence class is an
+interval of the ordinary order, and $R$ is invariant
+under replacement in the corresponding argument by
+a member of the same class.
+
+Both preorders have infinitely many finite classes.
+For any $X$ first make $H(Y,V)>X$ by increasing $V$
+or $Y$ according to the sign of $\eta$. This test
+separates $X$ from every sufficiently large $X'$.
+For fixed $Y$ and $X$ choose $V$ so large that
+$R(Y,X,V)$ holds for positive $\eta$ and fails for
+negative $\eta$. Then the answer is reversed at
+every sufficiently large $Y'$. These separations
+prove the assertions. The quotient orders have
+type $\omega$ and their successors are first-order
+definable on representatives.
+
+
+Call a $y$-class a reader of an $x$-class if, on representatives,
+\begin{equation}\label{eq:read}
+         \exists V\quad R(Y,X,V)\ \wedge\ \neg R(Y,X',V),
+\end{equation}
+with $X'$ representing the immediate $x$-successor.
+Take intervals of classes on both sides by specifying
+the two endpoints of each. Within the $y$-interval
+call a class active if it reads some class of the
+$x$-interval. Activity and consecutive active classes
+are definable, and both intervals are finite.
+
+\section{Writing an arbitrary finite word}\label{s:writing}
+\begin{lemma}\label{l:word}
+Fix the parameters in \eqref{eq:R}. Let $w$ be a word
+on $\{0,\ldots,n\}$ in which every letter occurs.
+There are intervals of classes as above whose $x$-interval
+has $n+1$ classes in order, and whose successive active
+$y$-classes read exactly the letters of $w$ in order,
+one each.
+\end{lemma}
+\begin{proof}
+We shall use units of a future $b$-power $b^k$.
+For a phase $z\in(0,1)$ consider the normalized grids
+$b^h,a^{j-z}$ with integer indices. Let
+\[
+                 x_i=b^i\quad(0\le i\le n+1),\qquad
+                 D_i=(x_i+x_{i+1})/2\quad(0\le i\le n).
+\]
+Choose $0<\eps<1$ below one quarter of every gap
+$x_{i+1}-x_i$. At a designated exponent $s$ for letter
+$i$ we require, for some integer $j$,
+\begin{equation}\label{eq:target}
+                |\eta(a^{j-z}-\lambda b^s)-D_i|<\eps .
+\end{equation}
+At every other $h$ between the first and last designated
+exponents require that for no $j$ do we have
+\begin{equation}\label{eq:hit}
+                |\eta(a^{j-z}-\lambda b^h)|\le x_{n+1}+1 .
+\end{equation}
+
+
+On the circle put
+\[
+                       z_h=\{-h\tau-\log_a\lambda\}.
+\]
+For sufficiently large $h$, \eqref{eq:hit} implies
+$\dist(z,z_h)\le C b^{-h}$ by taking logarithms.
+At $z_s$ the leading powers agree exactly for a suitable
+$j$. Near this point the derivative of $a^{j-z}$ has
+magnitude comparable to $b^s$. Hence for each target
+in \eqref{eq:target} we can move $z_s$ by at most
+$C b^{-s}$ and retain a closed interval of radius
+$r b^{-s}$ about the displaced point, for fixed
+$r>0$. Increase $C$ so this entire interval lies
+within $C b^{-s}$ of $z_s$. We take all centers away
+from the endpoints of $(0,1)$.
+
+Fix $D$ so large that
+\[
+                    \sum_{h>s+D}4C b^{-h}<2r b^{-s}/10
+\]
+for every $s$. For $1\le t\le D$ the distance between
+$z_s$ and $z_{s+t}$ is $\|t\tau\|_{\R/\Z}>0$.
+Thus on the interval for $s$ there can be no hit
+at $s+1,\ldots,s+D$ when $s$ is sufficiently large.
+Start at any arbitrarily large $s$ with center in
+the middle half of $(0,1)$, imposing the first target.
+
+Suppose the last exponent chosen was $s'$ with
+retained interval $I$ of length $2r b^{-s'}$.
+All positions from the first through $s'+D$ are
+protected on $I$, apart from the designated ones.
+Choose a large continued fraction convergent denominator
+$Q$ of $\tau$ and put $H=\lceil 3\log_b Q\rceil>s'+D$.
+Try $H<s<Q$ with $z_s$ in the middle half of $I$.
+Among $0\le s<Q$ the proportion in any interval
+is its length plus $O(1/Q)$ by comparison with
+the translated convergent mesh. Discard centers
+within $2C b^{-h}$ of $z_h$ for any $s'+D<h\le H$.
+
+
+By the choice of $D$ this removes a proportion at
+most $|I|/10+O(H/Q)$. The excluded initial indices
+cost another $O(H/Q)$, so some center remains.
+The retained interval for its target lies inside $I$
+and its displacement bound $C b^{-s}$ preserves
+the exclusions through $H$.
+
+For $H<h<s$ use the best-approximation inequality
+for the preceding convergent to obtain
+\[
+        \dist(z_h,z_s)=\|(s-h)\tau\|_{\R/\Z}>1/(2Q).
+\]
+Indeed $0<s-h<Q$ and the preceding denominator is
+strictly below $Q$. Both the hit tolerance and the
+displacement are $O(Q^{-3})$. Thus there are no
+intervening hits. The fixed-offset argument above
+protects the next $D$ positions. This completes the
+induction for any finite word.
+
+Choose arbitrarily large $k$ with $z=\{k\tau\}$ in
+the final interval. Multiplication by $b^k$ gives
+actual powers since $b^k a^{j-z}=a^{j+\lfloor k\tau\rfloor}$.
+Take $k$ large enough for all the required exponents
+to be nonnegative and for $|\kappa|b^{-k}<\min(1,\eps)$.
+At each designated exponent $s$ for letter $i$ the
+value of $H(b^{k+s},V)/b^k$ is strictly between
+$x_i$ and $x_{i+1}$ for the designated $V$.
+Thus $b^k x_i$ and $b^k x_{i+1}$ are in distinct
+$x$-classes for every $i\le n$, since every letter
+occurs. They are consecutive in the ordinary grid,
+so these classes are consecutive in the quotient.
+Take the $x$-interval from the class of $b^k x_0$
+to that of $b^k x_n$.
+
+For all $h$ in the designated range, any reading
+of this interval must give \eqref{eq:hit}, using
+the displayed representatives in \eqref{eq:read}.
+There is at most one such $V$ per $h$ since all
+possible normalized values lie in a bounded interval
+about $\lambda b^h$, and the first exponent was taken
+arbitrarily large. Thus only designated exponents read,
+with exactly their intended letters.
+
+
+Each designated $Y$ is alone in its $y$-class.
+If $Y'\sim_y Y$ then the same $V$ witnesses the
+same two tests in \eqref{eq:read}. Subtracting,
+\[
+                  |Y-Y'|\le b^k x_{n+1}/|\eta\lambda| .
+\]
+This is smaller than $Y(1-1/b)$ by the choice of
+the first exponent, forcing equality.
+Take the $y$-interval between the first and last
+designated classes. The active classes are now exactly
+the stated word.
+\end{proof}
+
+\section{Interpreting graphs}\label{s:graph}
+Choose parameters for the two intervals, requiring
+at least two $x$-classes and at least one $y$-class.
+Use the first $x$-class as a separator $\#$ and the
+remaining classes as vertices. Define a directed edge
+from $u$ to $v$ if four consecutive active classes
+read respectively
+\[
+                               \#,\ u,\ v,\ \# .
+\]
+These are first-order formulas using just $R$.
+For arbitrary parameters satisfying the requirements
+they give a finite directed graph, even if a reader
+has several possible outputs. Formally, vertex
+quantifiers run over representatives and equality
+is replaced by $\sim_x$.
+
+Given a directed graph on $1,\ldots,n$, start the
+word with
+\[
+                            \#\,1\,\#\,2\,\#\,\cdots\,n\,\#
+\]
+and then append $u\,v\,\#$ for every directed edge,
+in any order. Every letter occurs and the four-letter
+test recovers exactly the edges, including loops.
+Use Lemma~\ref{l:word} with letter zero as $\#$.
+This realizes the graph.
+
+Finite satisfiability for a single binary relation is
+undecidable by Trakhtenbrot's theorem \cite{Trak}.
+Translate a sentence by the fixed interpretation
+and quantify all its parameters existentially, including
+any frozen arguments of the original inequality.
+The result is true exactly when the given sentence has
+a finite nonempty model. This proves the negative
+assertion of Theorem~\ref{t:main}.
+
+
+\paragraph{Finite checks.}
+The companion \path{check_comparison_arity.py} tests
+$335{,}360$ block comparisons using rational representatives
+of phases. On actual powers it checks $18{,}000$ rows
+of finite comparison profiles and $2{,}156$ readings,
+including both signs of $\eta$ and both strict and weak
+comparisons. It independently checks the word decoder
+on all $530$ labeled directed graphs with one through
+three vertices and loops allowed. Realization of arbitrary
+word lengths is established by the rotation argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Two} \emph{Two universal integers in arithmetic with
+two power predicates}, companion manuscript \path{two-challenges.tex}.
+\bibitem{Budgets} \emph{The first undecidable universal block for
+each witness budget}, companion manuscript \path{budgets.tex}.
+\bibitem{Seven} \emph{Seven universal integers suffice against
+one power}, companion manuscript \path{one-seven.tex}.
+\bibitem{MSU} A. Muchnik, A. Semenov and M. Ushakov,
+\emph{Almost periodic sequences}, Theoretical Computer Science
+\textbf{304} (2003), 1--33.
+\bibitem{Trak} D. Kirst and D. Larchey-Wendling,
+\emph{Trakhtenbrot's Theorem in Coq: Finite Model Theory
+through the Constructive Lens}, Logical Methods in
+Computer Science \textbf{18}(2) (2022), article 17.
+\end{thebibliography}
+\end{document}

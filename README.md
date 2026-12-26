@@ -40,4 +40,4 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 
 ## Additional dated research drafts — 26 December 2026 UTC
 
-- [Two-power universal boundary](research-drafts/two-power-universal-boundary-2026-12-26/README.md): Decision through four universal power challenges and hardness at five for a finite outer existential block, with the one-outer question distinguished. Research drafts.
+- [Two-power universal boundary](research-drafts/two-power-universal-boundary-2026-12-26/README.md): Sharp draft boundaries: one power (6 decidable / 7 r.e.-complete), one ordinary integer (5 / 6), two or more witnesses (4 / 5); fixed sorted seven challenges, single-comparison dichotomy, and integer grid dimension. Research drafts.

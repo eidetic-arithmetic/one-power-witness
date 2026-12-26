@@ -1,0 +1,923 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\spn}{\operatorname{span}_{\Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\scal}{\operatorname{sc}}
+\title{Integer dimension on arbitrary arithmetic grids\\
+\large Counting with unrestricted relations on smooth numbers}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Expand ordered addition on the integers by arbitrary relations
+supported on the positive integers with prime factors in a
+fixed finite set. Every nonempty definable set has an integer
+dimension $k$. It contains arbitrarily large $k$-dimensional
+arithmetic grids with one fixed list of step vectors. Every
+arithmetic grid of side $M$, however skew or widely spaced,
+meets it in $O(M^k(1+\log M)^C)$ points. This holds for
+all quantifier prefixes, even with arbitrary computations
+coded on the smooth numbers. For two independent power
+predicates, we compute the dimension of projections defined
+using any existential block followed by four universal
+integers. We give the sharp logarithmic exponent in terms
+of the formula budgets. A single fixed grid direction
+matrix then gives full grids of linear side inside boxes
+centered at the origin at a positive density of geometric
+scales. We include the corresponding sharp result for
+one free integer and five universal integers.
+\end{abstract}
+
+\section{Statements}\label{s:main}
+Fix a finite set $\mathcal S$ of primes. Let $\Gamma$ be
+the set of positive integers with all prime factors in
+$\mathcal S$, including one. The language has order, addition,
+constants and fixed congruences on $\Z$, with any relations
+$R\subseteq\Gamma^j$ of any finite arity, including $\Gamma$
+itself. These relations need not be computable. This covers
+arbitrary relations on the powers of any fixed finite list
+of integer bases.
+
+Write $[M]=\{0,\ldots,M-1\}$. A grid of rank $s$ and side $M$
+in $\Z^d$ means
+\begin{equation}\label{eq:grid}
+                     x_0+V[M]^s
+\end{equation}
+with integer $x_0,V$ and $s$ linearly independent columns
+in $V$. Rank zero gives a singleton. The following results
+also hold on $\N$ with $0\in\N$, by imposing domain
+conditions.
+
+\begin{theorem}[Unrestricted quantifiers]\label{t:all}
+Every nonempty definable $S\subseteq\Z^d$ has an integer
+$0\le k\le d$ with the following properties.
+\begin{enumerate}
+\item For some fixed rank-$k$ matrix $V$, the set contains
+a grid \eqref{eq:grid} with that matrix at every side $M$.
+\item It has a finite cover by sets of the form
+\begin{equation}\label{eq:cover}
+       \left\{x\in\Z^d:Lx=\beta+\sum_{j=1}^{m}v_j P_j,\
+                                       P_j\in\Gamma\right\},
+\end{equation}
+where $L$ has $d-k$ independent rows, the data are rational,
+and the powers or smooth integers $P_j$ may be chosen
+independently. In this display membership means existence
+of the $P_j$.
+\item Every grid \eqref{eq:grid} of rank $s$ meets $S$ in
+at most
+\begin{equation}\label{eq:bound}
+        O\big(M^{\min(k,s)}(1+\log M)^{m|\mathcal S|}\big)
+\end{equation}
+points, uniformly in $V$ and $x_0$, taking $m$ the largest
+arity of a cover as in part 2. If each variable in a
+cover ranges over powers of a single fixed base per
+position, the exponent is $m$.
+\end{enumerate}
+In particular the maximum rank of arbitrarily large grids
+in $S$, even allowing the step vectors to vary, is $k$.
+Also $k$ is the limit of the logarithm of the maximum count
+in a translated cube of side $M$ divided by $\log M$.
+\end{theorem}
+
+For the last assertion the fixed matrix in part 1 fits a
+grid of side $\gg M$ into a translate of such a cube,
+and the upper bound follows from part 3. We call $k$
+the grid dimension. For $k=0$ we will even count distinct
+image points for affine images of boxes of any fixed
+rank, allowing dependent steps.
+
+\paragraph{The effective result.}
+Now use only two predicates $\PP_a=a^\N,\ \PP_b=b^\N$
+for fixed multiplicatively independent integers $a,b>1$,
+besides the ordered additive language. Take $d\ge1$ and a set
+\begin{equation}\label{eq:prefix}
+       S=\{x\in\Z^d:\exists z\ \exists p\ \forall y\
+                                               \varphi(x,z,p,y)\},
+\end{equation}
+where $z$ is a tuple of $e$ ordinary integers,
+$p$ a tuple of $f$ powers with prescribed bases, and
+$\varphi$ is quantifier-free. In every conjunctive alternative
+of $\neg\varphi$, bound the rank over $\Q$ of the coefficient
+rows of $y$ in the positive power literals by $r$.
+In particular $r$ ordinary universal integers suffice for
+this bound.
+
+\begin{theorem}[Effective dimension and a sharp count]\label{t:effective}
+Suppose $r\le4$, or $d=1$, $e=f=0$ and $r\le5$.
+One can decide emptiness of \eqref{eq:prefix} and otherwise
+compute its grid dimension $k$. If $k<d$ the cover
+\eqref{eq:cover} can be computed with single-base powers
+at each position and
+\begin{equation}\label{eq:m}
+                          m\le f+(e+d-k)(r+1).
+\end{equation}
+In particular this is an exponent in \eqref{eq:bound},
+and it is optimal for the stated budgets even for ordinary
+cubes. If $k=d$ use $m=0$.
+
+There are a computable rank-$k$ integer matrix $V$,
+a positive integer $u$ and computable constants $C,c>0$
+such that
+\begin{equation}\label{eq:box}
+      S\cap[-C a^{un},C a^{un}]^d
+       \quad\text{contains a translate of}\quad
+                  V[\lfloor c a^{un}\rfloor]^k
+\end{equation}
+for a set of $n$ of effectively positive lower density.
+In particular for $d=1$ the existence of arbitrarily long
+arithmetic progressions is decidable. In the positive case
+one fixed step works with no missed points on intervals
+of the indicated lengths.
+\end{theorem}
+
+For a given cover the constant in the arbitrary-grid
+bound is effective, uniformly in the rational data of
+the cover, by the quantitative result in Section~\ref{s:skew}.
+That result extends to arbitrary rational multiplicative
+groups of bounded rank in the individual summands.
+The existence of a cover for arbitrary relations on smooth
+numbers entails no decision claim in that language.
+The computation of the cover and the large grids
+in Theorem~\ref{t:effective} uses only the indicated
+fragment with two power predicates.
+
+\section{Ordinary variables and power cuts}\label{s:cuts}
+
+\begin{lemma}\label{l:cut}
+Every formula of the unrestricted language with free
+integer tuple $x$ can be expressed using only quantification
+over $\Gamma$, with arbitrary relations on those variables
+and with the dependence on $x$ confined to fixed congruences
+and signs of finitely many rows
+\begin{equation}\label{eq:row}
+                   \lambda x+\beta+\sum_i c_i P_i ,
+       \qquad P_i\in\Gamma ,
+\end{equation}
+with rational coefficients.
+\end{lemma}
+\begin{proof}
+Replace $R(t_1,\ldots,t_j)$ by the existence of
+$P_1,\ldots,P_j\in\Gamma$ agreeing with the arguments
+and satisfying $R$. Remove ordinary bound variables from
+the inside out, using negation for universal quantification.
+
+For one variable $w$ to be chosen existentially, the inner
+quantifiers now range only over $\Gamma$. Fix the residue
+of $w$ at a common modulus $D$. All cuts $w=-U/c$ coming
+from signs of $cw+U$ with $c\ne0$, over \emph{all}
+assignments of the inner variables, lie in a fixed rational
+grid. At a witness take the greatest cut at or below it.
+Keep equality or move to the first member of the residue
+strictly above that cut. If every cut is above it, move
+to the last member below the least cut. With no cuts take
+a fixed residue representative. All signs for all assignments
+are preserved at once. Thus it suffices to try finitely
+many forms $w=(-U+j)/c$ with bounded integral $j$ after
+clearing denominators in the rows. Introduce fresh
+existential variables over $\Gamma$ for the chosen cut,
+checking integrality and residue. Substitute into the
+original test, so any success really gives a witness.
+This proves the assertion by induction. This use of cuts
+is the one in \cite[Section~2]{Two}.
+\end{proof}
+
+
+We record a quantitative version in the setting of
+\eqref{eq:prefix}. Apply the violation argument of
+\cite[Section~2]{Two}, up to the substitution for ordinary
+outer witnesses. Name the power values on a basis of
+the positive rows. After fixing small slacks and avoiding
+the moving negative tests by a bounded walk, Presburger
+elimination removes the remaining linear variables.
+This leaves universal tests on at most $r$ power slots
+per clause, with signs, congruences and affine power
+memberships. Treat a membership locally as equality
+to one extra power when taking cuts. Each of the $e$
+ordinary existential variables can thus be replaced by
+a rational affine expression using at most $r+1$ new
+existential powers, in addition to the powers already
+introduced. Substitute in the original membership syntax.
+As in Lemma~\ref{l:cut}, none of these substitutions
+requires a test of extremality.
+
+Consequently \eqref{eq:prefix} is a finite union of projections
+of systems with two requirements.
+\begin{enumerate}
+\item Choose at most $f+e(r+1)$ outer powers in prescribed
+bases.
+\item Impose tests on $x$, the chosen powers and at most
+$r$ universally quantified power slots per clause,
+allowing Boolean combinations of fixed congruences,
+linear signs and power memberships of rational affine
+expressions.
+\end{enumerate}
+A cut in $x$ now uses the outer powers and at most
+$r+1$ further powers. A membership on a rational argument
+requires integrality, included by a congruence.
+
+\begin{lemma}[Directions left by the cuts]\label{l:directions}
+Let $k$ be the greatest rank for which arbitrarily large
+grids in one fixed direction matrix occur in $S$.
+Then there is a cover as in Theorem~\ref{t:all}, part 2.
+For \eqref{eq:prefix} this cover exists with the bound
+\eqref{eq:m} when $k<d$.
+\end{lemma}
+\begin{proof}
+Assume $k<d$. List the nonzero rows $\lambda$ of
+\eqref{eq:row}, including the rows from memberships
+written as equalities. In the projected case fix
+a witness of the outer powers for each point throughout
+its test. Let $D$ fix all congruences under translation
+by $D\Z^d$.
+
+For each subset of the list of rank less than $d-k$ choose
+$k+1$ independent integral directions in its kernel with
+coordinates divisible by $D$. There are finitely many such
+choices. Take $J$ so large that no grid of side $J$ on
+any of those matrices occurs in $S$. Let $H$ bound
+$|\lambda V n|$ over the whole list, those matrices,
+and $n\in[J]^{k+1}$.
+
+At $x\in S$ mark $\lambda$ if for some assignment of the
+power or smooth variables its row has absolute value
+at most $H$, using the fixed outer powers when present.
+If the marked rows have rank less than $d-k$, take the
+matrix selected for them. The entire grid $x+V[J]^{k+1}$
+preserves every comparison on every assignment. The marked
+rows are unchanged, and all other rows keep their strict
+signs. All quantifiers therefore give the same answer.
+This contradicts the choice of $J$.
+
+Take $d-k$ independent marked rows with their assignments.
+The errors of absolute value at most $H$ lie in a fixed
+rational grid and have only finitely many possibilities.
+Solving for the displayed linear functionals of $x$ gives
+\eqref{eq:cover}. In the projected case use the common
+$f+e(r+1)$ outer powers only once, and add at most $r+1$
+for each of the $d-k$ rows.
+\end{proof}
+
+\section{Sparse sums in a skew grid}\label{s:skew}
+The issue in counting \eqref{eq:cover} on an arbitrary
+grid is that its steps might dwarf every function of the
+side $M$. We first give the arithmetic estimate we use.
+We use the absolute logarithmic affine height $h$. For an
+algebraic tuple $u$ in a number field $F$ this is the sum of
+$\log\max(1,|u_1|_v,\ldots,|u_n|_v)$ over places, weighted
+by local degrees divided by $[F:\Q]$, with $|p|_v=p^{-1}$
+above $p$. It dominates each coordinate height and is at most
+their sum. Scalar height is invariant under inversion and
+subadditive under products. On a rational number it is the
+logarithm of the maximum of the absolute numerator and
+denominator in lowest terms.
+
+\begin{lemma}[Uniform diameter classes]\label{l:height}
+Let $\ell\ge2$, $B\ge1$, $c_i\in\overline\Q^*$ and
+$\Delta\subset(\overline\Q^*)^\ell$ a multiplicative
+subgroup of rank at most $R$. Consider all
+\[
+       \sum_{i=1}^\ell c_i x_i z_i=0,\qquad
+       x\in\Delta,\quad z_i\in\overline\Q^*,\quad h(z_i)\le B
+\]
+with no proper nonempty vanishing subsum. The solutions
+can be covered by $O_{\ell,R}(1)$ classes such that, for
+any two members of a class and all $i,j$,
+\[
+          h\left(\frac{x_i/x_j}{x'_i/x'_j}\right)
+                      \ll_{\ell} B .
+\]
+Both bounds are effective and independent of the coefficients.
+\end{lemma}
+\begin{proof}
+For $\ell=2$ the equation gives the bound $4B$ in one
+class. Otherwise put $n=\ell-1$ and normalize to
+$\sum_{i=1}^n y_i=1$, where
+\[
+       y_i=u_i w_i,\qquad
+       u_i=-\frac{c_i x_i}{c_\ell x_\ell},\qquad
+       w_i=\frac{z_i}{z_\ell}.
+\]
+The $u$ lie in a group of rank at most $R+1$, adjoining
+the single vector of coefficient ratios with their signs to
+the image of $\Delta$ under $x\mapsto(x_i/x_\ell)_{i<\ell}$.
+We have $h(w)\le2nB$. Set $\eta_n=n^{-1}\exp(-(4n)^{3n})$.
+All solutions with $h(u)\le2nB/\eta_n$ form one admissible
+class, by setting $u_\ell=1$ and using subadditivity on
+the four factors of the quotient. For the rest,
+$h(w)\le\eta_n(1+h(u))$. By Evertse, Schlickewei and
+Schmidt \cite[Theorem~2.1]{ESS}, the corresponding $y$
+lie in at most $\exp((5n)^{3n}(R+2))$ proper linear
+subspaces of $\overline\Q^n$.
+
+Each such subspace gives a fixed second equation
+$\sum_i d_i c_i x_i z_i=0$ with $d_\ell=0$ and some
+$d_i\ne0$. Take two distinct values $a_0,a_1$ among
+the $d_i$. For each $j=0,1$, partition
+$\sum_i(d_i-a_j)c_i x_i z_i=0$ into minimal zero
+subsums after omitting zero coefficients. All blocks
+are shorter. Join indices in a common block of either
+partition. Every connected component gives zero in
+both shifted equations. Subtraction shows its original
+sum is zero, so the graph is connected.
+
+For each pair of partitions apply induction to every
+block with the projected group and the new fixed coefficients.
+Refine by the class in each block. The number of choices
+is effectively bounded in terms of $\ell,R$ by multiplying
+the bounds for at most $2\ell$ blocks and counting pairs
+of partitions. Along paths of length at most $\ell-1$,
+subadditivity now gives the claimed diameter bound.
+This argument needs no knowledge of the subspaces or
+of the locations of the classes.
+\end{proof}
+
+\begin{lemma}[Affine images of a box]\label{l:image}
+Take rational vectors $v_1,\ldots,v_m$, multiplicative
+subgroups $G_j\subset\Q^*$ of finite ranks $r_j$, and set
+\[
+             \mathcal A=\left\{\sum_{j=1}^m v_j P_j:
+                                             P_j\in G_j\right\}.
+\]
+For every affine map $T$ from $\Q^s$ to that vector space,
+\begin{equation}\label{eq:image}
+       |\mathcal A\cap T([M]^s)|\ll_{s,m,\sum r_j}
+                          (1+\log M)^{\sum r_j},
+\end{equation}
+effectively and uniformly in the vectors, groups and map.
+In particular the exponent is $m|\mathcal S|$ for
+$P_j\in\Gamma$, and $m$ for $P_j\in\PP_{g_j}$ with one
+integer base $g_j>1$ per position.
+\end{lemma}
+\begin{proof}
+Embed the rational target space linearly over $\Q$ into
+$\overline\Q$, for example using the powers of an algebraic
+number of sufficiently large degree. In this scalar notation
+write the equality as
+\[
+                \sum_j v_jP_j-b_0-\sum_{i=1}^s b_i n_i=0,
+                       \qquad n\in[M]^s .
+\]
+Omit zero terms and delete zero subsums on the left
+power side until none remain. Remember the surviving
+indices. Partition the resulting equality into minimal
+zero subsums. Each surviving power belongs to a block
+also containing a term from the affine map.
+
+Fix these patterns and apply Lemma~\ref{l:height} to
+each block with $B=1+\log M$. Use the fixed coefficients
+$v_j,-b_i$, group entries $P_j$ or $1$, and height-bounded
+factors $1$ or $n_i$. Refine by all block classes.
+Comparing to an affine term in the same block shows that
+$h(P_j/P'_j)\ll_{s,m} B$ within a class for each surviving $j$.
+
+The prime valuation vectors of $G_j$ span a rational
+space of dimension $r_j$, since the valuation map has
+kernel contained in $\{\pm1\}$. Choose $r_j$ prime
+coordinates separating this space. In each selected
+coordinate the valuations within a class differ by at most
+$h(P_j/P'_j)/\log 2$. Thus each surviving variable has
+$O_{s,m,r_j}(B^{r_j})$ choices, including possible signs.
+Their values determine the image, with the empty sum
+giving just zero. Counting the boundedly many patterns
+and classes proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:all}]
+Apply Lemma~\ref{l:directions}. For each set in
+\eqref{eq:cover} take $T(n)=L(x_0+Vn)-\beta$ in
+Lemma~\ref{l:image}. Every fiber has dimension at most
+$\min(k,s)$, because $V$ is injective and $\ker L$
+has dimension $k$. Projection onto a suitable subset
+of coordinates bounds the number of integer indices
+in each fiber by $M^{\min(k,s)}$. Summing proves
+\eqref{eq:bound}. This precludes grids of rank greater
+than $k$ and unbounded side for any choice of steps.
+If $k=0$, the same estimate counts distinct image points
+even for dependent steps, since $L$ is then injective.
+\end{proof}
+
+
+\section{Independent integer coordinates}\label{s:independent}
+We now prove Theorem~\ref{t:effective}. Emptiness is
+decidable by \cite{Four} or \cite{Budgets}.
+Assume $S$ nonempty, using the reduced universal systems
+of Section~\ref{s:cuts}. We call each power quantified
+universally in one such clause a slot.
+
+Start a menu with $x$, the outer powers, $1$ and all
+constant powers. Iteratively adjoin both power floors
+of all rational linear combinations of the available
+terms and all fixed shifts of the exponents, clamping
+at $1$. These powers remember their base. The integer
+coordinates alone are not designated powers.
+A finite test requires the universal systems on
+the listed power terms of their specified bases, for
+some choice of the outer tuple including $x$. Each
+such test is decidable by existential decision
+\cite{KLNOW}, using the linear graphs with power
+predicates for the floors. Test each disjunct separately.
+
+On a sequence of tuples passing increasing finite
+exhaustions, pass to a subsequence with eventual signs
+of all rational linear combinations of menu terms, limits
+of their ratios in the extended line whenever defined,
+and eventual residues of integer terms and power
+exponents at every modulus. Identify eventually equal
+sequences. Write $\mathcal U$ for the rational span
+of $1$ and all menu powers, and put
+\begin{equation}\label{eq:rank}
+                   j=\dim_\Q
+            \frac{\mathcal U+\spn(x_1,\ldots,x_d)}
+                 {\mathcal U}.
+\end{equation}
+Every bounded term is constant by its rational grid,
+so $j>0$ entails escape in at least one coordinate.
+
+\begin{lemma}[From independent coordinates to boxes]\label{l:boxes}
+If $j>0$ in \eqref{eq:rank}, there are data as in
+\eqref{eq:box} with rank $j$. The existence of such
+a sequence with rank $j$ ensures the success of an
+effective certificate search for these data.
+\end{lemma}
+
+\begin{proof}
+Choose $j$ coordinates $y$ of $x$ representing a basis
+modulo $\mathcal U$. We reuse $y$ as a free parameter
+since the original universal integers have already
+been removed. There is an exact identity
+\begin{equation}\label{eq:form}
+                         x=D_0 y+D_1 Z+d_0
+\end{equation}
+with rational matrices and vector, where $Z$ is a
+finite tuple of growing menu powers, including all
+growing outer powers. On the selected coordinates
+$D_0$ is the identity and the other terms vanish.
+All bounded outer powers are constant.
+An affine power membership after substitution is
+called moving if its argument has nonzero coefficient
+row on $y$. Every moving membership is eventually
+false on each fixed menu tuple. Otherwise equality
+to its own power floor holds eventually, contradicting
+the independence of the classes of $y$. Temporarily
+replace these memberships by false in the matrix.
+All other memberships are now on rational affine
+expressions of powers alone. They reduce to signs
+by the pure powers lemma \cite[Lemma~1.3]{Two} and
+projection of one power.
+
+\paragraph{The common placement.}
+Fix the eventual residue of $y$ at a common modulus
+$D$ large enough to ensure that $D D_0$ is integral
+and all needed congruences are preserved under shifts
+in $D\Z^j$. Keep fixed also the residues of $Z$ at
+a sufficiently large modulus, including the denominators
+from \eqref{eq:form}. Split every power into a finite
+prefix and exponent progressions as in
+\cite[Section~3]{Budgets}, using common new bases
+$\alpha=a^u,\ \gamma=b^v$ so all required residues
+are fixed on each progression. On the original sequence,
+the new power floors at growing scales are fixed shifts
+of old floors by eventual exponent classes. Thus the
+new powers used on the old sequence all come from
+menu terms after restoring the fixed factors.
+
+For $r\le4$ use the proof of \cite[Sections~3--5]{Four}
+with original space
+\[
+                          V_0=\spn(1,y,Z).
+\]
+We give the details of why free parameters are allowed.
+Use the scales given by finite positive limits of
+ratios of absolute values. All scales of $V_0$ occur
+in the span of menu terms, and floors of their positive
+representatives are available. Form the marked scales
+of that proof, taking three rounds adjoining both
+anchors at all scales, then the additional marking in
+decreasing order of boundaries from the first round.
+At each boundary use every choice of at most three
+higher marked scales and adjoin both anchors once more
+at all resulting scales at or below that boundary.
+The space $V$ generated by $V_0$ and all marked anchors
+has basis
+\[
+         1,\quad y_1,\ldots,y_j,\quad
+                        \text{all distinct positive marked anchors}.
+\]
+In fact every $Z_i$ is a fixed multiple of its anchor,
+the selected coordinates are independent modulo
+$\mathcal U$, and the anchors are independent together
+with $1$ by \cite[Lemma~1.3]{Two}.
+
+Filter the span of the nonconstant basis vectors by
+scale. At irrational relative ratios between the two
+anchors, the local comparison of \cite[Lemma~2.1]{Four}
+allows arbitrary additional independent leading
+coordinates. At rational ratios keep those leading
+coordinates and pay the exact lower correction for
+the second anchor up to the placement error.
+Use the passive scale rescaling and the gap protection
+of that proof, with all slot sublists included.
+A formally constant row has zero coefficients on every
+positive marked anchor and every selected $y_i$.
+Thus it is exact on the replacement. On other rows
+errors $o(S_{\min})$ are permitted at fixed shifts,
+where $S_{\min}$ is the smallest positive scale size.
+The matching proof of \cite[Section~5]{Four} now applies.
+Indeed its marking lemma uses the two-dimensional bound
+on the span of \emph{slots} at a common marked scale.
+Adding free coordinates to $V_0$ does not increase that
+bound. All slot zeros without thresholds are separate
+by base, and movement of a group in a gap uses only
+the floors of the lower endpoint. Consequently any
+sequence of nonexempt failures on the new models would
+give a fixed failing menu tuple eventually on the
+original sequence, including all rows simultaneously.
+These are the same verifications as in the four-slot
+part of \cite[Lemma~3.1]{Budgets}.
+
+For $d=1,e=f=0,r=5$, positive $j$ means precisely
+the independent case of \cite[Lemma~2.2]{Budgets}.
+Use the placement of \cite[Lemma~3.1]{Budgets}
+directly, reflecting the free coordinate if it is
+eventually negative. There are no outer powers to
+consider in that case.
+
+
+\paragraph{What the placement certifies.}
+At stage $H\to\infty$ the prescribed coordinates for
+$y$ are real affine expressions in
+\begin{equation}\label{eq:template}
+                A=\alpha^n,\qquad
+                B=\gamma^{\lfloor n\log_\gamma\alpha\rfloor}.
+\end{equation}
+Indeed the free lifted coordinates are fixed leading
+values times placed sizes and the basis anchors are
+fixed shifts of $A,B$ at that stage. Approximate the
+coefficients to accuracy $1/H$ by rational vectors
+$p,q,d'$. Allow the entire box
+\begin{equation}\label{eq:free}
+                 \|y-pA-qB-d'\|_\infty\le A/H
+\end{equation}
+in the chosen residue. The error is at most
+$4A/H=o(S_{\min})$ since the smallest placed size
+is $\alpha^{n+s_1}$ with $s_1\to\infty$. The tuple
+$Z$ consists of fixed rational multiples of $A,B$
+at that stage, and \eqref{eq:form} gives a rational
+affine template for $x$ in $y,A,B$. It is integral
+on the chosen residue. It satisfies $\|x\|_\infty\le C A$
+for a rational $C$ fixed at that stage.
+
+More precisely, by \cite[Theorem~5.2]{Centers} there is
+a phase interval $I$ of positive length with rational
+endpoints in $z=B/A\in(1/\gamma,1)$. Use a closed
+subinterval retaining more than half its length,
+measured in $-\log_\gamma z$. For all $n$ beyond
+a cutoff in this interval, the modified conditions
+hold on all of \eqref{eq:free} for every nonexempt
+tuple, at every sufficiently late stage. Indeed the
+placement allows arbitrary such choices of $n$ and
+perturbations at successive stages.
+An exempt tuple has a subsum $U$ from a finite list
+of slot coefficient patterns with both bases occurring,
+no nonempty same-base zero subsum and
+\begin{equation}\label{eq:tail}
+        \text{largest participating $\alpha$-power}>\alpha^F A,
+                       \qquad |U|\le K A
+\end{equation}
+for positive integers $F,K$. By the effective density
+estimate of \cite[Lemma~5.1]{Centers}, the upper density
+of indices allowing any such tuple is bounded by
+\begin{equation}\label{eq:cost}
+             C_0 K\sum_{i>F}(1+i)^{l-2}\alpha^{-i}
+\end{equation}
+for an effective constant $C_0$ depending on the lists,
+bases and arity bound $l\ge2$. The sum can be made
+less than a quarter of the retained phase length.
+
+These data are searchable. Guess the outer powers as
+constants or fixed multiples of $A,B$ on specified
+progressions. Guess the rational template for $x$ with
+selected coordinates $y$, the box, the residue, the
+progression splits of the universal slots, the interval,
+the cutoff, the exemption lists and their integer bounds.
+Require a full split of each grid with its finite prefix,
+$D D_0$ integral, rank $j$ as witnessed by the selected
+coordinates, and the strict upper density test just
+given. The last test is semidecidable by approximation.
+Check universally on the indicated parameter range that
+the outer power templates are of the required sorts,
+that $x$ is integral with the size bound, and that every
+nonexempt tuple satisfies the reduced conditions after
+setting moving memberships to false. Movement is read
+directly from the coefficients of $y$ after applying
+the guessed templates.
+
+Any failure of these checks is existential power
+arithmetic, decidable by \cite{KLNOW}. Indeed $B\le A<\gamma B$
+fixes \eqref{eq:template} on the two grids, and the
+box and exemption tests are linear after clearing
+fixed denominators. Membership on the old grids can
+be written as a finite disjunction of membership in
+fixed multiples of the new grids. No recovery of the
+menu functions is required of the templates. A successful
+certificate gives the modified assertions directly.
+
+\paragraph{Removing all holes in a smaller box.}
+It remains to prevent a moving membership on \emph{any}
+tuple at once. We work with one successful certificate.
+On the entire box, a moving hit supplies an equality
+\begin{equation}\label{eq:hit}
+                 \lambda y+p_0 A+q_0 B+d''+\sum_i c_i P_i=0
+\end{equation}
+with fixed rational data from finite lists, $\lambda\ne0$,
+and at most $r+1$ powers on the new grids. These include
+the extra power for the membership, split into progressions
+as before. Delete same-base zero subsums of the slot sum.
+The absolute value of what remains is bounded by $K' A$
+for an effective integer $K'$, using \eqref{eq:free}.
+Apply \eqref{eq:cost} a second time, with all such
+coefficient lists and sublists, arity at least $r+1$,
+and choose $F'$ to give cost less than a quarter
+of the phase length. At indices outside this second
+exception a remaining mixed sum has all its $\alpha$-powers
+at most $\alpha^{F'} A$. A reduced single-base sum is
+bounded below in magnitude by an effective positive
+multiple of its largest power by
+\cite[Section~1]{Centers}. Applying this to the
+$\gamma$-part bounds all its powers by $C' A$ as well.
+The same conclusion holds for single-base remainders.
+We have thus bounded every participating power after
+deletion by a fixed multiple of $A$.
+
+Divide \eqref{eq:hit} by $A$, put $w=y/A$ and $z=B/A$.
+For a fixed effective integer $J$, the normalized powers
+that remain lie in the compact countable sets
+\[
+       \{0\}\cup\{\alpha^h:h\le J,\ h\in\Z\},\qquad
+       z\big(\{0\}\cup\{\gamma^h:h\le J,\ h\in\Z\}\big).
+\]
+For each fixed $z\in I$, allow all combinations in these
+enlarged sets and first omit $d''/A$.
+The forbidden values of $w$ lie on a countable union
+of proper affine hyperplanes, closed because each set
+of possible constant terms is compact.
+In the interior of the box of radius $1/H$ about $p+qz$
+choose a closed rational box of positive side lengths
+disjoint from them. Compactness gives strict positive
+separation, persisting on a neighborhood of $z$,
+as does containment in the open box. A finite collection
+of these neighborhoods covers $I$. Thus for every
+sufficiently large index with $z\in I$ outside both
+exceptional sets, one of the smaller boxes works,
+also with $d''/A,d'/A$ restored. No moving hit occurs
+at any of its points.
+
+This finite cover is effective by searching for rational
+phase intervals and rational boxes with strict separations.
+Truncate the two compact sets at successively smaller
+powers, enclosing each tail in an interval down to zero.
+For a fixed truncation the tests on rectangular boxes
+and phase intervals use rational endpoint bounds.
+Refining the intervals and truncations detects the
+strict positive margins from compactness. In particular
+we obtain a common positive lower bound on side lengths.
+Each scaled box contains a translate of a rank-$j$ grid
+in $y$ with step $D$ on each axis and side at least
+$\lfloor cA\rfloor$ for an effective $c>0$, using the
+specified residue. Its image under the template is a
+full grid with fixed matrix $V=D D_0$. All its points
+satisfy the \emph{original} conditions. Equidistribution
+of $\{n\log_\gamma\alpha\}$ and the two cost bounds give
+lower density at least half the phase length. This
+proves the lemma.
+\end{proof}
+
+
+\section{Computing the rank}\label{s:algorithm}
+
+\begin{proof}[Proof of Theorem~\ref{t:effective}]
+For each target $k<d$ search for an upper cover as follows.
+Together with increasing finite menu tests, exclude
+successively all simultaneous identities
+\begin{equation}\label{eq:exclude}
+                  Lx=\beta+\sum_i v_i Z_i
+\end{equation}
+for full row rank $d-k$, rational data and finite lists
+of designated menu powers $Z_i$. Each finite stage remains
+an existential test. A failed test gives a finite cover
+of the corresponding disjunct by simply forgetting how
+the $Z_i$ were obtained. If the test never fails, the
+sequence of Section~\ref{s:independent} has $j>k$.
+Indeed $j\le k$ supplies $d-k$ independent rational
+relations modulo $\mathcal U$, hence one of the
+excluded identities would hold eventually. By
+Lemma~\ref{l:boxes} we would have grids of rank
+strictly larger than $k$.
+
+Search for an upper cover on every disjunct, and in
+parallel search for the lower certificate of rank
+$k$ of Lemma~\ref{l:boxes} on any one of them.
+The empty row set gives the upper cover for $k=d$,
+and nonemptiness gives the lower bound for $k=0$.
+For the true grid dimension all upper searches succeed.
+If that dimension is positive, some disjunct fails
+the upper search at dimension $k-1$, since otherwise
+the finitely many covers there would preclude grids
+of rank $k$ by Lemma~\ref{l:image}. Its escaping sequence
+then gives a lower certificate of rank at least $k$,
+necessarily exactly $k$. Thus running the searches
+for all ranks together computes $k$ and the data in
+\eqref{eq:box}.
+
+The initial upper cover need not yet have the arity
+in \eqref{eq:m}. It does give an effective bound
+$O(M^k(1+\log M)^{m'})$ in every ordinary cube for
+some computable $m'$, by Lemma~\ref{l:image}. For each of the finitely many
+matrices in Lemma~\ref{l:directions}, a grid of side
+$J$ fits in a cube of side $O(J)$ with computable
+constant. Choose $J$ effectively with $J^{k+1}$
+exceeding the bound in every such cube. The rest
+of Lemma~\ref{l:directions} then computes the cover
+of arity \eqref{eq:m}.
+
+To see sharpness for $k<d$, let $k$ coordinates vary
+freely and require each remaining one to be a greedy
+sum of $r+1$ powers of $a$. For the first of these
+constrained coordinates impose the greedy condition
+on its value \emph{minus} the sum of the $f$ power witnesses
+and the $e$ ordinary witnesses. Require each ordinary
+witness itself to be a greedy sum of $r+1$ powers.
+The test of \cite[Section~4]{Budgets} takes $r$
+universal slots, shared across all conjunctions.
+It accepts every sum of $r+1$ distinct powers of $a$
+and accepts only sums of that many powers. Thus
+\eqref{eq:m} counts the total number of power summands.
+To count distinct outputs inside $[M]^d$, give each
+summand its own disjoint band $[M^\theta,M^{\theta'}]$
+with all endpoint exponents strictly between zero and
+one and positive gaps between bands. There are
+$\gg\log M$ choices in each, for either prescribed base.
+Two different assignments differ at a highest band,
+where the difference of powers dominates all lower bands.
+All coordinates fit for large $M$. The count is therefore
+$\gg M^k(\log M)^{f+(e+d-k)(r+1)}$. The explicit cover
+and the free coordinates give dimension exactly $k$.
+\end{proof}
+
+\section{Sharpness of the decision range}\label{s:hard}
+
+\begin{theorem}\label{t:hard}
+At the next universal length in Theorem~\ref{t:effective}
+it is undecidable to distinguish the following two cases,
+even under a promise that one holds.
+\begin{enumerate}
+\item $S$ consists of the origin.
+\item For some $c,C>0$ there are arbitrarily large $N$
+such that $S\cap[-C N,C N]^d$ contains a full ordinary
+cube of side $\lfloor c N\rfloor$.
+\end{enumerate}
+This means length six if $d=1,e=f=0$, and length
+five otherwise. Thus already deciding positive upper
+density in centered cubes, or positive grid dimension,
+has the indicated boundary.
+\end{theorem}
+\begin{proof}
+Use the halting reductions of \cite[Sections~5--6]{Budgets}.
+In all cases adjoin the origin by an outer disjunction.
+
+For one free integer and no hidden witnesses, use the
+six-variable formula on the integer $D$ from
+\cite[Section~5]{Budgets}. If the machine does not halt
+there are no positive solutions. In the halting case,
+in the normalized units of \cite[Section~5]{Sorted}
+the final choice of the witness was used only to ensure
+\[
+                            |D-(J+A_0)|<\eps .
+\]
+Omit the last placement at $s_F$ and allow every
+integer $D$ satisfying this open condition after division
+by the unit $b^k$. The two floors of $D$ and the claimed
+bounds on $A,M,K,T,R$ there hold throughout it.
+The protected addresses cover the domain since
+$D/B<J$, independently of the particular $D$.
+The remainder of the verification uses just these
+bounds. The final phase interval supplies arbitrarily
+large $k$, giving intervals of length $\gg b^k$
+inside $[0,Cb^k]$ for fixed $C$.
+
+
+When $d+e+f\ge2$, use the two-witness reduction
+\cite[Section~6]{Budgets} with $F$ as one free integer.
+The other parameter $A$ is a second free coordinate
+if $d\ge2$, or one of the hidden witnesses otherwise.
+In the latter case keep $A$ a $b$-power, relabeling
+the bases if necessary. Fix unused hidden witnesses
+at one and leave further free coordinates unrestricted.
+Use the unbounded universal formula with $F$ itself,
+requiring $F\ge1$. The soundness argument uses $F$
+only through inequalities and the upper neighbor
+$F<V_*\le aF$, $V_*\in\PP_a$, available for every
+positive integer $F$.
+
+If $A$ is free require $A\ge1$ and replace $A\in\PP_b$
+by $\operatorname{dist}(A,\PP_b)\le W$ with $W=T/C$
+as in that proof. This is a separate test using
+$P=\lfloor A\rfloor_a$ and the $b$-floor of $A+W$.
+Let $A_b$ be a witnessing power. The proof of
+\cite[Lemma~6.1]{Budgets} gives the stronger relative
+bounds $0.9 A<b^lP_0<1.1 A$ directly from
+$0\le\delta_l\le9(T/R)b^lP_0$ and
+$A\le L_l\le A+R/10^5$.
+Hence $b^lP_0=A_b$ by discreteness. We now have
+\[
+         b^l\ge A/(3R),\qquad
+         b^l T/2\le\delta_l\le R/10^5+W,
+                \qquad AT\le 7R^2/10^5 .
+\]
+The last inequality uses $R\ge10^9 b T$ and $W\le T$.
+In \cite[Lemma~6.2]{Budgets} both reference powers
+are still within $T$ of $A$, and $R^2/(9A)>100T$
+still holds. In bounding the exponent of a proposed
+test power $A_c/c^e$, retain its lower bound
+$R/2-3T$, so $c^e\le (A+T)/(R/2-3T)<3A/R$ even
+if $A_b>A$. Thus soundness and the five-slot bound
+are unchanged.
+
+For completeness keep the halting placement there
+with $F$ initially a $b$-power, and with $A_0=b^l$
+in normalized units. Take the precision of all
+prescriptions below one quarter of the allowed $\eps$.
+Keep $V_*$ fixed and vary normalized $F$ by less
+than $\eps/4$. It is still positive with the same
+upper neighbor, and $|R-1|<\eps$. When $A$ is free,
+vary normalized $A$ by less than $\eps/4$ from $A_0$.
+The same floor $P$ remains below it, $|T-t_0|<\eps$,
+and $\operatorname{dist}(A,\PP_b)\le W$ in these units.
+The intended entrance is within $W$ of $A$.
+The last calibration reading exceeds $A_0$ by
+$3/(2\cdot10^8 b)$ up to $\eps/4$, so the final
+bounds persist. The first pointer $BA_0/b$ stays
+strictly between $BA/(2b)$ and $BA$. The address
+domain still starts no earlier than exponent $l+c$
+and ends before the last exponent $s$ of the witness
+placement, where $B=b^c$. In the protection argument
+use $2A_0$ in place of $A_0$ as a common upper
+bound, increasing the fixed separation constant in
+the choice of $c$ accordingly. All other checks use
+the same strict error bounds and the freely chosen
+large gaps. Consequently all integers in the indicated
+intervals work simultaneously after scaling by $b^k$.
+This gives the required cubes, with arbitrary values
+on the unused free coordinates. The fallback disjunction
+at the origin completes the reduction.
+\end{proof}
+
+
+\paragraph{Finite checks.}
+The companion \path{check_grid_dimension.py} verifies
+$204$ connectivity tests for the two partitions in
+Lemma~\ref{l:height} and $118$ block checks in
+Lemma~\ref{l:image}, including grids with steps at least
+$2^{130}$. In a two-coordinate example it certifies whole
+rectangles avoiding two families of equalities over
+$64$ phase intervals, including both infinite lower tails.
+It also checks $1{,}568$ simultaneous perturbations
+of normalized parameters from Section~\ref{s:hard}.
+These are finite checks of the indicated steps.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+Linear equations in variables which lie in a multiplicative group,
+\emph{Ann. of Math.} (2) \textbf{155} (2002), 807--836.
+
+\bibitem{Two} \emph{Two universal integers in arithmetic with
+two power predicates}, companion manuscript \path{two-challenges.tex}.
+\bibitem{Four} \emph{Five is the first undecidable universal block},
+companion manuscript \path{four-challenges.tex}.
+\bibitem{Sorted} \emph{One power against four powers and three powers},
+companion manuscript \path{one-seven-sorted.tex}.
+\bibitem{Centers} \emph{Four summands and the placement of power scales},
+companion manuscript \path{four-centers.tex}.
+\bibitem{Budgets} \emph{The first undecidable universal block for
+each witness budget}, companion manuscript \path{budgets.tex}.
+\bibitem{KLNOW} T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine
+and J. Worrell, \emph{On the Decidability of Presburger
+Arithmetic Expanded with Powers},
+\href{https://arxiv.org/abs/2407.05191v2}{arXiv:2407.05191v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,amsthm}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\spn}{\operatorname{span}_{\Q}}
+\newcommand{\scal}{\operatorname{sc}}
+\newcommand{\eps}{\varepsilon}
+\title{Transport of three and four powers\\
+\large Whole grids, vanishing lower scales and a reverse separation estimate}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If a finite diagram of signs on two power grids holds
+up to arbitrarily large multiples of the size of its
+thresholds, it holds on whole grids at a rational ratio.
+For up to four slots, a single such realization can then
+be placed at a prescribed ratio with uniform margins in
+the scaled coordinates. The main issue in returning to
+the prescribed ratio is that infinitely many distinct
+cancellation centers at one depth can accumulate on
+one another. Control of the differences of depths suffices.
+We prove this both at a fixed irrational ratio and under
+a finite quantitative hypothesis on rational approximation.
+\end{abstract}
+
+\section{The homogeneous statement}\label{s:statement}
+Fix multiplicatively independent integers $a,b>1$. At a
+positive ratio $r$ consider grids $a^\Z$ and $r b^\Z$.
+Use a finite collection of systems, each with $l\le m$
+slots $P_i$, each slot assigned a grid. A system prescribes
+an allowed set of simultaneous sign vectors for the rows
+\begin{equation}\label{eq:row}
+               f(y)+\sum_{i=1}^l c_i P_i ,
+       \qquad y\in\R^n,\quad f\in(\Q^n)^*,\quad c_i\in\Q .
+\end{equation}
+At cap $H$ every choice of positive slots at most $H$
+must give an allowed vector. Cap infinity means whole grids.
+Further requirements are homogeneous rational linear
+equations, weak inequalities and strict inequalities on
+$y$. Each row prescribes either $f(y)=0$, in which case
+it is called pure, or $f(y)\ne0$. In the latter case we
+require a nonzero sign even with any subset of slots
+omitted. For those extra tests we require only nonvanishing.
+
+Use the families $\cc_d$ of \cite[Section~1]{Centers}
+for sums of the slot terms and their sublists. After
+deleting zero subsums separately within each base,
+a surviving mixed sum can vanish only at a center
+\[
+          -a^d b^{-e} u/v,\qquad
+          u=c+\sum_j c_j a^{-k_j},\quad
+          v=c'+\sum_j c'_j b^{-k'_j}.
+\]
+Here $d,e$ are the largest surviving exponents in the
+two groups, the offsets are nonnegative and at most
+$R=m-2$ corrections occur in total. Retain all positive
+truncations as well. We may enlarge the center lists
+by finitely many other families of this type. Put
+$\cD=\bigcup_{d\in\Z}\cc_d$. This set of positive rationals
+is invariant under multiplication by $a^\Z b^\Z$.
+
+\begin{theorem}[Removing the cap]\label{t:cap}
+Let $2\le m\le4$. Suppose the requirements hold along
+a sequence of nonzero $y$ with positive irrational ratios
+$r$ and positive finite caps $H$, where $H/\|y\|\to\infty$.
+There are $y_0\ne0$ and a rational $r_0\in(1/b,1)\setminus\cD$
+satisfying the requirements at cap infinity.
+\end{theorem}
+
+\begin{theorem}[Transport]\label{t:transport}
+Suppose a fixed $y_0\ne0$ and rational
+$r_0\in(1/b,1)\setminus\cD$ satisfy the requirements
+at cap infinity. This theorem allows \emph{any} fixed
+$m\ge2$. In a fixed compact interval of positive prescribed
+ratios $r\notin\cD$, the following choices are possible.
+\begin{enumerate}
+\item At any fixed irrational $r$ there are arbitrarily
+large suitable integers $s$.
+\item Let $N\to\infty$, $L=\log N$, $1\le W\le N^C$,
+$g\ge1$ fixed, and let $r$ possibly vary. Suppose for
+every fixed $j$ and all sufficiently large $N$ we have
+\begin{equation}\label{eq:height}
+       |A+B r|\ge\exp(-C_j w L^g)
+\end{equation}
+for nonzero evaluations with rational coefficients of
+logarithmic heights at most $w$, $1\le w\le W L^j$.
+For all sufficiently large $N$ there is a suitable integer
+$s\in[K,2K]$ for one of the two values
+\begin{equation}\label{eq:K}
+           K_1=W L^{g+4},\qquad K_2=W L^{gm+9}.
+\end{equation}
+\end{enumerate}
+For a suitable $s$, the vector $a^{-s}y_0$ works at
+ratio $r$ with cap one. Every strict homogeneous constraint
+and every nonpure row, also with omitted slots, has
+margin at least $2\delta a^{-s}$ for a fixed $\delta>0$.
+The sign-vector conclusions and at least half these margins
+persist under changes of size at most $\delta a^{-s}$
+in $r$ and $a^{-s}y_0$, keeping the ratio outside $\cD$
+and pure thresholds zero. Weak homogeneous conditions
+and equations are required only before perturbation.
+\end{theorem}
+
+The two-slot version \cite{Pair} uses a weaker hypothesis
+in the second part of Theorem~\ref{t:transport}.
+Here we allow several correction terms, and only need
+\eqref{eq:height} up to finitely many fixed $j$.
+Theorem~\ref{t:cap} uses the four-slot argument
+\cite{Four}, which itself uses only the two-slot transport
+theorems of \cite{Pair}.
+
+\section{Extraction without a bottom scale}\label{s:extraction}
+We give the details of adapting the finite marking proof
+of \cite[Sections~3--5]{Four}. In particular the new
+coordinates $y$ need not be powers, and all grids extend
+indefinitely downwards. Normalize each original $r$
+into $[1/b,1]$ by shifting its grid. At each point
+multiply $y$ by a positive scalar arbitrarily close to
+one so that
+\begin{equation}\label{eq:ind}
+      \spn(y_1,\ldots,y_n)\cap(\Q+\Q r)=0 .
+\end{equation}
+Only countably many scalars are forbidden. The capped
+grids with zero adjoined are compact, so all required
+nonvanishings have uniform positive margins at this one
+point, and all nonpure signs persist. Pure signs are
+unchanged.
+
+Close the coordinates of $y$ under rational linear
+operations and power floors in both grids of absolute
+values, taking the floor of zero to be zero. On this
+countable collection pass to a subsequence with all
+signs eventually constant and all ratios with eventually
+nonzero denominators convergent in the extended line.
+Identify eventually equal sequences. Nonzero elements
+are on the same scale when the limiting magnitude ratio
+is positive finite. Write $\scal(D)$ for the scales of
+a rational subspace $D$. A finite-dimensional space has
+only finitely many scales, since representatives of distinct
+scales are independent. Take $V_0=\spn(y_1,\ldots,y_n)$.
+At every scale $i$ used in the proof take two anchors
+$A_i,B_i$ by the two floors of a positive representative,
+keeping earlier choices. Let $V_{j+1}$ adjoin to $V_j$
+the anchors of all its scales. Every fixed shift of one
+of these anchors is eventually below the cap, since
+it is $O(\|y\|)$. This also holds for all further anchors
+below.
+
+\paragraph{The finite marking rule.}
+Start a set $\cM$ with $\scal(V_3)$. Going downwards
+through $b_0\in\scal(V_1)$, for each subset $I$ of
+at most three currently marked scales above $b_0$, take
+\[
+   D_1=V_1+\spn\{A_i,B_i:i\in I\},\qquad
+   D_2=D_1+\spn\{A_j,B_j:j\in\scal(D_1),\ j\le b_0\}.
+\]
+Mark all scales of $D_2$ at or below $b_0$. Later steps
+add none above $b_0$, so this rule holds for the final
+finite set. Put
+\[
+     V=V_0+\spn\{A_i,B_i:i\in\cM\},\qquad \cS=\scal(V).
+\]
+The scales of $\cS\setminus\cM$ are called passive.
+The marked anchors are independent of each other and
+of $V_0$. Indeed \eqref{eq:ind} separates the $y$ part
+in any relation, irrationality separates the two grids,
+and on a single grid distinct scales give independence.
+
+We record exactly the consequence of the rule needed here.
+For up to three slots at marked scales start $D=V_0$.
+Repeatedly absorb any slot on a scale of $D$, adjoining both
+anchors there to $D$. A slot at a marked scale stands for
+a fixed shift of the corresponding anchor. After $j$
+absorptions $D\subseteq V_j$, so all scales of $D$ are
+marked. If a passive scale $g$ occurs in $D$ enlarged
+by the remaining slot values, its open $D$-gap $G$
+contains at least two remaining slots. Every nonzero
+combination of the remaining slots in $G$ has scale in $G$.
+Here and below gaps include the two unbounded ends.
+
+Indeed at least two slots must remain, so $D\subseteq V_1$.
+In a representation at $g$, discard zero groups in individual
+$D$-gaps and take the highest nonzero group. The $D$-term
+cannot be at or above the upper endpoint. If the group
+descends to or below a lower endpoint $b_0$, it uses at
+least two slots. Take their scales for $I$, including all
+contributors in the group. Its sum with the $D$-term is
+in $D_1$ at or below $b_0$ or zero. A single further slot
+could lead to a passive scale only by meeting the scale
+of this sum and cancelling. Then it belongs to $D_2$,
+so the resulting scale is marked as well. Thus the highest
+group stays in its own gap, which must be $G$. This is
+automatic at the bottom when there is no lower endpoint.
+At least two slots there contribute to $g$. If all
+remaining slots in $G$ occupy $e$ distinct scales, their
+span has dimension at least $e+1$ already inside $G$,
+counting $g$. For $e=1$ the total dimension is at most
+two, by the two anchors. Otherwise it is at most three
+by the slot count. This leaves no dimension for a further
+scale outside $G$.
+
+\paragraph{Matching at marked scales.}
+Filter $V$ by its scales. In each quotient by smaller
+scales take a rational basis lifted to $V$. Normalize
+leading coefficients by $A_i$ at a marked scale,
+including $A_i$ in the basis. Write $r_i=\lim B_i/A_i$.
+If irrational include $B_i$ in the basis too. Otherwise
+write $B_i=r_i A_i+E_i$, with $E_i$ a fixed expression
+in lower basis elements. At passive scales use any
+positive representative. Within each quotient the
+normalized leading coefficients of the basis are
+linearly independent over $\Q$.
+
+Consider the homogeneous constraints and coordinate signs,
+and all the rows \eqref{eq:row} with any slots dropped,
+including also each sum of slot terms with the threshold
+dropped. Assign each retained slot to any marked scale
+at an arbitrary fixed integer shift. The lists of incoming
+expressions in the leading comparisons at each scale
+are finite. Indeed start at the highest scale and
+evaluate the threshold and the slots there. Only a zero
+leading evaluation requires passing a new expression
+downwards, by adding the slots there to the incoming
+expression. At irrational $r_i$ the two total coefficients
+on $A_i,B_i$ contributed by the slots in any such zero
+are determined by independence. At rational $r_i$ there
+are only finitely many pairs of coefficients in zeros
+by \cite[Lemma~3.1]{Centers}. This proves the assertion
+by induction.
+
+At an irrational marked scale apply the all-integer-shift
+lemma \cite[Lemma~2.1]{Four} to these finite lists, using
+a common collection of rows for each assignment of slots
+to that scale. This gives new leading coefficients and
+a rational ratio $r_i^*$ with simultaneous matching of
+all signs by old shifts, including omitted-slot signs.
+A leading zero occurs at precisely the same shifts as
+before. In matching a zero it retains the exact formal
+pair of slot contributions. At a rational marked scale
+keep the coefficients, ratio and shifts. At a passive
+scale use a dummy rational $r_i^*$ outside $\cD$ and
+scale all leading coefficients there by one positive
+number so their rational span misses $\Q$ except at zero,
+as in \cite[Lemma~3.2]{Centers}.
+
+\paragraph{A rational final phase.}
+Use \cite[Theorem~4.1]{Centers} with these targets and
+the linear payments $E_i$ at originally rational marked
+scales. Let the bridge margin tend to infinity, taking
+the smallest exponent and successive differences to
+infinity as well. In the temporary grids $a^\Z,b^{-z}b^\Z$
+the successive sizes are $S_i=a^{s_i}$, including passive
+scales, with last exponent $s$. Give the free basis elements
+their new leading coefficients times these sizes. Use actual
+powers for the anchor basis elements. The vector $y$ is
+evaluated by this linear map on the basis of $V$. In
+particular exact relations on its coordinates hold
+identically.
+
+We require a rational $\rho=b^{-z}$ outside $\cD$
+in the last phase interval, of length $2a^{-2s}$ in $z$.
+Take denominator $M=a^{4s}$. There are $\gg M a^{-2s}$
+candidates. Exclude $M^{-2}$-neighborhoods of the centers
+at all depths $|d|\le s^4$, losing only polynomially
+many by \cite[Lemma~1.1]{Centers}. At larger absolute
+depths equality is impossible by the same lemma with
+logarithmic height $O(s)$. Moreover at every $d>s^2$
+a truncation equality would give
+$d=O(s\log^R(2+d))$, impossible. Thus for $d>s^2$
+we have
+\[
+      \operatorname{dist}(\rho,\cc_d)
+                         \ge\exp(-C s\log^{R+1}(2+d)).
+\]
+This beats the bridge margin times $a^{s-d}$ uniformly
+there by choosing $s$ sufficiently large after fixing
+that margin.
+
+The following two properties hold on these placements.
+\begin{enumerate}
+\item For each fixed tuple of marked shifts the nonzero
+expressions tracked above retain their scales, and formal
+zeros are genuine zeros. Moreover one common choice of
+old shifts matches the signs and scales of every such
+row and subrow.
+\item For powers strictly inside a gap between consecutive
+sizes of $\cS$, every listed sum using only these powers
+is zero by separate base cancellations or stays strictly
+inside that gap in magnitude. This is a statement along
+subsequences with fixed cancellation patterns. Strictly
+inside means that the ratio to a lower size tends to
+infinity and that to an upper size tends to zero, with
+only the applicable condition at either end.
+\end{enumerate}
+For the first property, the payments contribute bounded
+errors at fixed shifts, negligible on the smallest scale.
+A formal zero splits into a zero relation on $y$ and
+separate anchor identities by \eqref{eq:ind} and
+independence. It holds exactly. Match signs downwards
+through the scales, retaining the incoming expressions
+at every zero by the choice of shifts above.
+For the second property use the proof of
+\cite[Theorem~5.2]{Centers} with the new protection at
+$d>s^2$ instead of a density exception. Specifically,
+a reduced mixed sum bounded by a fixed multiple of the
+lower size would require distance $O(a^{-d'})$ to a
+center at its relative $a$-depth $d'\to\infty$.
+Inside the expanding lower window this contradicts
+the rational-target estimate there, and beyond it the
+growing bridge margin applies. A single-base reduced sum
+has magnitude bounded below by a fixed positive multiple
+of its largest power. At the bottom there is only an
+upper bound to prove, and a zero is separate by base
+since $\rho\notin\cD$.
+
+\begin{proof}[Completion of Theorem~\ref{t:cap}]
+Suppose failures occur along infinitely many placements.
+Fix the failing system or nonvanishing test, passing
+to subsequences for all signs and ratios of the slots
+to the finitely many sizes. A slot at a comparable size
+is a fixed shift there after further passage. Call those
+at marked scales marked slots. The other slots are at
+passive scales or strictly in gaps of $\cS$. A sum
+at a single passive scale is zero separately by base or
+has nonzero leading value since its dummy ratio avoids
+$\cD$. The all-marked case contradicts property~1
+and eventual membership in the original cap.
+
+We use the following elementary move. A group of slots
+strictly in a gap whose nonzero sums stay strictly in
+that gap and whose zeros are separate by base may be
+reproduced on the original sequence by fixed shifts
+of the lower floors. In fact take one tuple exhibiting
+all the required strict signs, preserve the within-base
+exponent differences and move the two groups together
+by two shifts. The strict signs specify an open interval
+on their relative ratio, met by density of the irrational
+rotation. Using a compact subinterval, both shifts can
+be made arbitrarily large so every nonzero sum dominates
+any prescribed multiple of the lower size. The upper
+endpoint still dominates all since shifts are fixed.
+In a gap below every boundary use arbitrarily negative
+shifts of the upper floors instead, making all sums
+negligibly small in the sense of any prescribed small
+factor. With one grid the corresponding move needs only
+one shift. Every such choice eventually lies below
+the original cap.
+
+Let $L'$ be $V_0$ enlarged by the formal values of all
+marked slots. If no passive slot is at a scale of $L'$,
+match all marked rows first. In each gap of $\scal(L')$
+put the other slots there together. Their parts from
+different passive scales and different $\cS$-gaps are
+separated by property~2. Thus the elementary move applies.
+Use floors of representatives at the boundaries, which
+exist even at an unmarked scale by our original closure.
+Choose all nonzero contributions to dominate rows at
+a lower boundary and stay below the rows at an upper
+boundary. At the bottom choose a sufficiently small
+factor relative to the finitely many matched rows at
+the first boundary. Consequently all signs occur together.
+
+Otherwise some passive slot is at a scale of $L'$.
+At most three slots are marked, so the marking observation
+applies after absorption. In the indicated $D$-gap $G$
+put together \emph{all} slots there. The marked part
+of each sum retains its scale in $G$ or vanishes separately
+by base, by property~1 and the observation. At any passive
+scale its nonzero leading value cannot cancel a sum of
+passive slots there. The latter has rational leading
+coefficient and the former belongs to the chosen span
+disjoint from $\Q$ off zero. All other parts are separated
+in size by property~2. Thus the whole group can move.
+There are at least three slots in it. If a slot outside
+was absorbed, match it and the thresholds by property~1.
+Otherwise $D=V_0$ and any single outside slot is in
+another gap, where it can move by itself. This again
+matches all signs. In both cases we obtain a fixed tuple
+of shifts eventually within the cap and contradict the
+original requirements. Homogeneous constraints and a
+nonzero coordinate sign were retained throughout.
+This proves the theorem.
+\end{proof}
+
+\section{A neighborhood with a growing exclusion}\label{s:neighborhood}
+From now on a whole-grid model $y_0,r_0$ as in
+Theorem~\ref{t:transport} is fixed, and $m$ may be arbitrary.
+For an integer $F$ put $U_F=a^{F/3}$.
+
+\begin{lemma}\label{l:neighborhood}
+For all sufficiently large $F$ and all integers $s>F$
+suppose
+\begin{equation}\label{eq:near}
+ \begin{gathered}
+  |\rho-r_0|<a^{-2F},\quad \rho\notin\cD,\qquad
+  \|y-y_0\|<a^{-F},\\
+     \operatorname{dist}(\rho,\cc_h)>U_F a^{-h}
+                                     \qquad(F<h\le s+1).
+ \end{gathered}
+\end{equation}
+Keep pure thresholds zero. Then the systems hold at ratio
+$\rho$ with cap $2a^s$ and vector $y$. All nonpure rows
+have a common positive margin independent of $F,s$,
+including on allowing omitted slots.
+\end{lemma}
+\begin{proof}
+If not, take $F\to\infty$ with a failing vector or with
+a nonpure row tending to zero. After passage each slot
+tends to infinity, has fixed exponent or tends to zero.
+We can also fix all signs and deletion patterns.
+
+Consider all sums of the slots tending to infinity.
+Each is zero separately by base or diverges in absolute
+value. Indeed after reduction a bounded mixed sum requires
+comparable largest powers, the largest $a$-power being
+$a^h$ with $h\to\infty$ and $h\le s+1$. If $h>F$ use
+\eqref{eq:near}. Otherwise the fixed rational $r_0$
+has distance at least $\exp(-C\log^{R+1}(2+h))$ to
+the centers there by \cite[Lemma~1.1]{Centers}.
+The perturbation $a^{-2F}$ preserves half this bound.
+Either contradicts distance $O(a^{-h})$. One surviving
+base suffices by the single-base bound.
+
+Of the remaining terms, first use only fixed exponents
+and the thresholds. In a nonpure row the limit is nonzero
+by strictness including omissions at the fixed model.
+In a pure row any zero limit forces separate cancellations
+because $r_0\notin\cD$, so is exact throughout. This
+already rules out vanishing nonpure margins.
+
+To match a whole sign vector, keep the fixed exponents
+at the fixed model. In the undecided pure rows compare
+the slots tending to zero. All zeros are separate by
+base since $\rho\notin\cD$. Reproduce all their strict
+signs at $r_0$ using the same within-base exponent
+differences from one tuple and common translations
+arbitrarily far down, by the open-interval argument
+of Section~\ref{s:extraction}. They leave strict signs at
+fixed exponents unaffected. Finally reproduce the sums
+of the slots tending to infinity by the same argument
+with translations arbitrarily far up, making every
+nonzero sum dominate all remaining terms. This matches
+the vector on the original whole grids, a contradiction.
+\end{proof}
+
+The growing exclusion in this lemma lets the division
+into bounded and unbounded slots be made \emph{after}
+choosing the alleged failures. A fixed lower bound on
+large cancellations would not justify domination of
+an arbitrary bounded group.
+
+\section{Reverse separation}\label{s:reverse}
+For the prescribed ratio $r$, changing the size of the
+thresholds by $a^{-s}$ amounts to testing the old vector
+on grids of ratio
+\begin{equation}\label{eq:translate}
+                  \rho=r a^s b^{-l},
+               \qquad 1/b\le\rho<1,\quad l\in\Z.
+\end{equation}
+A center at depth $h$ in this normalization becomes one
+of depth $h-s$ in the original. We control all troublesome
+depths in this reverse direction before choosing $s$.
+
+\begin{lemma}\label{l:reverse}
+Put $Y(K)=(\log K)^{2R+2}$. For any fixed irrational
+$r>0$ there are arbitrarily large $K$ such that
+\begin{equation}\label{eq:reverse}
+       \operatorname{dist}(r,\cc_{h-s})>a^{-h/2}
+             \quad(K\le s\le2K,\quad Y(K)<h\le s+1)
+\end{equation}
+for all indicated integers $h,s$. Under the quantitative
+hypotheses of Theorem~\ref{t:transport} at least one of
+$K_1,K_2$ has this property for all sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+We use repeatedly the following consequence of
+\cite[Lemma~1.1]{Centers}. Two centers in fixed compact
+positive bounds at depths $|d|,|d'|\le X$ obey
+\begin{equation}\label{eq:difference}
+ |d-d'|\ll\log^{2R}(2+X)
+ \quad\text{or their separation is at least}\quad
+ \exp(-C\log^{2R+1}(2+X)).
+\end{equation}
+The centers used when \eqref{eq:reverse} fails can
+be taken within $2a^{-h/2}$.
+
+First fix $r$ and suppose for a contradiction that all
+large dyadic $K=2^i$ fail. Choose a violating center
+of depth $d_i=h_i-s_i$ at each. Applying
+\eqref{eq:difference} to consecutive indices gives
+$|d_{i+1}-d_i|=O(i^{2R})$, since both errors are at
+most $\exp(-c i^{2R+2})$. Consequently
+\[
+        |d_i|=O(i^{2R+1}),\qquad h_i\ge2^{i-1}
+\]
+eventually. If $D=|d_i|$ is unbounded, compare such
+an index with $j=\lceil 2\log_2(2+D)\rceil$.
+For large $D$ we have $j<i$ and $|d_j|=o(D)$.
+Both errors are now at most $\exp(-cD^2)$.
+Taking $X=D$ in \eqref{eq:difference} gives a
+contradiction. Thus the depths stay bounded.
+In compact positive bounds the closure of centers at
+bounded depths consists of rational numbers. Indeed
+$e$ is bounded and each offset is constant or tends
+to infinity along a subsequence. This contradicts
+irrationality of $r$.
+
+Now suppose both quantitative choices fail. Since
+$\log K_2=O(\log K_1)$, \eqref{eq:difference} applied
+at $X=2K_2+2$ shows that the two depths differ by
+$O(\log^{2R}(2+K_2))$. The second center therefore
+has $|d|=O(K_1)$, so its $h$ satisfies $h\ge K_2-O(K_1)$.
+Here the logarithmic bound is $o(K_1)$ since
+$\log K_2=O(\log K_1)$.
+
+At $|d|=O(K_1)$ every center in compact positive bounds
+satisfies
+\begin{equation}\label{eq:iterated}
+             |r-\rho_d|\ge
+            \exp(-C' K_1 L^{g(R+1)}) .
+\end{equation}
+In fact start with the ratio with all corrections
+omitted. Its logarithmic height is $O(K_1)$ since
+$|e|=O(1+|d|)$. At each step apply \eqref{eq:height}
+to the current rational value, or use the positive
+lower bound on $r$ for a negative value. Equality to
+a positive truncation is excluded by $r\notin\cD$.
+If the current logarithmic height is $O(K_1 L^{gj})$
+after $j$ corrections, the separation obtained is
+$\exp(-O(K_1 L^{g(j+1)}))$. All remaining
+corrections together change the value by $O(2^{-k})$
+for smallest remaining offset $k$, using the bounds
+on the reduced groups. Thus half this separation
+persists or $k=O(K_1 L^{g(j+1)})$, giving the next
+height bound. All budgets lie in the range of
+\eqref{eq:height}. This proves \eqref{eq:iterated}
+after at most $R$ corrections. Since
+$K_2/K_1=L^{g(R+1)+5}$, it contradicts the error
+at the second center.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:transport}]
+Fix sufficiently large $F$ as in
+Lemma~\ref{l:neighborhood}. Take $K$ as in
+Lemma~\ref{l:reverse}. For integers $s\in[K,2K]$
+the $\log_b\rho$ of \eqref{eq:translate} modulo one
+form a translate of a segment of the rotation by
+$\log_b a$. Its interval discrepancy is $O(K^{-\xi})$
+for some $\xi>0$ uniformly in the translate, by
+\cite[Lemma~5.1, proof]{Centers}. Take $\rho$ in
+the middle half of the interval $|\rho-r_0|<a^{-2F}$.
+
+For $F<h\le F^2$ the fixed rational $r_0$ has
+distance $\ge\exp(-C\log^{R+1}(2+h))$ to the centers
+there, with no equality even to a truncation.
+This beats both $a^{-2F}$ and $2U_F a^{-h}$.
+For $F^2<h\le Y(K)$ exclude intervals about the
+centers of radius $2U_F a^{-h}$. By the covering
+estimate of \cite[Lemma~1.1]{Centers} their total
+length in the rotation coordinate is
+\[
+                    O\left(U_F\sum_{h>F^2}
+                                     (1+h)^R a^{-h}\right).
+\]
+This is $o(a^{-2F})$ as $F\to\infty$. The number
+of covering intervals is $O((1+Y(K))^{R+1})$ so the
+total discrepancy error tends to zero as $K\to\infty$
+at fixed $F$. Thus a choice remains. For larger $h$
+through $s+1$ a violation even at twice the tolerance
+would give a center of depth $h-s$ within $O(U_F a^{-h})$
+of $r$ by \eqref{eq:translate}, contradicting
+\eqref{eq:reverse}. This proves all required exclusions
+with slack.
+
+For $r$ changed by at most $\delta a^{-s}$, at fixed $l$
+the change of $\rho$ is $O(\delta a^{-s})$ uniformly on
+our compact interval of prescribed ratios. This preserves
+the required exclusions for suitably small $\delta$
+since $h\le s+1$. Membership outside $\cD$ is unchanged
+by the normalization. The vector change in units of
+$y_0$ is at most $\delta$. Choose $\delta$ below
+$a^{-F}$ and small enough for all strict homogeneous
+constraints. Apply Lemma~\ref{l:neighborhood} and
+decrease $\delta$ also to obtain the claimed margins.
+Scaling back proves the theorem.
+\end{proof}
+
+\paragraph{Finite check.}
+The companion \path{check_three_transport.py} uses
+$r=2^{-5}3^3(1+2^{-6})/(1+3^{-5})+2^{-20}$.
+It finds sixteen hits on the indicated center in
+$16\le s\le32$, $12\le h\le s+1$.
+For $64\le s\le128$, $48\le h\le s+1$, it verifies
+separation greater than $2^{-h/2}$ on all $3{,}250$
+pairs. The latter test covers every $e$ and any
+two positive unit corrections on either or both
+grids, with unbounded offsets, by the interval
+calculation of \path{check_four_centers.py}.
+These finite ranges illustrate the effect of changing
+the range in Lemma~\ref{l:reverse}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Pair} \emph{Moving a pair of power grids through a
+prescribed ratio}, companion manuscript \path{transport.tex}.
+\bibitem{Four} \emph{Five is the first undecidable universal
+block}, companion manuscript \path{four-challenges.tex}.
+\bibitem{Centers} \emph{Four summands and the placement of power
+scales}, companion manuscript \path{four-centers.tex}.
+\end{thebibliography}
+\end{document}

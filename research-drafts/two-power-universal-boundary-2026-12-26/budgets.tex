@@ -1,0 +1,1075 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\spn}{\operatorname{span}_{\Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\scal}{\operatorname{sc}}
+\title{The first undecidable universal block for each witness budget\\
+\large A counting dichotomy for one free integer}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over ordered addition with two independent integer power predicates,
+the first undecidable block of universal integers has length seven
+after one existential power, six after one existential integer,
+and five after two or more witnesses of either kind.
+For a single integer and up to five universal integers we also
+give an effective dichotomy for the set of witnesses.
+Either every interval of length $L$ contains
+$O(\log^6(2+L))$ elements, with exponent six sharp, or on
+intervals of length proportional to their distance from zero
+the set contains a full residue class apart from
+$O(\log^6(2+L))$ exceptions. In the second case such intervals
+occur at a positive density of geometric scales.
+The decision argument separates witnesses which are affine
+combinations of their power floors from those which can vary
+over an interval. The reduction for two powers uses one
+witness as a reference for both the start of a computation
+and the endpoint of a precision test.
+\end{abstract}
+
+\section{The boundary}\label{s:main}
+Use $\PP_g=g^\N$, $0\in\N$, for fixed multiplicatively
+independent integers $a,b>1$. Work over $\N$ or $\Z$ with
+order, addition, constants, fixed congruences and the predicates
+$\PP_a,\PP_b$. A power witness ranges over one specified
+$\PP_g$ and an ordinary witness over the underlying domain.
+All universal variables below are ordinary.
+
+\begin{theorem}\label{t:main}
+For quantifier-free matrices, the least universal length
+giving undecidability after the indicated existential block is
+\[
+\begin{array}{lc}
+ \text{existential block}&\text{least length}\\ \hline
+ \text{one power}&7\\
+ \text{one ordinary variable}&6\\
+ \text{any fixed list of at least two witnesses}&5 .
+\end{array}
+\]
+In the last line one may prescribe the sort of every witness,
+including either base for each power.
+At and above these thresholds truth is recursively enumerable
+complete under computable many-one reductions. This holds even
+with universal variables bounded between zero and one of the
+witnesses. Below the thresholds truth is decidable, as are
+infinitude and listing the witness tuples in the finite case.
+For these decisions one may use arbitrarily many universal
+variables if in each conjunctive alternative of a violation
+the coefficient rows of those variables in the positive power
+literals have rank strictly below the indicated length.
+\end{theorem}
+
+Negation gives the corresponding dual classifications.
+With no witnesses use existential decision \cite{KLNOW}
+and complementation. For dependent bases automata give
+decision at every length as in \cite{Two}. The first line
+uses \cite[Theorem~1.1]{Six} and \cite[Theorem~1.1]{Sorted}.
+The lower decision range of the last line is \cite{Four}.
+Recursive enumerability follows by testing each witness tuple
+for violations by \cite{KLNOW}. It remains to prove the
+one-integer decision and the two shorter reductions.
+
+\begin{theorem}[Local counts or long intervals]\label{t:dichotomy}
+Let $S$ be the set of ordinary integer witnesses for a matrix
+as in Theorem~\ref{t:main}, with the rank bound at most
+$r\le5$. The following alternatives are effectively distinguishable.
+\begin{enumerate}
+\item $S$ is covered by a finite list of sets
+\begin{equation}\label{eq:sparse}
+          d+\sum_{j=1}^{m} c_j\PP_{g_j},
+       \quad d,c_j\in\Q,\quad g_j\in\{a,b\},\quad m\le r+1 .
+\end{equation}
+In particular on \emph{every} interval of length $L$ the
+count is $O((1+\log(1+L))^{r+1})$.
+\item For a sign $\sigma\in\{1,-1\}$, integers $u,D\ge1$,
+a residue modulo $D$ and rational constants $0<c<C$,
+there are intervals
+\begin{equation}\label{eq:dense}
+    I_n\subseteq[c a^{un},C a^{un}],\qquad
+                       |I_n|\ge c a^{un},
+\end{equation}
+for a set of indices of positive lower density.
+In $I_n$ the set $\sigma S$ contains every integer of that
+residue apart from $O((1+n)^{r+1})$ exceptions.
+In particular $S$ has positive upper density in symmetric
+intervals about zero.
+\end{enumerate}
+All displayed finite data, count bounds and a positive
+lower bound on the indicated density of indices can be
+obtained effectively. In either case, if $S$ is infinite,
+then $|S\cap[-N,N]|\gg\log N$ for all sufficiently large $N$.
+The exponent $r+1$ in the first case is best possible.
+\end{theorem}
+
+Here and below sums of sets denote independent choices from
+each summand. In the second alternative one can specify the
+intervals by formulas using two powers at each index.
+We prove the assertions for $X>0$, treating $X=0$ separately
+and changing signs for negative witnesses.
+
+\section{Uniform sparsity and the menu}\label{s:menu}
+
+\begin{lemma}\label{l:sparse}
+For any finite union of sets as in \eqref{eq:sparse} with
+at most $m$ summands, its intersection with an arbitrary
+interval of length $L$ has cardinality at most
+$C_m(1+\log(1+L))^m$ with an effective constant depending
+on the given list and bases.
+\end{lemma}
+\begin{proof}
+First, for a fixed list of rational coefficients the nonempty
+sum $W$ of powers with no nonempty zero subsum satisfies
+\begin{equation}\label{eq:sqrt}
+            |W|\ge\sqrt P\qquad
+       \text{for sufficiently large largest power } P .
+\end{equation}
+The cutoff is effective. Indeed order the powers by decreasing
+size and use the initial partial sum estimate of
+\cite[Lemma~1.3]{Two}. For an initial segment with spread
+at most $D$ in natural logarithms, that estimate gives
+$|W_{\rm init}|\ge P\exp(-C(1+D)\log(2+\log P))$.
+If the remaining absolute contributions sum to at most
+half this bound, stop. Otherwise the next log spread
+is at most $C'(1+D)\log(2+\log P)$. Iteration from
+zero yields $|W|\ge P\exp(-C''(1+\log(2+\log P))^k)$
+for fixed $k$, proving \eqref{eq:sqrt}.
+
+Treat one set at a time. Fix a represented point in the
+interval, and one representation for it. Subtract that
+representation from one for any other point in the
+interval and delete zero subsums until none remain.
+All surviving powers are $O((1+L)^2)$ by \eqref{eq:sqrt}.
+The removed terms of the new representation contribute
+exactly the sum of a subset of terms from the fixed one,
+so have only boundedly many possible totals. There are
+$O(1+\log(1+L))$ choices per surviving new power.
+This proves the uniform estimate.
+\end{proof}
+
+\paragraph{The reduced problem.}
+Apply the violation argument of \cite[Section~2]{Two}
+up to, but excluding, the substitution for outer integers.
+In brief, name the power values on a basis of the positive
+rows, fix bounded slacks of near-tight inequalities and move
+along a bounded integral walk in the kernel of the fixed
+rows. A moving negative test forbids $O(1+\log N)$ positions
+on a walk of length $N$, uniformly in the offset. The remaining
+power tests are stationary. Presburger elimination removes
+the remaining linear variables. We obtain a conjunction
+of conditions on $X$ for all tuples of $k\le r$ powers
+$P_1,\ldots,P_k$ in specified bases. This includes $k=0$.
+The conditions use linear signs, fixed congruences and
+power membership of rational affine arguments
+\begin{equation}\label{eq:affine}
+                      cX+d+\sum_j c_jP_j .
+\end{equation}
+Integrality is tested where necessary. Call a membership
+test \emph{mixed with $X$} when $c\ne0$. The set of $X$
+giving even one such membership for some tuple lies in
+an explicit union of the form \eqref{eq:sparse} with
+$m\le r+1$, by solving for $X$.
+
+\paragraph{Finite tests.}
+Start a menu with $X,1$ and every fixed power.
+At each finite round adjoin both power floors of all
+rational linear combinations of available terms, and
+all fixed exponent shifts, clamping below at $1$.
+Power terms remember their bases. Use a growing exhaustion
+of this countable menu by finite lists. Require all reduced
+conditions on tuples of the listed power terms.
+Each test for existence of $X$ is decidable by \cite{KLNOW},
+since the floor and shift graphs use power predicates and
+linear comparisons. Include the restriction $X>0$.
+
+Assume all finite tests pass and choose a sequence of witnesses
+passing successively larger tests. As in \cite[Section~3]{Four},
+pass to a subsequence with eventual signs of all rational
+linear combinations of menu terms, limits of all their
+ratios in the extended line when defined, eventual residues
+at every fixed modulus of all integer terms and eventual
+exponent classes at every fixed modulus for all power terms.
+Identify eventually equal sequences. Bounded terms become
+constant. In particular if $X$ is bounded it gives a solution
+by the tests on all fixed powers. We shall consider $X\to\infty$.
+Use the scale of a nonzero sequence to mean its magnitude
+up to a positive finite limiting ratio, with the constant
+scale denoted by $0$. All menu terms have scale at most
+$h=\scal(X)$ if nonzero, by induction on the rounds.
+
+\begin{lemma}[Two cases]\label{l:cases}
+One of the following applies.
+\begin{enumerate}
+\item $X$ is independent over $\Q$ of $1$ and all menu powers,
+in the sense of lying outside their span. All mixed
+memberships may be set to false on every fixed tuple of
+menu terms, eventually.
+\item There is a fixed identity on the sequence
+\begin{equation}\label{eq:identity}
+                 X=\beta+\sum_{i=1}^s q_i Z_i
+\end{equation}
+with $Z_i$ growing menu powers and rational coefficients.
+On imposing this identity every membership test can be
+expressed by Boolean combinations of fixed values, lower
+bounds by constants and fixed exponent differences within
+one base, on the $Z_i$ and the slots $P_j$.
+\end{enumerate}
+In the first case all remaining membership tests reduce
+in the same way on the $P_j$ alone.
+\end{lemma}
+\begin{proof}
+For the first assertion take the power floor of the
+argument on the given tuple. If membership holds infinitely
+often then the equality with that floor holds eventually
+by the sign property. This expresses $X$ in the forbidden
+span. For the second assertion use linear dependence and
+absorb bounded terms into $\beta$. Now apply the pure
+powers lemma \cite[Lemma~1.3]{Two} to each argument equated
+to an additional power and project that power away.
+Consistency and nonnegativity of recovered exponents use
+only the indicated comparisons \cite[Section~2]{Two}.
+This also proves the last assertion.
+\end{proof}
+
+
+\section{Paying for access to a smaller power}\label{s:pay}
+We prove that an escaping sequence from the finite tests
+gives actual solutions, keeping enough uniformity for the
+counting assertion. In case 1 of Lemma~\ref{l:cases} we work
+for now with the matrix in which every mixed membership
+is false. In case 2 we work with the original matrix,
+requiring \eqref{eq:identity}. The $Z_i$ on a replacement
+need only be powers making the identity true. They no
+longer have to be generated by the same menu terms.
+
+\paragraph{Congruences and grids.}
+Fix a common modulus $D$ deciding all congruences from
+the residues of $X$ and of the power slots. In case 2
+let $e$ be a common denominator in \eqref{eq:identity},
+taking $e=1$ in case 1. Split each power sequence into
+a finite prefix and finitely many progressions of exponents
+on which its residue modulo $eD$ is fixed. This is possible
+by eventual periodicity. Denote the new bases by
+$\alpha=a^u,\ \gamma=b^v$ using common positive steps
+for each old base. Every growing $Z_i$ is a fixed multiple
+of a power $Z_i'$ on its new grid. Keeping that representation
+preserves the integrality and residue of $X$ in case 2.
+In case 1 retain the eventual residue of $X$.
+
+Substitute the finitely many choices of constant or scaled
+new power in each universal slot. From now on slots are
+whole powers on the new grids. The new floors at positive
+scales are fixed shifts of old floors on the original
+sequence, by the choice of eventual exponent classes.
+At constant scale they are constant. All resulting fixed
+shifts, converted back through the progression factors,
+are thus old menu powers. This holds also for new floors
+formed later, by induction.
+
+\paragraph{The tests.}
+Keep the rows \eqref{eq:affine} for linear signs in their
+original dependence on $X$, with the slot substitutions.
+By Lemma~\ref{l:cases} the other comparisons are outer
+tests, comparisons on slots alone with constant thresholds,
+or equalities between one slot and a fixed multiple of
+a growing $Z_i'$ in its base. Call these last equalities
+links. A satisfiable link assigns a fixed exponent shift,
+since the ratio is a fixed power of the new base.
+At lower bounds imposed in projecting a power, only
+comparisons to constants are needed, even on the $Z_i'$.
+
+Take anchors $A_h,B_h$ by the two new floors of $X$,
+in bases $\alpha,\gamma$ respectively, and put
+\[
+  V_0=\begin{cases}
+     \spn(1,X,A_h,B_h) &\text{in case 1},\\
+     \spn(1,Z_1',\ldots,Z_s',A_h,B_h)&\text{in case 2}.
+   \end{cases}
+\]
+All thresholds are in $V_0$. Include $X>0$ as a sign test.
+We now specify simultaneous comparisons of two kinds.
+\begin{enumerate}
+\item For a clause with any one satisfiable link, substitute
+the indicated shift for its slot, leaving at most four slots.
+Use all these systems, with signs for every remaining link.
+Also use all original systems of at most four slots as they
+stand.
+\item For every original system with five slots, compare
+at $h$ after omitting any subset of slots. Include the signs
+for all links here too. Whenever a slot is present at $h$,
+pass the exact lower expressions from vanishing leading
+rows to systems on the remaining slots below $h$. There
+are at most four such slots and the new thresholds are in
+$V_0$, since $A_h,B_h$ are already there.
+\end{enumerate}
+For the second operation a vanishing leading row yields only
+finitely many possible incoming expressions. At rational
+$\lim B_h/A_h$ use \cite[Lemma~3.1]{Centers} on the total
+formal coefficients contributed by the two grids. At an
+irrational ratio, independence in the leading quotient fixes
+both total coefficients separately. Include all rows and
+all sublists, also with the thresholds omitted. At $h$ these
+instructions refer to the original slot coefficients, even
+when a link test has a threshold involving $Z_i'$.
+
+\begin{lemma}[Common placement]\label{l:placement}
+There is a sequence of placements of the positive scales
+of the four-slot construction with the following properties.
+Write $S_i$ for the size at scale $i$ and $S_{\min}$
+for the smallest positive scale size.
+\begin{enumerate}
+\item The sizes grow with successive ratios tending to
+infinity. The placed $X$ has size comparable to $S_h$.
+In case 2 it is given by \eqref{eq:identity}. In case 1
+one may use any integer in the chosen residue differing
+from its prescribed real value by $o(S_{\min})$.
+\item At each stage the powers for positive scales are
+fixed shifts of
+\begin{equation}\label{eq:template}
+       A=\alpha^n,\qquad B=\gamma^{\lfloor n\log_\gamma\alpha\rfloor}
+\end{equation}
+for arbitrary $n$ above a cutoff with $B/A$ in an interval
+of positive length and rational endpoints. In case 1
+the prescribed real value has the form $pA+qB+d$
+with real coefficients fixed at that stage.
+\item For all sufficiently late stages, all reduced conditions
+hold on all nonexempt tuples, using the modified matrix in
+case 1. Exemptions are as in \cite[Theorem~5.2]{Centers}.
+They have upper density cost in $n$ less than one tenth
+the phase length of the interval.
+\end{enumerate}
+In the first and third statements the error allowance is
+sequential. For any imposed bounds $o(S_{\min})$ it works
+uniformly within those bounds for all sufficiently late stages.
+\end{lemma}
+
+
+\begin{proof}
+We give the details needed to apply the four-slot proof
+\cite[Sections~3--5]{Four}. Adjoin both power anchors at
+all scales of the current rational space three times,
+starting with $V_0$, to produce $V_1,V_2,V_3$. Mark all
+scales of $V_3$. In decreasing order of boundaries
+$b_0\in\scal(V_1)$, adjoin to $V_1$ both anchors at
+any at most three already marked scales above $b_0$,
+giving a space $W$. Enlarge $W$ once by both anchors
+at all its scales at or below $b_0$ and mark the resulting
+scales at or below $b_0$. Use all choices and retain
+old anchors. Put $V$ equal to $V_0$ enlarged by all
+marked anchors. Its other scales are passive. No scale
+exceeds $h$.
+
+In case 2, the distinct positive marked anchors together
+with $1$ form a basis of $V$ by the pure powers lemma.
+Indeed every $Z_i'$ is a fixed shift of an anchor, and
+a relation among the anchors would fix an unbounded
+power or give a fixed same-base shift between two distinct
+scales. In case 1 one more basis element is $X$, by
+independence from all the menu powers. Thus no formal
+constant expression can depend nontrivially on the
+extra coordinate $X$.
+
+Filter the span of the nonconstant basis elements by scale,
+lifting rational bases of the successive quotients and
+normalizing leading values by the first anchor at each
+positive marked scale. Include that anchor, and the other
+if its relative ratio is irrational. A rational ratio
+$r_i$ gives an exact correction $B_i-r_i A_i$ in strictly
+lower basis elements. Prepare the leading comparisons
+of \cite[Section~4.1]{Four} for the systems of at most four
+slots above and for the additional systems at $h$. At
+irrational $h$ use \cite[Theorem~1.1]{Local} for all
+the comparisons there together. It allows five slots,
+arbitrary additional independent leading coordinates,
+and all integer shifts. Every new sign vector can be
+matched by old shifts, and any zero retains the precise
+formal pair of slot coefficients. A zero at specified
+shifts persists in both directions. At rational $h$
+keep all coordinates and shifts. The remaining comparisons
+are those of the four-slot argument, with the finite
+lists of incoming expressions just described. Use the
+passive ratios avoiding the relevant centers and the
+common rescaling of leading coefficients at each passive
+scale from \cite[Section~4.1]{Four}.
+
+Apply \cite[Theorems~4.1 and~5.2]{Centers} with all
+slot sublists, allowing the full arity five. Each lifted
+free coordinate receives its assigned leading value times
+the placed size. The other lifted coordinates are actual
+anchors. Thus in case 1 expansion of $X$ in this basis
+gives the real value in assertion 2. All corrections
+are paid with error $o(S_{\min})$.
+For fixed shifts the tracking argument of
+\cite[Section~4.3]{Four} applies unchanged. In fact
+each nonzero leading value gives a contribution of
+its prescribed order, and a formally constant row has
+all its positive anchor coefficients zero, as well
+as its possible coefficient of the independent $X$.
+Hence on such rows there are no errors at all.
+This explains why the permitted perturbations in
+assertion 1 preserve the argument. In particular $X$
+has positive leading value at $h$.
+
+Explicitly, at each stage one may exempt a tuple
+when some sublist of its slot terms gives a mixed sum
+$U$ with no nonempty same-base zero subsum and
+\begin{equation}\label{eq:tail}
+   \text{largest participating $\alpha$-power}>\alpha^F A,
+                  \qquad |U|\le K A
+\end{equation}
+for fixed positive integers $F,K$ at that stage.
+Include all coefficient lists needed above, using only
+unsubstituted slots in a substituted system.
+For nonexempt tuples every listed sum on slots strictly
+in an open gap between consecutive scales of $V$,
+including above $h$, is either a separate zero in each
+base or stays strictly in that gap in magnitude after
+taking subsequences. Here strictly means ratios tending
+to infinity and zero at the respective finite endpoints.
+The density assertion is part of the same placement
+theorem. In particular this works for arbitrary choices
+of $n$ in the allowed range at successive stages.
+
+Suppose nonexempt failures occur at arbitrarily late stages.
+Take a fixed clause and pass to subsequences for signs,
+slot ratios to every size, and separate cancellations.
+For a system of at most four slots we may match the
+whole sign vector on fixed menu terms by
+\cite[Section~5]{Four}. To check its hypotheses here,
+the absorption argument there starts with $V_0$ and uses
+only the marking rule, scale order and the fact that
+the slots at a common positive marked scale span at most
+two dimensions. In particular the independent $X$ does
+not add a slot direction. If a passive slot meets
+the span of the marked ones and $V_0$, at least two
+unabsorbed marked slots lie in the same gap, and all
+their nonzero combinations in that gap stay there,
+by \cite[Lemma~3.1]{Four}. Formal slot zeros are separate
+by base. Thus movement of the entire interfering group,
+and movement of groups in the other gaps, apply with
+exactly those hypotheses. For tuples restricted to slots
+strictly below $h$, the matches remain $o(X)$, since $h$
+is a boundary already in $V_0$. These arguments match
+signs without requiring an allowed set on the auxiliary
+systems themselves.
+
+If any link holds in a five-slot failure, use the
+corresponding substituted system of four slots and
+restore the assigned slot by its old fixed shift.
+We obtain a failure on menu terms. Suppose henceforth
+that no link holds. Omit the slots strictly above $h$
+temporarily. Those at $h$ have fixed shifts after
+subselection. If there is at least one, use the simultaneous
+leading comparison there, followed by the four-slot
+argument below it on the exact remaining rows. All link
+signs needed are included in these comparisons.
+
+If there is no slot at $h$, all remaining slots have
+size $o(S_h)$. Leave the links aside. Every row with
+nonzero coefficient on $X$ is decided by that term.
+For all the other rows the threshold is constant,
+except for purely outer tests already matched.
+Copy the entire lower tuple from one actual placement
+exhibiting the stabilized signs. These are constant menu
+powers, so they reproduce the signs and cannot satisfy
+any link to a growing $Z_i'$. This step requires that
+only equality to the $Z_i'$ was introduced in reducing
+memberships, apart from tests against fixed constants.
+
+Finally restore the slots strictly above $h$. Keep
+within-base exponent differences from one actual tuple.
+All zero sums on this group are separate by base.
+Strict signs impose an open interval on the relative
+ratio of the two groups. By irrational rotation choose
+fixed shifts of the two top anchors inside a compact
+subinterval, with both translations arbitrarily large.
+Then every nonzero group sum dominates all required
+lower terms and every restored slot exceeds every
+possible link target. A single base needs just one
+translation. This proves the match including the
+omitted slots.
+
+In every case the failure transfers to a fixed tuple
+of menu powers on the original sequence, contradicting
+the finite tests and Lemma~\ref{l:cases}. This proves
+the uniform assertion.
+\end{proof}
+
+
+\section{Effective alternatives}\label{s:decision}
+\paragraph{Solutions from a placement.}
+In case 2 the displayed formula \eqref{eq:identity} on
+the placed powers has the form $X=pA+qB+d$ with rational
+coefficients at each stage. It is integral with the
+prescribed residue. For a sufficiently late stage it
+satisfies $c A\le X\le C A$ for some positive rationals
+$c,C$ uniformly in the permitted range, increasing the
+cutoff if necessary. Indeed the placed size of $h$ is a
+fixed shift of $A$ there, and the conclusion of
+Lemma~\ref{l:placement} holds for arbitrary choices of
+$n$ at successive stages. Away from the exceptional set
+of indices in \cite[Lemma~5.1]{Centers}, all tuples
+are nonexempt, so we have genuine solutions for a set
+of indices of positive lower density.
+
+In case 1, at stage $H\to\infty$ approximate the coefficients
+in assertion 2 of Lemma~\ref{l:placement} by rationals
+$p',q',d'$ with error below $1/H$ and use the interval
+\begin{equation}\label{eq:interval}
+                  |X-p'A-q'B-d'|\le A/H .
+\end{equation}
+This allows perturbations of at most $4A/H=o(S_{\min})$
+by the placement $S_{\min}=\alpha^{s_1+n}$ with $s_1\to\infty$.
+Thus for a sufficiently late stage the interval obeys
+\eqref{eq:dense} with some $c,C$, and at all permitted
+indices outside the exceptional set the modified matrix
+holds throughout the interval in the specified residue.
+The number of integers anywhere in this interval giving
+a true mixed membership on any tuple is $O((1+n)^{r+1})$
+by Lemma~\ref{l:sparse}. All remaining integers of the
+residue are genuine solutions. This proves the second
+counting alternative in this case.
+
+Consequently finite tests suffice for existence. Run
+a search for a failed finite test in parallel with
+enumeration of candidate witnesses, checking for violations
+by \cite{KLNOW}. Neither the choice of case nor knowledge
+of any limits is required.
+
+\paragraph{Certificates of infinitude and intervals.}
+Enumerate the positive steps $u,v$, the cutoff in $n$,
+a subinterval of $(1/\gamma,1)$ with rational endpoints
+in $B/A$ and one of the two types of prescriptions for $X$
+just given, including its rational size bounds and any
+residue requirement. Work on the corresponding full split
+of universal powers into progressions and any finite prefixes,
+checking that the split covers every power. Enumerate finite
+coefficient lists for \eqref{eq:tail} and integers $F,K$.
+Check that the effective upper density bound of
+\cite[Lemma~5.1]{Centers} on the union of these exceptions
+is strictly less than half the phase length, by approximation.
+The bound there is
+\[
+             C_0 K\sum_{j>F}(1+j)^{m-2}\alpha^{-j}
+\]
+with computable $C_0$ for the entire list and $m\ge2$
+bounding its arity.
+
+Use existential decision \cite{KLNOW} to exclude any failure
+of the following requirements.
+\begin{enumerate}
+\item On all permitted indices the proposed point is integral
+and within the prescribed bounds, or the interval is within
+the bounds and has the prescribed minimum length.
+\item On every nonexempt tuple the original reduced condition
+holds at the point, or in the interval version the modified
+condition holds for every integer in the chosen residue
+in the interval.
+\end{enumerate}
+Indeed $A\in\PP_\alpha$, $B\in\PP_\gamma$ with $B\le A<\gamma B$
+and a lower bound on $A$ specify the indices. The phase,
+template and exemption tests are linear with fixed
+congruences. Original power predicates on affine arguments
+can be written on the two new bases alone by a finite
+disjunction of fixed multiples and divisibility tests.
+In the interval version mixed tests are replaced by
+false in their original positions before any simplification.
+
+The placement gives one of these certificates whenever
+solutions are unbounded, by starting with an escaping
+sequence of genuine solutions. In either version the
+certificate gives a solution for each sufficiently large
+permitted index outside the exceptional set, by the same
+count as above. The surviving indices have positive
+lower density by equidistribution. Since $c A\le X\le C A$,
+a single integer accounts for only boundedly many indices.
+Counting those with $C\alpha^n\le N$ proves the logarithmic
+lower bound for an infinite set. In parallel search for
+an upper bound on the witnesses by the decision procedure.
+Such a bound allows listing by direct tests. This proves
+the new decision assertions in Theorem~\ref{t:main}.
+
+\paragraph{Finding a sparse cover.}
+Run the interval certificate search in parallel with
+the following one. In the finite menu tests require also
+$X>J$ and exclude the first $J$ identities
+\eqref{eq:identity} in an enumeration of all rational
+affine expressions in finite tuples of power terms,
+including constants. Use the $J$-th finite menu and
+search for a failure. If there is no failure, an escaping
+sequence satisfying all exclusions in the limit necessarily
+gives case 1 of Lemma~\ref{l:cases}, so the interval
+certificate search succeeds. Conversely, failure gives
+a finite cover by sets of type \eqref{eq:sparse}, at
+first with an arbitrary finite number of powers, by
+forgetting how the power terms were produced and adding
+the bounded initial segment.
+
+Such a cover gives a computable bound on the length of any
+run of consecutive terms in one residue class modulo $D$. Indeed,
+choose $J'$ with $J'+1$ exceeding the uniform count of
+Lemma~\ref{l:sparse} for length $D J'$. If $X$ is a
+solution, one of $X+D,\ldots,X+D J'$ is therefore not
+a solution. At a witnessing tuple for this change, some
+linear sign in the reduced problem has crossed or reached
+a cut, or a mixed membership has held at one of the
+two endpoints. The congruences are unchanged.
+Solving for the cut or membership gives a rational
+affine combination of at most $r+1$ powers at distance
+at most $D J'$ from $X$. The bounded displacement lies
+in a fixed rational grid, so we have the effective
+cover \eqref{eq:sparse} with the asserted arity.
+The two searches cannot both succeed by
+Lemma~\ref{l:sparse}. Combining the two signs proves
+the alternatives and their effectiveness.
+
+\paragraph{Sharpness.}
+The following formula uses $r$ universal integers.
+Greedily subtract the largest $a$-power not exceeding
+the current remainder $r$ times, requiring the initial
+value and each remainder to be at least one and the
+last remainder to be an $a$-power. Each requirement
+is an implication guarded by the power floors so far,
+using $P\le z<aP$ and $P\in\PP_a$ for a floor at $z$.
+The successive positivity tests ensure the guards are
+nonvacuous. The set is covered by a sum of $r+1$ powers
+and contains every sum of $r+1$ distinct $a$-powers.
+These have distinct base-$a$ expansions and give
+$\gg(\log N)^{r+1}$ integers up to $N$.
+This completes Theorem~\ref{t:dichotomy}.
+
+
+\section{One integer and six challenges}\label{s:six}
+For one ordinary witness take the reduction of
+\cite[Sections~3--5]{Sorted}. There the existential
+$b$-power supplies an integer $D=V_*-F$ by a universal
+query for the next $a$-power $V_*$ above $F$. Instead
+take $D\ge1$ as the existential witness itself, deleting
+$V_*,F$ and that query. The check of every other parameter
+and of the run uses only $D$. Every line of the query
+table in \cite[Section~4]{Sorted} included $V_*$, so
+there are at most four $b$-powers and two $a$-powers
+left, even with fixed sorts and a purely linear matrix.
+Thus six ordinary variables suffice using power guards.
+Soundness is unchanged since only positivity and the
+subsequent floors of $D$ are needed. For completeness
+use the same placed $D$ as in that reduction.
+
+For the bounded version also require $D\ge100A$ where
+$A=D-\lfloor D\rfloor_b$ and $\lfloor z\rfloor_g$
+denotes the largest $g$-power at most $z$ for $z\ge1$.
+This inequality holds with arbitrary room in the placement.
+The parameter floors are at most $D$. The address upper
+bound $D/B$ in that construction with $B\ge\max(a,b)$
+puts every upper power and candidate pointer needed for
+soundness within $D$. The extra distance queries are
+at most $2A$, and the forbidden interval queries are
+within $D$ by their guards. Thus bounding by $D$ itself
+preserves the reduction.
+
+\section{Two powers and five challenges}\label{s:five}
+Now take a first witness $A\in\PP_b$ and a second in
+$\PP_f$, where $f\in\{a,b\}$. Write $g$ for the other
+base relative to $f$. We may rename the two bases
+initially to arrange any prescribed pair. We use the
+contracting simulation of \cite[Section~2]{Sorted} and
+the address system of \cite{Seven}, changing how the
+endpoint of the calibration is checked.
+
+\paragraph{Parameters.}
+For now write $F$ for the second power. By universal
+floor queries use
+\begin{equation}\label{eq:params}
+ \begin{gathered}
+    P=\lfloor A\rfloor_a,\qquad T=A-P,\qquad W=T/C,\\
+    F<V_*\le gF,\quad V_*\in\PP_g,\qquad
+    M=V_*-F,\quad G=\lfloor M\rfloor_b,\quad R=M-G .
+ \end{gathered}
+\end{equation}
+Require
+\begin{equation}\label{eq:sizes}
+            T\ge1,\qquad R\ge10^9 b T,\qquad A\ge100R .
+\end{equation}
+Here $C\ge10^6(1+C_1)$ is integral, with $C_1$ the
+effective constant in \cite[Lemma~2.1]{Sorted}.
+In that compilation of the halting problem for a
+deterministic two-counter machine with both counters
+initially zero, true prefixes with successive counters
+$u_i,v_i$ satisfy
+\begin{equation}\label{eq:sum}
+          N_i=a^{u_i}b^{v_i},\qquad
+          \sum_{i=0}^j N_i/N_j\le C_1 .
+\end{equation}
+The clock built into the two counters makes
+$1/N_i$ contract by at least a factor two over each
+block of bounded length. The compiler preserves halting.
+
+\paragraph{Calibration.}
+For every reading, including the machine readings,
+require $R/2\le L\le 2A$. Start with a sequence
+$L_0,\ldots,L_l$, $l\ge1$, satisfying
+\begin{equation}\label{eq:cal}
+ \begin{gathered}
+   L_0\le2R,\qquad T\le L_0-P_0\le2T
+                     \quad\text{for some }P_0\in\PP_b,\\
+   |L_{i+1}-bL_i|\le W,\qquad A\le L_l\le A+R/10^5 .
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}\label{l:cal}
+These requirements imply $AT\le4R^2/10^5$.
+\end{lemma}
+\begin{proof}
+For $\delta_i=L_i-b^iP_0$, summing propagated errors gives
+\[
+             b^i(T-W)\le\delta_i\le b^i(2T+W).
+\]
+Since $P_0\ge R/2-2T>R/3$, the final offset is at most
+$9(T/R)b^lP_0$. By \eqref{eq:sizes} and the final bounds
+in \eqref{eq:cal}, $A/2<b^lP_0<2A$. Both $A$ and
+$b^lP_0$ are $b$-powers, hence equal. Now
+$b^l\ge A/(2R)$ and $b^lT/2\le\delta_l\le R/10^5$.
+\end{proof}
+
+\paragraph{Machine readings.}
+Reset to a machine entrance with reading within $W$ of $A$.
+Require the legal control transitions ending at halt and
+\[
+                     |L'-\mu L|\le W
+\]
+at each step, using multipliers $1/a,1/b$ for increments,
+$a,b$ for positive decrements and one for zero branches.
+At a test of $u$ require the zero branch exactly when
+$\operatorname{dist}(L,\PP_b)\le3T$. At a test of $v$
+use $\PP_a$ instead, with the same radius.
+
+\begin{lemma}\label{l:sound}
+Any such list, following the stated calibration, gives
+a genuine halting run.
+\end{lemma}
+\begin{proof}
+Until a first wrong test, indexing machine readings
+from zero at the entrance, \eqref{eq:sum} gives
+\[
+        |L_j^{\rm mach}-A/N_j|\le C_1 W<T/100 ,
+                 \qquad N_j\le3A/R .
+\]
+For either test grid $c=a,b$ let $A_a=A-T$ and $A_b=A$.
+If $N_j=c^e$, then $A_c/c^e$ is within $2T$ of the
+reading. It is greater than one by the lower reading bound,
+so is an actual power. Conversely a power within $3T$
+lies below $2A_c$ and above $R/3$. It has form $A_c/c^e$
+with $e\ge0$, $c^e\le3A/R$. Distinct integers $N_j,c^e$
+would give
+\[
+                |A/N_j-A/c^e|\ge R^2/(9A)>100T
+\]
+by Lemma~\ref{l:cal}, whereas the errors give less than
+$5T$. Thus the integers agree. Independence makes both
+tests correct, proving the induction.
+\end{proof}
+
+
+\subsection{The formula}
+Use precisely the label rules of \cite[Section~3]{Seven},
+with the compiled machine and the multipliers above.
+There is a start, any number of ordinary dilations, a final
+dilation, an entrance copy of the initial state, then
+machine states. Machine labels including the entrance
+record branches at tests. Labels record incoming multipliers
+$\mu_\sigma$, one at start and entrance and $b$ at dilations.
+Only the edge from final dilation to entrance is a reset
+without arithmetic. There are no edges leaving halt.
+Use distinct primes $p_\sigma>\max(a,b,2)$ and
+$\lambda_\sigma=1+1/p_\sigma$, and take $B=b^c$ sufficiently
+large as in the placement below.
+
+Require $B^2 A\le F$ and take addresses $Y\in\PP_b$ with
+$BA\le Y\le F/B$. For $Y<V\le aY$, $V\in\PP_a$,
+a label is a candidate when
+\[
+       BA/(2b)\le C_\sigma=(V/\lambda_\sigma-Y)/\mu_\sigma
+                         \le bY/B .
+\]
+There is at most one since $V/Y=\lambda_\sigma+O(1/B)$
+in this case. With $X=\lfloor C_\sigma\rfloor_b$, the
+address is selected if there is such a candidate and
+\[
+       BA/(2b)\le X\le Y/B,\qquad
+       0<L=V/\lambda_\sigma-Y-\mu_\sigma X\le2A .
+\]
+Require $G$ an address selected at a halt label.
+Every selected start points below $BA$. Require at every
+other selected address that $X$ is itself an address,
+selected with an allowed label edge $\rho\to\sigma$
+from there. Impose all the one-reading conditions just
+given at each selected address.
+
+For an arithmetic edge set $\mu=\mu_\sigma$, $\nu=\mu_\rho$
+and use the additional test of \cite[Section~3]{Seven}
+with the enlarged bounds. For all $Y,Z\in\PP_b$,
+$V,U\in\PP_a$, write
+\[
+               E=V/\lambda_\sigma-Y-\mu U/\lambda_\rho+\mu\nu Z .
+\]
+Impose
+\begin{equation}\label{eq:short}
+ \begin{gathered}
+     BA\le Y\le F/B,\quad Y<V\le aY,\qquad
+     BA/(2b)\le U\le aY/B,\quad BA/(2b)\le Z\le U/B,\\
+     |E|\le2(1+\max(a,b))A
+                     \quad\Longrightarrow\quad |E|\le W .
+ \end{gathered}
+\end{equation}
+Follow pointers down from $G$. Their strict decrease
+forces a start, hence reversing gives the required list.
+At an arithmetic edge take $U,Z$ the upper power and
+pointer at the preceding $X$. The shared $X$ cancels
+in the difference of readings with multiplier $\mu$,
+giving exactly $E$. The sizes in \eqref{eq:short} hold
+by selection, so that test enforces all updates.
+Lemmas~\ref{l:cal} and~\ref{l:sound} prove soundness.
+
+All floor checks use the guard $p\le z<g p$ for the
+appropriate base $g$ after ensuring $z\ge1$.
+Require existence of a successful candidate by a finite
+disjunction under the upper power guard. Check its
+selection and label under the successful candidate
+and pointer floor guards, at $G$ or a required predecessor.
+In particular at the latter, first check the current
+selection at $Y,V,X$, then with $X<U\le aX$ require
+a candidate $\rho$ at $X,U$, and under that candidate
+and $Z\le C_\rho<b Z$ require successful selection and
+the edge. The candidate bounds make the pointer guard
+nonempty. The start offset uses $P_0=\lfloor L_0-T\rfloor_b$
+and the branch distance uses the floor at $L+3T$.
+Their arguments exceed one by the separately imposed bounds.
+
+The complete list of query budgets follows. Each line
+can use its own assignment of power guards on the same
+five variables.
+\[
+\begin{array}{l|l|l}
+ \text{test}&\text{parameter queries}&\text{further queries}\\ \hline
+ \text{sizes and domain of } G&P,V_*,G&\\
+ G\text{ selected}&V_*,G&V,X\\
+ \text{predecessor or start pointer}&&Y,V,X,U,Z\\
+ \text{arithmetic}&P&Y,V,U,Z\\
+ L\ge R/2,\ L_0\le2R,\ \text{last dilation}&V_*,G&Y,V,X\\
+ \text{entrance}&P&Y,V,X\\
+ \text{start offset or branch}&P&Y,V,X,\ \text{one power}
+\end{array}
+\]
+To bound all challenges by one witness, use
+$F_*=f^d F$ as the second witness with
+$f^d>10(a+b+1)^3$, require $F_*\ge f^d$ and substitute
+$F=F_*/f^d$. Then $F$ is a power. Impose $B^2A\le F$
+first. The parameter queries are at most $gF$ and all
+required address upper powers and candidate pointer floors
+are at most $\max(a,b) F$. Reading queries are at most
+$3A$ by the selection bound and \eqref{eq:sizes}. These
+bounds justify the successive guards even with the restriction
+by $F_*$. Clearing fixed denominators gives a linear matrix
+apart from the power guards.
+
+\subsection{Placement}\label{s:place}
+Suppose the compiled machine halts. We give the changes
+needed in \cite[Sections~4--5]{Seven}, in particular the
+initial phase and the final scale. Use normalized grids
+$b^h,a^{j-z}$, $0<z<1$, in units of a future $b$-power
+$b^k$. Write $\tau=\log_a b$. For a prospective address
+$Y=b^h$, selection or the antecedent of \eqref{eq:short}
+requires
+\begin{equation}\label{eq:hit}
+ |a^{j-z} b^{-h}-\Lambda|\le C_2 A b^{-h},\qquad
+ \Lambda\in\left\{\lambda_\sigma(1+\mu b^{-q}),
+ \ \lambda_\sigma\frac{1-\mu\nu b^{-q}}
+       {1-\mu(\lambda_\sigma/\lambda_\rho)a^{-w}}\right\} .
+\end{equation}
+Here $A$ too is in normalized units. The first family
+has $b^{-q}=X/Y\le1/B$ and the second has
+$b^{-q}=Z/Y\le a/B^2$ and $a^{-w}=U/V\le a/B$.
+These are precisely the two families of
+\cite[Lemma~4.1]{Seven}. Take $C_2$ effectively large
+for the enlarged bounds. For $\lambda$ a label value
+or one, integer $t\ne0$ and any $v\in\Z$, uniformly
+for sufficiently large $B$,
+\begin{equation}\label{eq:sep}
+      |\lambda a^v b^{-t}-\Lambda|
+                     \ge\exp(-C_3\log^3(2+|t|)).
+\end{equation}
+The phases giving a hit to tolerance $\xi<1/2$ at fixed
+$h$ are covered by $O((1+\log(1/\xi))^2)$ intervals
+of length $O(\xi)$. Choose $c$ so large that
+$4 C_2 b^{-t}<\exp(-C_3\log^3(2+t))$ for all $t\ge c$.
+
+At designated addresses the uniqueness argument of
+\cite[Lemma~4.2]{Seven} still applies. Indeed $V/Y$
+identifies the label for either test. For a trigger at
+a designated address with pointer $X$,
+$U/\lambda_\rho=X+\nu Z+O(A)$ by \eqref{eq:short}.
+Since $Z\le U/B$ and $X\ge BA/(2b)$, this gives
+$U/X=\lambda_\rho+O(1/B)$, fixing $U$ as the intended
+upper power at $X$ and fixing $\rho$ by label separation.
+The start and entrance have no incoming arithmetic
+edge. In all other cases $\mu\nu$ times the difference
+between $Z$ and the intended preceding pointer is
+$O(A)$ by the intended update. As both are $b$-powers
+at least $BA/(2b)$, they agree for large $B$.
+All bounds on $B$ here are effective from finitely
+many rational separations and \eqref{eq:sep}.
+
+Choose $l$ arbitrarily large with $\{-l\tau\}\in(1/3,2/3)$
+and take
+\[
+        A=b^l,\qquad t_0=1/(10^8 b A),\qquad
+        \eps=t_0/(10^5 C(1+\max(a,b))).
+\]
+Require $A/N_i\ge4$ for the entire halting run.
+Take target values $R=1$, $T=t_0$, calibration readings
+$b^i(1+3t_0/2)$ for $0\le i\le l$, and machine readings
+$A/N_i$. All intended arithmetic updates are exact.
+
+At $z_l=\{-l\tau\}$ some $a^{j_l-z_l}=A$.
+Move the center by $O(A^{-2})$ to solve
+$a^{j_l-z}=A-t_0$ and retain an interval of radius
+$A^{-3}$ about that point. On it the normalized
+$a$-floor of $A$ is within $\eps$ of $A-t_0$ for
+large $l$. The derivative is of order $A$ there.
+For $l+c\le h\le l^2$, \eqref{eq:sep} at
+$t=h-l$, $\lambda=1$ excludes \eqref{eq:hit} on the
+entire interval by the choice of $c$. In fact the
+separation dominates the displacement throughout
+this range. The reserve
+\[
+             C_4 A\sum_{h>l^2}(1+h)^2b^{-h}< A^{-3}/10
+\]
+holds for any required fixed $C_4$ by increasing $l$.
+
+
+Place the successive addresses $Y_i=b^{s_i}$ at
+arbitrarily large successive gaps, with pointers
+$X_0=BA/b$, $X_i=Y_{i-1}$ for $i>0$, and require
+\[
+           \left|V_i-\lambda_{\sigma_i}
+                    (Y_i+\mu_{\sigma_i}X_i+d_i)\right|<\eps
+\]
+where $d_i$ is the intended reading and $\sigma_i$
+its label. If $G$ is the last address, take a further
+large exponent $s$ and make the following last prescription:
+\[
+\begin{array}{c|c|c}
+ f&\text{fixed $b$-power}&\text{prescribed $a$-power}\\ \hline
+ b & F=b^s     & |V_*-(b^s+G+1)|<\eps\\
+ a & V_*=b^s   & |F-(b^s-G-1)|<\eps .
+\end{array}
+\]
+In either case $V_*$ is the upper neighbor of $F$
+on the opposite grid for large $s$. All these prescriptions
+allow the same protection against \eqref{eq:hit} at every
+other exponent from $l+c$ through $s-1$.
+
+Indeed at each new exponent $s'$ use the center
+$\{-s'\tau-\log_a\lambda\}$ for the required label value
+or one. The adjustment is $O_{\rm prev}(b^{-s'})$
+with the preceding choices fixed, and the retained radius
+is $b^{-2s'}$. To recall the nesting argument of
+\cite[Section~5]{Seven}, let the preceding interval be
+$I$ with protection through $D'$ equal to the preceding
+exponent squared, apart from designated positions.
+Its reserve is $C_4 A\sum_{h>D'}(1+h)^2b^{-h}<|I|/10$.
+Try $Q\le s'<2Q$ for large convergent denominators $Q$
+of $\tau$. The centers have discrepancy $O(1/Q)$
+by comparison to the translated mesh. Keep centers in
+the middle half of $I$, discarding hits at twice the
+tolerance through $D'<h\le(\log(2+2Q))^4$. By the
+cover following \eqref{eq:sep} and the reserve the
+discarded fraction is below $|I|/10+o(1)$ for large
+fixed $C_4$. The adjustment and radius are negligible
+on this range. At greater $h\le(s')^2$ other than $s'$,
+use \eqref{eq:sep} at $t=h-s'$. Its lower bound
+$\exp(-O(\log^3(2+s')))$ dominates the tolerance
+and adjustment. This gives protection through $(s')^2$
+except at the designated positions and $s'$ itself.
+The new reserve follows for large $s'$. In the final
+step the omitted position $s$ exceeds the entire
+address domain since $F\le b^s$.
+
+Take $k$ arbitrarily large with $\{k\tau\}$ in the
+final interval. Scaling back by $b^k$ yields actual
+powers in all the designated positions, including
+the powers used for the parameter floors. In normalized
+units we have $|T-t_0|<\eps$ and $|R-1|<\eps$, since
+$G$ is indeed the $b$-floor of $M=G+1+O(\eps)$.
+All size checks hold, with $T\ge1$ in actual units
+by increasing $k$. Every intended reading is within
+$\eps$ of its target. The offset from one at the start
+is within $\eps$ of $3t_0/2$, and the last calibration
+reading exceeds $A$ by $3/(2\cdot10^8 b)$ up to
+$\eps$, so \eqref{eq:cal} holds. At the entrance
+the error is below $W$, all update errors are
+at most $(1+\max(a,b))\eps<W$, and the branch checks
+hold by the estimates in Lemma~\ref{l:sound} on the
+true execution.
+
+The designated $V_i$ are upper neighbors by the
+label ratios and the large gaps. The pointer floor is
+correct since $C_{\sigma_i}=X_i+L/\mu_{\sigma_i}$
+with $0<L\le2A$ and $X_i\ge BA/b$. The prescribed
+gaps also give $X_i\le Y_i/B$ and all domain and
+candidate bounds. The first pointer lies below $BA$.
+All undesignated addresses are protected, and uniqueness
+at the designated addresses verifies \eqref{eq:short}.
+Thus the sentence holds, completing the reduction.
+An ordinary witness can be restricted to a power by
+an outer guard. Additional witnesses can be fixed
+at one. This proves Theorem~\ref{t:main}.
+
+
+\paragraph{Finite checks.}
+The companion \path{check_budgets.py} tests the greedy
+formulas on all $15$-digit binary inputs, obtaining
+$5{,}005$ accepted at six summands. It checks $2{,}734$
+terminal deletion patterns over pairs of signed sums in
+intervals of length four, verifying the subset accounting
+in Lemma~\ref{l:sparse}. It also tests $5{,}284$
+calibration states with extremal update errors and
+$4{,}472$ branch decisions with extremal drift, in
+normalized units. A separate count computes all query
+closures in the two reductions. These checks concern
+the finite identities and inequalities used in the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Two} \emph{Two universal integers in arithmetic with
+two power predicates}, companion manuscript \path{two-challenges.tex}.
+\bibitem{Four} \emph{Five is the first undecidable universal block},
+companion manuscript \path{four-challenges.tex}.
+\bibitem{Six} \emph{Six universal integers against one power},
+companion manuscript \path{one-six.tex}.
+\bibitem{Seven} \emph{Seven universal integers suffice against one
+power}, companion manuscript \path{one-seven.tex}.
+\bibitem{Sorted} \emph{One power against four powers and three powers},
+companion manuscript \path{one-seven-sorted.tex}.
+\bibitem{Centers} \emph{Four summands and the placement of power scales},
+companion manuscript \path{four-centers.tex}.
+\bibitem{Local} \emph{Five and six powers at one scale},
+companion manuscript \path{five-window.tex}.
+\bibitem{KLNOW} T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine
+and J. Worrell, \emph{On the Decidability of Presburger
+Arithmetic Expanded with Powers},
+\href{https://arxiv.org/abs/2407.05191v2}{arXiv:2407.05191v2}.
+\end{thebibliography}
+\end{document}
