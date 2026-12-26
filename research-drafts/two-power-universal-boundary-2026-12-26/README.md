@@ -12,7 +12,7 @@ A dated continuation of the two-power definability and decision program. The roo
 | One ordinary integer | 5 | 6 |
 | At least two, any fixed prescribed sorts | 4 | 5 |
 
-The hardship reductions still allow all universal variables to be bounded by a witness. Decision includes infinitude and enumerating finite witness sets; the precise positive-power row rank version is in the manuscript. Dependent bases are decidable by common-base automatic presentations. The one-integer counting dichotomy gives sharp polylogarithmic local sparsity or long residue intervals with few holes.
+The hardness reductions still allow all universal variables to be bounded by a witness. Decision includes infinitude and listing all witnesses when the solution set is finite; the precise positive-power row rank version is in the manuscript. Dependent bases are decidable by common-base automatic presentations. The one-integer counting dichotomy gives sharp polylogarithmic local sparsity or long residue intervals with few holes.
 
 - [One-witness](one-witness.pdf), [Six](one-six.pdf), [Seven](one-seven.pdf), [Seven sorted](one-seven-sorted.pdf): decision through six and hardness at seven; the last manuscript fixes the base of every challenge (four of one, three of the other), with pure linear comparisons.
 - [Three and four power transport](three-transport.pdf), [Five and six powers at one scale](five-window.pdf): supporting local comparison/transport theorems, with their separation assumptions.
