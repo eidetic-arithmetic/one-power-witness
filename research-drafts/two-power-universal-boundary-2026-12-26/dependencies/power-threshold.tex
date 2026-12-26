@@ -1,0 +1,731 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\fr}[1]{\left\{ #1\right\}}
+\title{One quantifier alternation with two power predicates\\
+\large Writing a predecessor and two registers into a difference of powers}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026 \quad Revised 19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a,b>1$ be multiplicatively independent integers. Then
+the $\exists x\,
+\forall y_1\cdots y_{13}$ theory is recursively enumerable
+complete over ordered addition with the two unary
+power predicates $a^\N,b^\N$. One can even bound
+all the universal variables by $x$. With four
+existential variables, nine universal variables
+suffice. Reid has already answered the two-block
+question with two existential and seven universal
+power variables. Here the single witness is an
+arbitrary integer that bounds every challenge.
+The proof uses classical linear forms in logarithms
+and does not require coprimality.
+
+The same method applies to one predicate for
+$\{a^n+b^n:n\ge0\}$. Thus even a strictly increasing
+integer linear recurrence of order two suffices.
+We give the resulting classification for simple
+recurrences through order two.
+\end{abstract}
+
+\section{The question}
+
+Let $\N=\{0,1,\ldots\}$ and write
+\[
+     \mathcal P_{a,b}=(\N,0,1,+,<,a^\N,b^\N),\qquad
+                              a,b\in\Z,\quad a,b>1 .
+\]
+These are predicates for sets of values. No
+operation raises a number to a variable power.
+The results apply equally to the domain $\Z$
+with the same predicates.
+
+Hieronymi and Schulz, \emph{A strong version of
+Cobham's theorem}, proved undecidability in the
+multiplicatively independent case. Karimov, Luca,
+Nieuwveld, Ouaknine, and Worrell,
+\href{https://arxiv.org/abs/2407.05191}{\emph{On
+the Decidability of Presburger Arithmetic Expanded
+with Powers}} (KLNOW), proved existential
+decidability and showed that three alternating
+quantifier blocks suffice for undecidability.
+They left open exactly two alternating blocks
+at the end of Section~3. Sean Reid,
+\href{https://arxiv.org/abs/2612.19489v3}{\emph{The
+$\exists\forall$ fragment of Presburger arithmetic
+with two power predicates is undecidable}},
+Theorem~A and Corollary~3.1, answers this question
+with two existential powers and seven universal
+powers. His construction also stores the predecessor
+in the leading digit of a gap. The construction
+below reads the gap to the lower power, marks a
+state by an interval, and packs four parameters
+into one integer. That packing alone does not force
+the witness to be a power as in Reid's Section~8.
+
+\begin{theorem}\label{main}
+For every fixed multiplicatively independent
+$a,b>1$, the $\exists^*\forall^*$ theory of
+$\mathcal P_{a,b}$ is recursively enumerable
+complete. Hardness holds already for each of
+\begin{equation}\label{prefixes}
+       \exists^4\forall^9,\qquad
+       \exists x\ \forall y_1,\ldots,y_{13}\le x .
+\end{equation}
+In the second prefix use $x\ge0$ and $0\le y_i\le x$.
+Consequently the reverse two-block theory is
+co-recursively enumerable complete. These
+assertions hold also for the single predicate
+$a^\N\cup b^\N$.
+\end{theorem}
+
+Indeed the union predicate $P$ defines $a^\N$
+by $P(x)\land P(ax)$, since no positive power
+of $b$ multiplied by $a$ belongs to the union.
+Exchange $a,b$ for the other test. For dependent
+bases both power predicates are regular in a
+common integer base, so the full first-order
+theory is decidable by automata.
+
+\begin{theorem}\label{single}
+Let $a,b>1$ be multiplicatively independent.
+For the one unary predicate
+\[
+                       S=\{a^n+b^n:n\in\N\}
+\]
+over ordered addition the $\exists^*\forall^*$
+theory is recursively enumerable complete,
+already for $\exists^4\forall^{18}$ or for
+$\exists^1\forall^{26}$. In these reductions
+all variables after the first may be bounded
+by a fixed multiple of the first.
+\end{theorem}
+
+The reductions in both theorems use only classical
+results. The unrestricted upper bound in
+Theorem~\ref{main} is by KLNOW, Theorem 1.
+For Theorem~\ref{single} we specify the additional
+input for the unrestricted upper bound below.
+
+The main distinction concerns how a sequence
+is read. In the coding of KLNOW, Section 8, one
+tests the next member of a selected ordered set.
+The absence of an intervening point costs a
+further block in the test for a bad transition.
+Here a selected member itself specifies the
+previous member, two unbounded counters and a
+state. Universal tests determine all these data
+uniquely. The method comes from the companion
+\href{residuals.pdf}{\emph{One oscillation stores
+a register machine}}, where the readings are
+oscillatory linear recurrences. We give the
+proof for the two power predicates independently.
+
+\section{A computation tested by universal quantifiers}
+
+Fix a deterministic two-counter machine whose
+halting problem on inputs $(r,0)$, with an
+effective encoding in $r$, is recursively
+enumerable complete. This uses the classical
+two-counter simulation theorem of Minsky. Give
+it a special initial state never reentered,
+and at least one step before halting. There
+are increments, and zero tests with conditional
+decrement. For the finitely many combinations
+$\sigma$ of state and one bit choose disjoint
+open intervals $I_\sigma$ with rational
+endpoints in $(1,3/2)$. The bit orders the
+two counters, allowing either order on equality.
+
+Take a fixed positive integer $M$ divisible
+by a prime not dividing $ab$. For every positive
+integer $Y$ let
+\[
+                [Y]_a=\max\{a^j:a^j\le Y\},\qquad
+                W(Y)=M(Y-[Y]_a).
+\]
+Use $[Y]_b$ similarly. The notation $[Y]_a$
+does not introduce a function symbol. To use
+its value under a universal quantifier test
+first that $Y\ge1$ and test the required property
+for every $Z$ satisfying
+\begin{equation}\label{guard}
+                    Z\in a^\N,\qquad Z\le Y<aZ .
+\end{equation}
+Such a $Z$ must exist and is unique. Only
+\emph{fixed} multiples are used in formulas,
+and all signed expressions and rational
+comparisons are cleared by moving terms to
+opposite sides. Thus every test below uses
+only the indicated language.
+
+Choose four existential parameters $K,A,P,F$
+in $b^\N$ with
+\begin{equation}\label{bounds}
+                        K<A,\qquad b^2 A<P\le F .
+\end{equation}
+These letters denote power values, not their
+indices. For $Y,Q\in b^\N$ say $(Y,Q)$ is
+selected when
+\begin{equation}\label{selection}
+    P\le Y\le F,\qquad b^2 A\le Q<Y,\qquad
+                   K\le D=W(Y)-Q<A .
+\end{equation}
+Indeed $Q<Y$ gives $bQ\le Y$, and $D<A\le Q/b^2$.
+Thus $Q<W(Y)<bQ\le Y$, so $Q=[W(Y)]_b$.
+A demand that $Y$ be selected can thus be imposed, for $Y$ in
+range, by
+\begin{equation}\label{required}
+      b^2 A\le W(Y)<Y,\qquad
+                 K\le W(Y)-[W(Y)]_b<A.
+\end{equation}
+The first inequality is imposed before using
+the floor guard, so its failure cannot lead
+to vacuous truth.
+
+Require selection of $F$. At every selected
+pair impose the following tests.
+\begin{enumerate}
+\item Put $B=[D]_b$. Require $B\ge b^2 K$ and
+$E=D-B\ge K$. Put $C=[E]_b$. Require
+$b^2 C\le B$ and $E/C\in I_\sigma$ for some
+$\sigma$. The two counter values in decreasing
+order are encoded by
+\[
+                          B/b^2,\quad C,
+\]
+each of the form $K b^c$ for a nonnegative
+integer counter $c$. Use the bit of $\sigma$
+to restore the register order.
+\item An initial state requires $Q=b^2 A$ and
+the ordered counter encodings $(K b^r,K)$.
+Here $b^r$ is a constant calculated from the
+input. In every other state require $P\le Q$
+and selection of $Q$ by \eqref{required}.
+\item In the latter case require that the
+configuration at $Y$ be the prescribed successor
+of that at $Q$. A zero test is comparison with
+$K$ and a unit change multiplies or divides the
+encoding by $b$. At $Y=F$ require a halting state.
+\end{enumerate}
+Because $Q<Y$, tracing back from $F$ must
+terminate and can terminate only in the prescribed
+initial configuration. This proves soundness
+irrespective of the presence of any other
+selected positions.
+
+For clarity the complete simultaneous variable
+list needed in a transition test is
+\[
+                Y,\ [Y]_a,\ Q,\ B,\ C,\quad
+                           [Q]_a,\ Q',\ B',\ C' .
+\]
+Here $Q'$ is the previous address in the selection
+at $Q$, and $B',C'$ are its counter data.
+Each item of the list is universally quantified,
+used under its membership and inequality guards.
+When checking a floor, first impose the positive
+lower bound for its argument under the preceding
+guards alone. Impose the subsequent conditions
+under those guards and the new floor guard.
+Testing selection at $F$ or at a required $Q$
+uses fewer variables from the same list. Thus
+conjoining these implications needs one block
+of nine universal variables. They can all be
+bounded by $F$. For example one demands
+$W(Q)<Q$ before its $b$-floor is needed.
+
+One can supply the four parameters by the single
+integer
+\[
+                           x=F+P+A+K .
+\]
+Require them to be the successive $b$-floors
+of $x$ and its remainders on subtracting each
+preceding one. Before every floor impose that
+the argument is positive. After the fourth
+require remainder zero. Enforce \eqref{bounds}
+and all the rules for the resulting four
+numbers. Four additional universal variables
+suffice and every tested variable can be
+bounded by $x$. In the construction we will
+have $F>P>A>K$ with arbitrarily large successive
+ratios, so this greedy decoding gives precisely
+the chosen parameters.
+
+\section{The scale of an unwanted return}
+
+Set
+\[
+     \tau=\frac{\log b}{\log a},\qquad
+     f(t)=M(1-a^{-\fr{t}}),\qquad
+                  W(b^n)=b^n f(n\tau).
+\]
+Here $\tau$ is irrational.
+The function $f$ is periodic, with a jump at
+each integer and strictly positive derivative
+bounded above and below between jumps. It
+approaches zero from the right of an integer.
+A possible competing address separated by $q$
+powers corresponds to $b^{-q}$. The following
+estimate is uniform in $q$.
+
+\begin{lemma}\label{separate}
+There is a constant $C$ such that for all
+integers $u\ne0$, $q\ge1$,
+\begin{equation}\label{gap}
+ \min\left(\|u\tau\|_{\R/\Z},
+             |f(u\tau)-b^{-q}|\right)
+                   \ge\exp(-C(\log(2+|u|))^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Baker's lower bound for the fixed logarithms
+of $a,b$ gives $\|u\tau\|_{\R/\Z}\gg
+(2+|u|)^{-C_1}$. Thus $f(u\tau)$ has a
+similar lower bound. This proves the claim
+for $q>C_2\log(2+|u|)$ with $C_2$ sufficiently
+large. For the remaining $q$ note that
+\[
+                M(1-a^{\fl{u\tau}}b^{-u})\ne b^{-q}.
+\]
+At the chosen prime dividing $M$ the left side
+has strictly positive valuation whereas the
+right side is a unit. This works also for
+negative $u$. Apply the Baker--W\"ustholz
+linear form estimate to
+\[
+          \fl{u\tau}\log a-u\log b
+                      -\log(1-b^{-q}/M).
+\]
+The linear form is nonzero, the coefficient
+sizes are $O(1+|u|)$ and only the last rational
+number has varying logarithmic height $O(1+q)$.
+The absolute value is therefore at least
+$\exp(-C_3(1+q)\log(2+|u|))$. Exponentiating
+on a fixed bounded interval preserves this
+lower bound up to a fixed factor. This proves
+\eqref{gap}.
+\end{proof}
+
+We need equidistribution only along a sequence of
+blocks. Take $X$ to be any sufficiently large
+denominator of a continued-fraction convergent
+$p/X$ to $\tau$. For $X\le s<2X$ the points
+$-sp/X$ modulo one form a complete mesh of step
+$1/X$. Each $-s\tau$ is within $2/X$ of its
+mesh point since $|\tau-p/X|<1/X^2$.
+Consequently the fraction in \emph{any} arc $I$
+is $|I|+O(1/X)$, uniformly in its endpoints.
+For a union of $J$ arcs the upper estimate is
+the sum of their lengths plus $O(J/X)$.
+
+\section{Placing the whole computation}
+
+Suppose the machine accepts with $T+1$ configurations,
+$T\ge1$. We construct the four parameters and
+selected powers as follows:
+\begin{equation}\label{place}
+ \begin{gathered}
+ K=b^k,\qquad A=K b^L,\qquad
+  Y_t=K b^{s_t}\quad(0\le t\le T),\\
+ L+2<s_0<\cdots<s_T,\qquad
+                        P=Y_0,\quad F=Y_T .
+ \end{gathered}
+\end{equation}
+Take $L$ large, exceeding every counter in
+the run by at least four. Divide all the
+displayed powers by $K$ and for now treat the
+base phase $z=\{k\tau\}$ as free in $\R/\Z$.
+At any relative index $h$ the reading after
+this division is
+\[
+                          w_h(z)=b^h f(z+h\tau).
+\]
+For a desired instruction with counters $c\ge d$
+and label $\sigma$ take a fixed interior
+$\gamma_\sigma\in I_\sigma$. Its intended
+normalized reading is
+\begin{equation}\label{target}
+                  y=b^l+b^{c+2}+\gamma_\sigma b^d,
+         \qquad l=L+2\ \text{or}\ l=s_{t-1}
+\end{equation}
+according as this is the first instruction
+or a later one. A sufficiently close approximation
+to $y$ decodes exactly as intended. Indeed
+$\gamma_\sigma b^d$ is strictly between $b^d$
+and $b^{d+1}$, and
+$b^{c+2}+\gamma_\sigma b^d$ is strictly between
+$b^{c+2}$ and $b^{c+3}$, below $b^L$ and
+above one. The first term in \eqref{target}
+remains the leading power and the state test
+has a positive margin.
+
+At the current step $y$ is fixed. For a large
+candidate $s=s_t$ take $z_s$ slightly to the
+right of $-s\tau$ modulo one so that
+\[
+                         w_s(z_s)=y .
+\]
+The displacement is $\asymp_y b^{-s}$ by the
+derivative bounds. An open arc about $z_s$ of
+radius $b^{-2s}$ stays on this branch and
+protects the instruction for sufficiently
+large $s$.
+
+At every other site $h$ an unwanted selection
+would require
+\begin{equation}\label{bad}
+              |f(z+h\tau)-b^{-q}|\le b^{L-h}
+                            \qquad(1\le q\le h).
+\end{equation}
+In fact $Q=K b^{h-q}$ in \eqref{selection}
+has exponent at least $k+L+2$. We will exclude
+even the larger list of possible $q$ shown.
+Throughout the arc for $s$, no such event occurs
+when
+\[
+           (\log(2+s))^3\le h\le s^2,\qquad h\ne s .
+\]
+To see this apply \eqref{gap} at $u=h-s$.
+The bound $\exp(-O((\log(2+s))^2))$ is much
+larger than both the displacement $O_y(b^{-s})$
+and the tolerance in \eqref{bad}. Its first
+component prevents a jump discontinuity, so
+the derivative bound applies to the second.
+At $h=s$ the intended address is unique by
+the leading power rule.
+
+Begin with any sufficiently large $s_0$ and
+the corresponding arc $O$. We have protected
+every shift from $s_0$ through $D=s_0^2$.
+There is no restriction earlier. Moreover
+we can ensure
+\begin{equation}\label{room}
+                      C_L b^{-D/2}<|O|/10
+\end{equation}
+for a fixed large constant $C_L$ specified by
+the next estimate. Length is normalized on
+the circle.
+
+Given the current arc and cutoff, take $X$ through
+the convergent denominators above and choose
+$X\le s<2X$ for the next instruction with
+$-s\tau$ in the middle half of $O$. Exclude,
+for $D<h\le (\log(2+2X))^3$, all
+\begin{equation}\label{early}
+   \|(h-s)\tau\|_{\R/\Z}\le b^{L-h},\qquad
+   |f((h-s)\tau)-b^{-q}|\le2b^{L-h}
+                                     \quad(1\le q\le h).
+\end{equation}
+Each event is a bounded union of intervals
+in the initial point $-s\tau$ of length
+$O(b^{L-h})$, by the derivative lower bound.
+There are only polylogarithmically many
+events. More precisely there are $O((\log X)^6)$
+arcs, counting all the choices of $q$. By the
+mesh estimate the excluded fraction is at most
+\[
+       C b^L\sum_{h>D}(h+1)b^{-h}+O((\log X)^6/X)
+                            \le C_L b^{-D/2}+o(1).
+\]
+The fraction landing in the middle half of $O$
+is $|O|/2+O(1/X)$. Thus \eqref{room} allows
+arbitrarily large choices of $s$.
+The change from $-s\tau$ to
+the new arc is exponentially small in $s$
+and is negligible relative to every margin
+in \eqref{early}. It preserves the branch and
+excludes \eqref{bad} throughout this intermediate
+range. The new arc is inside $O$ and protects
+all earlier choices. Use the new cutoff $s^2$,
+for which \eqref{room} holds again.
+
+After all the steps choose $k$ arbitrarily
+large with $\{k\tau\}$ in the resulting open
+arc by density. Equations \eqref{place} now
+give actual power values. The intended
+instructions are the only selected ones
+from $P$ to $F$, and satisfy all tests.
+This completes the reductions.
+
+For recursive enumerability of the unrestricted
+two-block theory enumerate the first choices
+and use KLNOW, Theorem 1, on existence of a
+violating tuple. The version on $\N$ follows
+by domain restriction. The same reasoning
+applies to the union predicate by replacing
+it by the disjunction of the two power tests.
+For bounded challenges direct finite search already
+suffices. This proves Theorem~\ref{main}. \qed
+
+\section{One increasing sequence}
+
+Assume $a>b$ by interchanging them and let
+$U_n=a^n+b^n$. Its successive ratios lie in
+$[(a+b)/2,a)$, with $((a+b)/2)^2>a$.
+Consequently two members $u,v$ of its range
+satisfy
+\begin{equation}\label{pair}
+                         u<v<au
+\end{equation}
+precisely when they come from successive indices
+$n,n+1$. The pair gives
+\[
+                    a^n=\frac{v-bu}{a-b},\qquad
+                    b^n=\frac{au-v}{a-b}.
+\]
+Thus a universal test on an arbitrary power of
+either base can use a pair of universal variables,
+guarded by membership in the single predicate
+and \eqref{pair}. All tests on the powers are
+linear after clearing fixed denominators. No
+variable multiplication is introduced.
+
+For precision concerning the existential variables,
+take the first parameter to be $a^f$ where the
+former $F$ was $b^f$. Call this parameter $F_*$.
+Require that it be positive and equal to its
+own $a$-floor by the guard \eqref{guard},
+implemented by a pair. To check that an address
+$Y=b^n$ is at most or equal to $F$, compare
+$a^n$ from the same pair with $F_*$. The demand
+of selection at $F$ is made for the pair with
+$a^n=F_*$. The other three parameters remain
+$b$-powers, checked by positivity and equality
+to their own $b$-floors. First require each
+to be at most $b^f$ using the pair for $F_*$.
+These checks are separate universal implications
+requiring fewer than nine pairs. Every other
+test from Section 2 uses at most nine pairs,
+since $F$ was needed there only to test the
+address range or identify the last instruction.
+Hence $\exists^4\forall^{18}$ suffices.
+
+For the single existential version use
+\[
+                         x=a^f+P+A+K.
+\]
+Read the leading $a$-power by \eqref{guard}.
+Require $x-a^f\le b^f$ from its pair and
+extract the other three powers by their
+successive $b$-floors as before. The gaps
+in \eqref{place} make these requirements possible.
+These checks take four extra pairs, giving
+$\exists^1\forall^{26}$. All the pairs used
+are bounded in size by a fixed multiple of
+$F_*$ or $x$ as appropriate. Indeed for $b$-powers
+only indices at most $f$ are needed, after
+checking the indicated bounds. For $a$-powers
+the arguments of their floors are at most the
+first parameter or $x$. The successor in
+\eqref{pair} costs a factor at most $a$.
+All lower bounds for using floors are imposed
+as before. Thus even bounding the universal
+variables preserves the reduction.
+
+This proves hardness in Theorem~\ref{single}.
+Membership in the range is computable by
+monotonicity, giving recursive enumerability
+for the bounded version. For unrestricted
+universal blocks use the existential decision
+for simple recurrence images in the companion
+\href{sparse-images.pdf}{\emph{Addition with
+images of exponential maps}}, Theorem 1.1.
+This upper bound uses the recent arithmetic
+inputs specified there, including OpenAI's
+Schanuel and effective mixed Zilber--Pink
+theorems. No such inputs were needed for the
+two-power result or for either reduction.
+\qed
+
+
+\section{A classification through order two}
+
+Write $[u]=\{u_n:n\in\N\}\cap\N$. Use integer
+sequences with rational recurrence data. A simple
+sequence means that off a finite prefix the
+minimal power sum has distinct nonzero roots
+and constant coefficients.
+
+\begin{theorem}\label{class}
+For a simple recurrence of order at most two, the
+full theory of $(\N,0,1,+,<,[u])$ is decidable
+except in the following cases. In either exception
+the two-block $\exists^*\forall^*$ theory is
+recursively enumerable complete.
+\begin{enumerate}
+\item A nonreal conjugate pair has infinite-order
+phase.
+\item There are two integer roots with multiplicatively
+independent absolute values greater than one,
+and the sequence has infinitely many positive terms.
+\end{enumerate}
+The test is effective. Over $\Z$ with the full signed
+range, omit the positivity requirement in part 2.
+\end{theorem}
+
+\begin{proof}
+The roots are algebraic integers, since the
+integral lattice spanned by consecutive state
+vectors is finitely generated and preserved
+by the rational shift. The case of a nonreal
+pair of infinite-order phase is the arity-three
+clock theorem in \href{residuals.pdf}{\emph{One
+oscillation stores a register machine}}, Theorem 1.1.
+A torsion phase gives a finite union of geometric
+progressions of a single common positive integer
+ratio by taking an even power. A real pair of
+equal absolute values similarly reduces by parity.
+Bounded integer cases are eventually periodic.
+
+In the second exception, take a progression of
+positive readings on a tail. If the dominant
+root is positive, use the entire tail. Otherwise
+the positive readings come from a single parity,
+which we reindex. Thus the nonnegative range,
+up to a finite set, is exactly
+\[
+                         c a^n+d b_0^n,
+\]
+with $a>|b_0|>1$ integers, $c>0,d\ne0$ rational
+and $a,|b_0|$ multiplicatively independent.
+The ratio of successive readings tends effectively
+to $a$. For two sufficiently large members of
+the range a fixed sufficiently small rational
+neighborhood of this ratio therefore forces
+consecutive indices and is always attained by
+successive readings. Indeed choose lower and
+upper bounds $1<L<a<H<L^2$. A jump of two
+or more indices has ratio at least $L^2$ on
+the tail. Solve the two linear equations for
+$a^n,b_0^n$, using absolute value on the
+second. This gives the paired universal tests
+of Section 5 for both power sequences beyond
+a fixed index. The construction needs only
+these tails, since $k$ can be arbitrarily
+large. More explicitly take the cutoff $n_*$
+of the available pairs as a lower bound for
+all addresses. Before each floor require the
+argument at least the corresponding first power.
+This forces a witness on the tail. In the planting
+these requirements hold for large $k$.
+For the signed structure reflect the predicate
+if needed to get infinitely many positive
+values. All the reductions still have fixed
+numbers of variables per block. Recursive
+enumerability follows by the same existential
+decision as in Theorem~\ref{single}.
+
+It remains to prove full decision for the other
+real-root cases. We recall a useful elementary
+principle from \href{sparse-images.pdf}{\emph{Addition
+with images of exponential maps}}, Section 4.
+For a family of integer-valued maps on index
+sets definable in Presburger arithmetic, suppose
+every linear comparison of values at index
+variables is effectively Presburger in those
+indices, and likewise every fixed congruence.
+Then adjoining their images to ordered addition
+preserves decidability. Here are details.
+
+Use separate integer index and value sorts,
+with the maps from indices to values. Eliminate
+an innermost value variable $x$ in an existential
+quantifier, allowing arbitrary index quantifiers
+inside. Work in a fixed residue class of $x$
+for all congruences. Each comparison involving
+$x$ changes its truth only across a rational
+cut $(L+\sum c_i u_{n_i})/m$ with $m>0$
+fixed and $L$ integral affine in the other values.
+Allow the indices at each such cut to range over
+their whole domains. Their cuts together lie on
+a discrete rational grid. If a witness exists,
+there is one among the nearest numbers in the
+chosen residue class weakly or strictly on either
+side of some cut. In fact a witness at a cut
+is itself listed, and on any open gap truth is
+constant in the residue class, even after index
+quantification. This works also for unbounded
+gaps. If there are no cuts use a fixed representative.
+Each candidate is given by fresh existential
+indices and a rational affine expression with
+a bounded correction, choosing that correction
+by congruences. Substitution and clearing
+denominators eliminate $x$. Dualize for a
+universal variable. Once only indices remain,
+the assumed comparison and congruence procedures
+give Presburger decision.
+
+Congruences in integer recurrences are ultimately
+periodic by the same invariant lattice argument.
+In detail one finds a finite generating segment
+of the orbit lattice by stopping when a state
+belongs to the span over $\Z$ of its predecessors.
+The shift preserves that span. Reduction modulo
+a fixed integer times the lattice gives an
+effectively finite orbit. For commensurate
+integer roots, or one growing integer root and
+bounded rational roots, split by parity and
+write the comparisons using powers of a
+common positive integer. Sort their affine
+exponents. If the largest exceeds the next by
+more than a fixed constant the leading nonzero
+coefficient determines the sign. Otherwise
+split over the bounded gap, merge the terms
+exactly and continue by induction. This is
+an effective Presburger partition. Finite
+exceptions cause no difficulty.
+
+Finally suppose the two roots are real irrational
+conjugates $\lambda,\lambda'$ with
+$|\lambda|>|\lambda'|$. On either parity the
+sequence has the form
+\[
+                      \operatorname{Tr}_{K/\Q}
+                                (c\,\gamma^n),
+           \qquad \gamma=\lambda^2>1,\quad
+                    K=\Q(\lambda)=\Q(\gamma) .
+\]
+Indeed the coefficients are conjugate by
+uniqueness and the inequality of absolute
+values makes $\gamma$ irrational. A linear
+comparison is now the sign of a sum of such
+traces and a constant. Regard a rational
+constant as the trace of half that constant
+at exponent zero. Order the exponents and
+merge as before. A zero leading coefficient
+in $K$ deletes the entire trace, including
+its smaller conjugate term. A nonzero coefficient
+$c$ gives a trace of sign $\operatorname{sgn} c$
+and magnitude between fixed positive multiples
+of $\gamma^n$ above a computable index, since
+$|\lambda'|^2<\gamma$. For bounded largest
+index take finite cases. Otherwise dominance
+across a sufficiently large gap and exact merging
+across each smaller gap give the same induction.
+Thus the comparison principle applies and proves
+the last case.
+\end{proof}
+
+This classification concerns unindexed power
+predicates or unindexed recurrence ranges.
+Replacing predicates by functions that exponentiate
+a variable gives a different language. The
+existential questions about those functions
+in KLNOW are not resolved by the present reduction.
+\end{document}
+

@@ -1,0 +1,1018 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\f}[2]{[\,#2\,]_{#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\asymps}{\mathrel{\asymp}}
+\newcommand{\below}{\mathrel{\prec}}
+\title{Two universal integers in arithmetic with two power predicates\\
+\large Finite tests for existence and realization across separated scales}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two integer bases, ordered addition with their power predicates
+has decidable $\exists^*\forall^2$ theory. More generally a violation
+may use any number of integer variables if the positive power tests
+in each conjunctive alternative have slope rank at most two.
+After reduction to pairs of powers, we give a finite test for
+existence using two rounds of power floors. A sequence passing
+longer tests supplies a finite ordered list of scales. To realize
+it we must prevent additional pairs, arbitrarily far above a
+scale, from cancelling back into it. We leave room for all such
+exclusions by perturbing a finite set of leading coefficients
+between sparse visits to rational slopes. Exact rational slopes
+instead carry a prescribed error from the lower scales.
+\end{abstract}
+
+\section{Decision and finite tests}\label{s:main}
+Put $\N=\{0,1,\ldots\}$, $\PP_c=\{c^n:n\in\N\}$ for integers
+$c\ge2$. Constants, order, addition, and fixed congruences are
+allowed. All power tests take values as arguments.
+
+\begin{theorem}\label{t:main}
+For the predicates $\PP_a,\PP_b$ the truth problem for
+$\exists^*\forall^2$ sentences is decidable, uniformly in
+$a,b$ and the sentence, over either $\Z$ or $\N$.
+The dual $\forall^*\exists^2$ is decidable as well.
+
+More generally, write the negation of the quantifier-free matrix
+as a disjunction of conjunctions of literals. Allow any number
+of universal integers. In each conjunction, take the rows of
+coefficients of the universal integers in the arguments of the
+\emph{positive} power literals. Rank at most two over $\Q$ in
+each conjunction suffices. There is no restriction on the
+negative power literals or the linear conditions.
+\end{theorem}
+
+Karimov, Luca, Nieuwveld, Ouaknine and Worrell
+\cite[Thm.~1]{KLNOW} prove existential decidability.
+For independent bases Reid \cite[Thm.~A]{Reid} proves
+undecidability with two existential and seven universal powers.
+A recovery of the first parameter in Reid's formula gives one
+existential power and ten universal powers \cite{OnePower}.
+The one-universal-integer result of \cite{OneChallenge} covers
+arbitrarily many bases and further recurrence predicates.
+Here we keep two bases and allow two coupled universal integers.
+The exact minimum for undecidability remains open.
+For multiplicatively dependent bases both predicates are regular
+in a common integer base, and automata decide the full theory.
+Henceforth $a,b$ are multiplicatively independent.
+
+We first state the mechanism on powers. Let $x$ be any finite
+tuple of variables, each ranging over $\PP_a$ or $\PP_b$.
+A problem consists of a Boolean condition on $x$ and a finite
+family of conditions
+\begin{equation}\label{eq:pair}
+ \forall p\in\PP_c\ \forall q\in\PP_d\quad \Phi(x,p,q),
+                 \qquad c,d\in\{a,b\}.
+\end{equation}
+The conditions are Boolean combinations of signs of rational
+affine forms. Unused slots are allowed. Write
+$\f c u=\max(\{1\}\cup\{v\in\PP_c:v\le u\})$.
+Form a countable menu starting with $x$ and $1$. In one round
+adjoin both power floors of all rational linear combinations
+of available terms, and all fixed integer shifts of their
+exponents, clamped below at exponent zero. A term remembers
+its base. Let $\mathcal M$ be the terms available after two
+rounds, with arbitrary fixed powers also available. Use any
+effective increasing exhaustion by finite lists including $1$
+of both bases.
+
+\begin{theorem}[Finite tests for existence]\label{t:menu}
+A solution $x$ exists if and only if every finite list in this
+exhaustion admits some $x$ passing the outer condition and
+\eqref{eq:pair} on all pairs of listed terms of the indicated
+bases, evaluated at this same $x$. One can compute a sufficient
+finite list from the problem.
+\end{theorem}
+
+The order of quantifiers here matters. The witnesses in the
+finite tests can vary. We prove existence of a genuine witness
+by changing their relative scales. We make no assertion that
+a finite test recognizes every individual witness.
+
+\paragraph{Algorithm given the equivalence.}
+Each finite test is existential ordered power arithmetic. The
+floor at $u\ge1$ has graph $v\in\PP_c,\ v\le u<cv$, and for
+$u<1$ use $v=1$. A negative exponent shift uses division by
+a fixed power when possible and otherwise gives $1$.
+Clear denominators. Apply \cite[Thm.~1]{KLNOW}. In parallel
+enumerate the tuples $x$ and decide existence of a violation
+for each, by the same existential result. If a finite test
+fails, return its list and answer no. If a tuple works, answer
+yes with that tuple, in which case even the first list suffices
+for the existence equivalence. The proof below guarantees
+termination. In particular we never need to decide whether
+a real limit of ratios on a subsequence is rational.
+
+\paragraph{Arithmetic estimates.}
+We use the standard linear forms in logarithms bound
+\cite{Matveev} in the following form. For fixed $a,b$, a
+positive rational $r=p/q$ in lowest terms, and integers
+$u,v$, put $\htq(r)=\max(p,q)$. If $r a^u b^v\ne1$ then
+\begin{equation}\label{eq:logs}
+ |1-r a^u b^v|\ \ge\
+ \exp\{-C(1+\log\htq(r))\log(2+|u|+|v|)\}.
+\end{equation}
+Indeed apply the bound to the three rational numbers $a,b,r$
+with exponents $u,v,1$, omitting $r=1$. A bound on the
+logarithm gives the displayed bound by restricting first
+to products in $[1/2,2]$. No independence of the three
+logarithms is needed. For fixed $r$ there is at most one
+exceptional pair $(u,v)$ by independence of $a,b$.
+
+\begin{lemma}\label{l:pure}
+In a fixed rational linear relation among pure powers of the
+two bases, with constants allowed, the solutions are an
+effective finite union of patterns consisting of fixed values
+and fixed exponent differences within each base.
+\end{lemma}
+\begin{proof}
+Write constants as coefficients times $1$ and partition a
+zero sum into minimal nonempty zero subsums, omitting zero
+coefficients. For one such subsum order its powers by decreasing
+size, the largest being $e^L$. Suppose a proper initial part
+has all log sizes in $[L-D,L]$. Its nonzero sum has magnitude
+at least
+\[
+ e^L \exp\{-C(1+D)\log(2+L)\}.
+\]
+In fact group each base separately, factoring out its largest
+power in the part. The rational coefficients now have heights
+at most $\exp(O(1+D))$ by the bounded number of terms.
+If both groups occur and have opposite signs use
+\eqref{eq:logs} on their ratio. A single group or like signs
+gives the estimate directly. The next log size must therefore
+be within $O((1+D)\log(2+L))$ of $L$. Iterating from $D=0$
+bounds the whole spread by a fixed polynomial in $\log(2+L)$.
+A constant term thus bounds $L$ effectively. If both bases
+occur without constants, their two nonvanishing groups
+cancel exactly. The height of $a^u/b^v$ for their leading
+powers is then at most $\exp(O(1+D))$ with $D$ the whole
+spread. Prime valuations at two primes of independent rows
+in the factorization matrix give $|u|+|v|=O(1+D)$, again
+bounding $L$. For a single base the proper partial sum is a
+nonzero integer multiple of the smallest power so far after
+clearing denominators. This bounds each successive exponent
+gap by a constant. Enumerating these patterns and checking
+the relation proves the assertion.
+\end{proof}
+
+\section{From ordinary integers to pairs of powers}\label{s:ordinary}
+We record details because charging one power slot per literal
+would lose Theorem~\ref{t:main}. Work on $\Z$, expressing
+nonnegativity by inequalities when needed.
+
+\paragraph{A violation.}
+Fix one conjunctive alternative and denote its universal integers
+by $y$, now searched for existentially to witness a violation.
+Select a basis of the positive power rows, say $r\le2$ rows,
+and introduce their power values $p_1,\ldots,p_r$. The resulting
+equations have the form $E y=F$ with $F$ affine in the outer
+variables and the selected powers. All other positive power tests
+reduce to tests on rational affine forms in those parameters.
+Retain integrality of rational arguments. Split fixed congruences
+and let $D$ be a common modulus. Write the inequalities as
+$A y\le G$, using integer slacks. We explain how to remove the
+negative power tests without introducing more slots.
+
+For each subset of inequality rows, stack these rows below $E$
+to form $B$. Choose $v\in D\Z^{\dim y}\cap\ker B$ on which
+every negative-test slope nonzero on $\ker B$ is nonzero.
+Avoid finitely many proper rational hyperplanes, taking $v=0$
+if there are no moving rows. On a path $y+jv$, $0\le j<N$,
+each moving test forbids $O(1+\log N)$ positions uniformly in
+its offset. Indeed distinct powers in an interval of length
+$W$ number at most $1+\log_2(1+W)$, and here $W$ is at most
+a fixed slope times $N$. Choose $N$ effectively with fewer
+than $N$ positions forbidden in total. Choose an integer
+$H>N\|Av\|_\infty$ common to all these finitely many cases.
+
+Specify the rows of slack less than $H$ and their exact slacks,
+and require the rest to have slack at least $H$. Use the
+corresponding $B$. A negative test constant on $\ker B$ is now
+a test on the parameters alone by row reduction. Drop the
+moving tests. This preserves existence after taking the union
+of cases. Any point of the reduced system starts a path as
+above, and some position passes all negative tests and the
+original inequalities, even if it leaves the auxiliary slack
+case. The converse follows by classifying the original point.
+Eliminate $y$ in the remaining linear system by Presburger
+elimination. This is the short-path argument of
+\cite[\S5]{Images} in the elementary case of pure powers.
+
+\paragraph{Outer integer choices.}
+Forbid each resulting violation. This gives universal tests
+on at most two power values, with linear predicates, congruences,
+and possibly affine power tests involving outer integer variables.
+To replace the latter variables one by one, expand power
+membership temporarily as equality with a locally quantified
+power. For the current outer integer $w$, choose its residue
+modulo a common modulus $D$ and consider every cut
+$w=-U/e$ arising from a comparison or equality $ew+U$ with
+$e\ne0$, for \emph{all} assignments to the local powers.
+The cuts lie in a fixed rational grid. At a witness use the
+largest cut at or below it, keeping equality or else taking
+the first integer in the residue strictly above that cut.
+If all cuts are above, take the last such integer below the
+least cut. This preserves every sign simultaneously. With
+no cuts a residue representative suffices. Hence try a
+finite disjunction of substitutions $w=(-U+j)/e$,
+$|j|\le D|e|$, with fresh existential powers for the local
+assignments, checking integrality and residue. Substitute
+in the original formula, so the chosen assignments need
+no extremality condition. This is the ordered cut argument
+of \cite[\S4]{Images}. Iterate and restore the membership
+notation.
+
+\paragraph{Cleanup.}
+An affine power test on power values is an equality to one
+extra power. Lemma~\ref{l:pure} eliminates that extra variable
+by projection. In a component of fixed same-base differences
+check consistency, transfer any fixed value and impose that
+all recovered exponents are nonnegative. These conditions
+are comparisons of the retained powers to constants or fixed
+multiples of one another. The same applies under negation.
+For congruences, separate each power sequence into a finite
+prefix and residue progressions by eventual periodicity
+modulo the fixed moduli. For each base use a common step $m$
+and write infinite pieces as fixed multiples of powers of
+the new base $c^m$. Split existential choices by disjunction
+and universal ones by conjunction. The two new bases remain
+independent. This yields finitely many problems of
+\eqref{eq:pair}, proving Theorem~\ref{t:main} once
+Theorem~\ref{t:menu} is proved.
+
+\section{The finite collection of scales}\label{s:scales}
+Assume all finite lists pass, and take one tuple $x$ for each
+successive list. We use subsequences throughout this proof.
+For the countable family of rational linear combinations of
+all menu terms and $1$, arrange by diagonal selection that
+every sign is eventually constant and that every ratio with
+eventually nonzero denominator has a limit in the extended
+real line. This includes ratios to $1$. Identify sequences
+equal eventually. Every fixed pair of menu terms passes
+its clause eventually.
+
+Two nonzero sequences have the same \emph{scale} if the
+absolute value of their ratio has positive finite limit.
+Write $U\below V$ if $U/V\to0$. A finite-dimensional
+$\Q$-space of such sequences has finitely many scales of
+nonzero elements, since representatives of distinct scales
+are linearly independent. Sequences here with bounded values
+are eventually constant, by their fixed rational grids.
+
+Start with $V_0=\operatorname{span}_{\Q}(1,x)$. For each
+scale $C$ in $V_0$ choose the two anchors $A_C,B_C$ by
+taking the $a$- and $b$-floors of a positive representative
+of that scale. At the constant scale use $A_0=B_0=1$.
+Adjoin these anchors to obtain $V_1$ by rational span.
+Do this once more on the scales of $V_1$, retaining
+previous choices, to get $V_2$. Call the scales of $V_1$
+\emph{marked}. We write $S_C=A_C$ for a marked scale.
+Any power term of a given base at a marked scale is a fixed
+shift of its anchor, since ratios of same-base powers form
+a discrete set in $(0,\infty)$. In particular the $x$'s
+are fixed shifts or constants. Shifts below exponent zero
+are used only when the corresponding powers exist.
+
+\begin{lemma}\label{l:independent}
+$V_2$ has as basis $1$ and the two anchors at each unbounded
+marked scale.
+\end{lemma}
+\begin{proof}
+These span by construction. In an eventual nontrivial relation,
+pass to one pattern of Lemma~\ref{l:pure} occurring infinitely
+often in a minimal zero subsum. No unbounded power can take a
+fixed value. Two same-base anchors at distinct scales cannot
+have fixed exponent difference. This excludes every pattern.
+\end{proof}
+
+Write the rows of every clause in the form
+\begin{equation}\label{eq:row}
+                     T+\alpha p+\beta q,\quad T\in V_0 .
+\end{equation}
+All uses of a sequence refer to its expression in the indicated
+basis. In particular an eventual zero gives an exact algebraic
+identity on replacing the anchors by arbitrary powers in the
+same slots. We seek a replacement preserving finitely many
+signs in $V_2$ and excluding certain additional pairs.
+
+\paragraph{One variable near a threshold.}
+Fix any large constant $R$. For each slot within a factor $R$
+of $S_C$ for some scale of $V_0$, it suffices to consider a
+finite number of shifts of the appropriate anchor. Indeed
+$B_C/A_C$ has a positive finite limit, and in the replacement
+we require this ratio to remain between half and twice its
+limit. At the constant scale use the actual finite list.
+Once that slot is fixed, each remaining row has form
+$U+\gamma q$ with $U\in V_1$. The signs as $q$ runs over its
+powers are exhausted by $1$ and, for each positive cut
+$-U/\gamma$, its power floor and the neighboring powers
+on both sides, clamping at $1$. Between consecutive cuts
+all signs are constant, and the next power above the lower
+cut samples any occupied open interval. These samples are
+fixed shifts of anchors of $V_1$, or constants. Their
+identification as floors and neighbors and their row signs
+take only finitely many signs in $V_2$. Preserve those signs.
+Because all the samples are menu terms, the original sequence
+passes, and the replacement then passes for \emph{every}
+value of the other variable. Either slot can be treated
+first.
+
+\paragraph{Generic pairs in the gaps.}
+Include the rows of the outer condition, with both slot
+coefficients zero, and preserve their signs. All auxiliary
+comparison constants may be taken rational. Choose an integer
+$K\ge2$ so that each nonzero threshold satisfies
+\[
+                 K^{-1} S_C\le |T|\le K S_C
+\]
+at its own scale $C$ eventually, with strict room, and so
+that all nonzero $|\alpha|,|\beta|$ lie between $K^{-1}$
+and $K$. Preserve the threshold signs and bounds. Take
+$H>2K^2$, then $R$ sufficiently large relative to $H,K$,
+for example $R>100 H K^2$, increasing it further as specified
+below. Make consecutive marked scales separated by ratios
+greater than $R^3$. A slot outside the neighborhoods just
+treated is in a gap above some $V_0$ scale $C$,
+\[
+                  R S_C<p<S_{C'}/R ,
+\]
+where $C'$ is the next $V_0$ scale, or the upper endpoint
+is infinite. Use the analogous convention for $q$.
+
+If the slots are in distinct gaps, every row with nonzero
+terms is decided by the unique largest-scale term, since
+the magnitudes after coefficients are separated by more
+than a factor of two from each of the other two. This sign
+pattern occurs in the sequence by taking each slot a
+sufficiently large fixed shift above its lower anchor.
+If both slots are in the same gap, thresholds strictly above
+it dominate. For the others, a nonzero $\alpha p+\beta q$
+of magnitude greater than $K S_C$ determines the sign,
+and an identically zero combination leaves the threshold.
+When these alternatives cover every row, the signs are
+reproduced by taking sufficiently large fixed shifts of
+the two anchors at $C$ with the same signs of
+$\alpha p+\beta q$ throughout. For equal bases use the
+actual ratio and increase both exponents together. For
+different bases the positive roots of the mixed forms in
+$p/q$ are finitely many rationals. Exact equality at any
+of these roots occurs at most once per root, so enlarge
+$R$ to put such pairs in the constant neighborhood.
+The desired signs then specify an open ratio interval.
+The ratios of the two shifted limiting anchors meet
+this interval with both shifts arbitrarily large by the
+irrationality of $\log a/\log b$. Choose the interval
+with closure inside the desired signs before increasing
+the shifts. Thus every generic sign pattern is tested
+by the menu. For equal bases the finite slope list and
+discreteness imply $|\alpha p+\beta q|\gg\max(p,q)$
+for nonzero mixed combinations, so increasing $R$ also
+settles all equal-base pairs.
+
+For different bases write $P$ for the $a$-power and $Q$
+for the $b$-power in either order. The only pairs still
+needing attention have
+\begin{equation}\label{eq:danger}
+                  |P-cQ|\le H S_C
+\end{equation}
+for one of finitely many positive rational slopes $c$
+from the rows, collected in $\cc$. We may assume $\cc$
+nonempty, adding $1$ harmlessly. In particular $Q/P$
+is in a fixed compact subinterval of $(0,\infty)$, since
+$P>R S_C$.
+
+\section{Protecting a marked scale}\label{s:protect}
+Index the unbounded marked scales increasingly by $i=1,\ldots,m$,
+and retain scale zero. Write $r_i=\lim B_i/A_i$,
+so $r_0=1$. Use fixed compact positive bounds on all these
+ratios, allowing a factor of two. There is a fixed $J$ such
+that whenever a pair satisfying \eqref{eq:danger} is written
+\begin{equation}\label{eq:local}
+                      P=a^d A_i,\qquad Q=b^e B_i,
+\end{equation}
+one has $|e-d\log_b a|\le J$. Increase $J$ to cover all
+centers
+\[
+                     \rho_{d,e,c}=a^d/(c b^e)
+\]
+in the same compact ratio bounds enlarged by another
+factor of two. If $r_i$ is rational, only finitely many
+$(d,e,c)$ satisfy $r_i=\rho_{d,e,c}$ by independence.
+Choose $L\ge1$ so that all their $d$ lie in $[-L,L]$,
+for all $i$. Increase $R$ if necessary to exceed $a^L$,
+and fix the near-threshold tests with this final $R$.
+
+We shall choose arbitrarily large integers $D_i>L$,
+including $D_0$, and preserve all row signs for the pairs
+\eqref{eq:local} with
+\begin{equation}\label{eq:window}
+              -L\le d\le D_i,\qquad |e-d\log_b a|\le J .
+\end{equation}
+At zero include just actual powers. For every $i$ also
+require the exclusion
+\begin{equation}\label{eq:bridge}
+ \begin{gathered}
+  |P-cQ|>H A_i\qquad(c\in\cc),\\
+  a^{D_i} A_i<P<a^{-L} A_{i+1},
+ \end{gathered}
+\end{equation}
+using infinite upper endpoint for $i=m$. At zero
+\eqref{eq:logs} gives this even without an upper endpoint
+for sufficiently large $D_0$. Indeed any failure at large
+$P$ gives $Q\asymps P$, so the nonzero difference is
+$\gg P(1+\log P)^{-C}$, and exact equalities are finite.
+
+These requirements suffice. A dangerous $P$ in the
+$V_0$ gap above $C$ either belongs to one of the windows
+or is in a bridge above a marked scale $i$ at least as
+high as $C$. In a window the row signs are those of a
+menu pair. In a bridge \eqref{eq:danger} is excluded.
+This also explains the presence of the additional marked
+scales of $V_1$ inside gaps of $V_0$.
+
+\subsection{Coordinates for lower errors}\label{s:coordinates}
+Let $W$ be the span of the unbounded anchors in $V_2$.
+By Lemma~\ref{l:independent}, $V_2=\Q\oplus W$ and no
+nonzero member of $W$ is bounded. Filter $W$ by its
+finitely many scales, including any unmarked scales
+introduced in $V_2$. At each scale take a basis over
+$\Q$ modulo all lower scales and lift it to $W$. The
+union is a basis. The map taking the leading coefficient,
+namely the limit after division by a positive representative
+of this scale, embeds each quotient $\Q$-linearly into
+$\R$. Normalize at marked scales by $A_i$ and include
+$A_i$ in the basis. Include $B_i$ there too if $r_i$
+is irrational. If $r_i$ is rational, we have instead
+an \emph{exact} expression in $W$
+\begin{equation}\label{eq:error}
+                  B_i=r_i A_i+E_i
+\end{equation}
+with $E_i$ a rational linear combination of basis
+elements of strictly lower scales. The other lifted
+basis elements, called free coordinates below, have no
+power requirements.
+
+For a chosen positive size of each scale, a model for
+the basis consists of those sizes times their leading
+coefficients, with small changes allowed. A finite list
+of nonzero linear forms has the required signs whenever
+the nonzero leading evaluations keep their signs with
+some positive margins and the scale ratios are sufficiently
+large. This follows term by term after division by the
+largest scale present. Identities hold automatically.
+There are two issues. First we must choose the windows
+and the coefficient changes together. Second we must
+realize \eqref{eq:error} to much higher precision than
+a small relative error in $B_i$. We treat these in turn.
+
+\subsection{A gap between visits to rational slopes}\label{s:smallholes}
+We first choose the $D_i$ and leading evaluations.
+For later use we want a positive rational $r_i^*$ at
+each marked scale, equal to $r_i$ when the latter is
+rational. For irrational $r_i$ it will replace the leading
+coefficient of the basis member $B_i$. We require
+\begin{align}
+ |1-c b^e r_i^* a^{-d}|&>4H a^{-d}
+       &&(d>D_i,\ e\in\Z,\ c\in\cc),\label{eq:late}\\
+ r_i^*&\ne\rho_{d,e,c}
+       &&(d<-L,\ e\in\Z,\ c\in\cc).\label{eq:early}
+\end{align}
+
+\begin{lemma}\label{l:targets}
+These choices can be made while keeping the signs of
+all nonzero leading evaluations for the fixed tests above
+and the entire windows \eqref{eq:window}.
+\end{lemma}
+\begin{proof}
+First separate the requirements by scale. In a window
+at $i$ the row is
+\[
+                   T+\alpha a^d A_i+\beta b^e B_i
+\]
+after ordering the slots. If $T$ is strictly higher, its
+leading evaluation is unchanged as an expression.
+If $T$ is at most at $i$, the evaluation at $i$ is a
+rational affine form in the normalized basis coefficients
+there. Whenever it vanishes, its coefficients are all
+zero in the quotient basis, with $A_i$ normalized to $1$.
+The lower expression must then be retained. Apart from
+rows independent of the slots, only finitely many such
+vanishings occur for $d\ge-L$, $|e-d\log_b a|\le J$.
+For one nonzero slot coefficient this is immediate.
+With both nonzero a vanishing requires
+$\alpha a^d+\beta b^e r_i$ to be a fixed real number.
+For irrational $r_i$ two distinct solutions contradict
+irrationality by subtraction. For rational $r_i$ use
+\eqref{eq:logs}, which forces the magnitude to grow
+unboundedly as $d\to\infty$, apart from finitely many exact
+zeros. Thus the lower expressions from \emph{all} windows
+can be added to the fixed list before any $D_i$ are chosen.
+Signs of the leading evaluations at every scale may now
+be handled separately.
+
+At a rational marked scale keep its actual coefficients
+and choose $D_i$ sufficiently large using \eqref{eq:logs};
+\eqref{eq:early} follows from $L$. At unmarked scales
+also keep the coefficients. Consider an irrational marked
+scale with ratio $r$. Call a large integer $d$ active if
+\[
+                |r-\rho_{d,e,c}|\le a^{-d/2}
+\]
+for some $e,c$. For all sufficiently large $U$, any
+two active depths in $[U,U^2]$ differ by at most a
+fixed constant. Indeed their centers lie in a compact
+positive interval. If distinct, their ratio differs
+from $1$ by at least $U^{-O(1)}$ by \eqref{eq:logs}
+with $c'/c$ fixed, contradicting the two approximations.
+For identical centers their index differences belong to
+a fixed finite set by independence. Consequently there
+are arbitrarily large $D$ and cutoffs $E=o(D)$ with no
+active depth in $(E,D]$. For infinitely many visits use
+$D=U^2$, $E=U+O(1)$ starting at an active $U$. For finitely
+many visits take $E$ fixed above the last, increasing it
+as needed.
+
+Keep the leading signs of the fixed list and of the window
+through $E$. The strict inequalities in the variable basis
+coefficients (including $r$) have rational coefficients
+of height at most $\exp(O(1+E))$ since $|e|=O(1+E)$.
+Include a fixed rational box containing the original
+point in its interior, with the ratio coordinate positive.
+There is a point of this box having slack at least
+$\exp(-O(1+E))$ in all these inequalities and box faces.
+Indeed maximize common slack, capped at $1$, on the closed
+box. It is positive, and the vertex determinant bound
+applies in fixed dimension independent of the number
+of rows. Interpolate from the original point toward that
+point by a fraction $a^{-2D/3}$. The result admits a
+whole box of radius
+\[
+                     a^{-2D/3}\exp(-O(1+E))
+\]
+preserving the signs, by the same coefficient bounds.
+All points therein preserve the signs for $E<d\le D$
+as well. For opposite nonzero slot coefficients the
+normalized difference from a center was greater than
+$a^{-d/2}$, so the mixed term has magnitude
+$\gg a^{d/2}$ before perturbation, dwarfing any bounded
+threshold at this scale. The change in the ratio is
+$O(a^{-2D/3})$, too small to affect that domination.
+One nonzero coefficient or like signs gives immediate
+domination. Take $E$ above the fixed small exceptions.
+
+In the ratio interval of this box select a rational
+with denominator $M=\ell^k\asymps a^{2D}$, numerator
+prime to $\ell$, where $\ell$ is a fixed prime missing
+$a,b$ and the numerators and denominators of $\cc$.
+No center can equal this rational. For $D<d\le D^2$
+the forbidden sets from \eqref{eq:late} consist of
+$O(1)$ intervals of length $O(a^{-d})$ per depth
+inside the compact ratio range. They discard at most
+$O(Ma^{-D}+D^2)$ grid points. The available coprime
+points number at least a constant times
+$M a^{-2D/3}\exp(-O(1+E))$, which is larger for large $D$.
+For $d>D^2$ any remaining choice works. In the only
+relevant case $|e|=O(d)$, \eqref{eq:logs} gives a
+lower bound $\exp(-O(D\log(2+d)))>4H a^{-d}$ for large
+$D$ uniformly over those depths. Set $D_i=D$ and use
+the chosen rational as $r_i^*$. The other coordinates
+can be taken at the center of the box.
+\end{proof}
+
+\paragraph{Why the gap was needed.}
+Simply taking the first $D$ tests could leave an
+arbitrarily thin feasible region compared to the tail
+of exclusions. The separation of the visits lets us
+pay for a system of height $\exp(O(E))$ while discarding
+a tail of size $O(a^{-D})$. The proof also keeps every
+linear dependence in the graded quotients, even at
+scales of dimension greater than two.
+
+\section{Putting all scales on one orbit}\label{s:place}
+We now give the realization. If $m=0$ all $x$ are
+eventually constant and every actual pair is in the
+menu, so assume $m\ge1$. For a temporary parameter
+$z\in(0,1)$ use the grids
+\begin{equation}\label{eq:grids}
+                 a^h,\quad b^{j-z}\qquad(h,j\in\Z).
+\end{equation}
+The marked anchors will have the form
+$\widehat A_i=a^{s_i}$, $\widehat B_i=b^{t_i-z}$.
+Unmarked scales are given arbitrary positive sizes
+in the correct order. Free basis coordinates are
+the chosen leading coefficients times the size of
+their scale. At a marked irrational scale take the
+actual two grid values as basis coordinates, maintaining
+$\widehat B_i/\widehat A_i$ close to $r_i^*$. At a marked
+rational scale require
+\begin{equation}\label{eq:payment}
+       |\widehat B_i-r_i\widehat A_i-\widehat E_i|<1 ,
+\end{equation}
+evaluating $E_i$ on the lower basis coordinates just
+specified. In particular a free coordinate in a lower
+scale may occur in several such requirements.
+
+Fix sufficiently small tolerances for the irrational
+ratios and sufficiently large lower bounds on all
+successive size ratios and the smallest size. They
+ensure the finite signs by Section~\ref{s:coordinates}
+and Lemma~\ref{l:targets}. More explicitly, substitute
+\eqref{eq:error} into each of the finitely many forms
+in the unbounded anchors. Its leading evaluation on
+the chosen basis is bounded away from zero by a
+positive margin, still so at all allowed irrational
+ratios by continuity. The sum of contributions of
+lower basis coordinates is smaller than half this
+margin times the leading size for large successive
+ratios. The error of substituting \eqref{eq:payment}
+is at most the sum of absolute coefficients of the
+rational-ratio $B_i$'s in the original form. Taking
+the smallest size large absorbs all these errors.
+An identically zero expression in the unbounded anchors
+has all coefficients zero by Lemma~\ref{l:independent}.
+Thus it needs no precision. Constant terms will be
+restored after a common dilation. Impose also the
+required factor-of-two bounds on all ratios.
+
+\begin{lemma}[Extension of a protected interval]\label{l:extend}
+One can place all marked scales on a nonempty open
+interval of $z$, with the preceding requirements and
+with \eqref{eq:bridge} between successive positive
+marked scales for every pair on the grids
+\eqref{eq:grids}. Above the last marked scale one
+can require the bridge up to an integer depth $F$
+with
+\begin{equation}\label{eq:reserve}
+                C_* \sum_{h>F} a^{s_m-h}< |I|/10 ,
+\end{equation}
+where $I$ is the final interval and $C_*$ is any
+sufficiently large fixed constant depending only on
+the bases, slopes and $H$.
+\end{lemma}
+\begin{proof}
+The argument uses the protected intervals of
+\cite[\S\S3--4]{Threshold}, with the targets and
+lower errors chosen above. Work upwards. Before
+each marked scale give any intervening unmarked
+scales fixed sufficiently separated sizes. Their
+coordinates are available before the new choice.
+Suppose the previous marked exponent is $s'$.
+Keep an open interval $I$ of length $<1$ satisfying
+all previous requirements and on which the last bridge
+above $s'+D_{\rm prev}$ is valid through height
+$F=(s')^2$ on the $a$ grid. Maintain \eqref{eq:reserve}
+with $s'$ in place of $s_m$. At the first step start
+with any open subinterval of $(0,1)$ and omit all
+requirements concerning a previous marked scale.
+
+Write $r^*$ for the new target and $\tau=\log_b a$.
+Try integers $s$ in $[X,2X)$, where $X$ runs through
+large convergent denominators of $\tau$. The center
+\[
+                  z_s=\{-s\tau-\log_b r^*\}
+\]
+gives an integer $t$ with $b^{t-z_s}=r^*a^s$.
+These $X$ centers have proportion $|J'|+O(1/X)$
+in any interval $J'$ modulo one, uniformly in the
+endpoints. Indeed replacing $\tau$ by its convergent
+of denominator $X$ gives a translated complete mesh
+and moves each point at most $2/X$. We require
+$z_s$ in the middle half of $I$.
+
+If there is a previous scale, discard centers satisfying
+\[
+             |1-c b^{j-z_s} a^{-h}|
+                   \le 2H a^{s'-h}
+       \quad\text{for some }c\in\cc,\ j\in\Z,
+       \quad F<h\le (\log X)^2 .
+\]
+For each such $h$ this is a union of $O(1)$ intervals
+of total length at most $C_* a^{s'-h}$, by the
+derivative in $z$ near equality and the bounded
+number of possible $j$ in a unit $z$ interval.
+Take $s'$ large so all these tolerances are small.
+By \eqref{eq:reserve} the proportion lost is
+at most $|I|/10+O((1+\log^2 X)/X)$, so a center
+remains. When $F$ is fixed and $X$ large the discarded
+range reaches beyond $F$. The surviving estimates
+with factor $H$ persist under changes $O_{\rm prev}(a^{-s})$
+of the center since $h\le(\log X)^2$.
+
+At an irrational scale retain the center. At a rational
+scale solve
+\[
+            b^{t-z}-r^*a^s-\widehat E_i(z)=0
+\]
+within $O_{\rm prev}(a^{-s})$ of $z_s$. The lower
+expression and its derivative are bounded independently
+of $s$ once the preceding choices are made, whereas
+the derivative of $b^{t-z}$ has magnitude comparable
+to $a^s$ there. The intermediate value theorem gives
+the root. Keep an open interval of radius $a^{-2s}$
+about the retained point in either case. This lies
+in $I$, gives \eqref{eq:payment} when required, and
+meets the ratio and size conditions for large $s$.
+
+It remains to check the bridges at greater $h$. At
+$z_s$ the expression to be bounded below in absolute
+value is
+\[
+                  1-c b^{j-t} r^* a^{-(h-s)} .
+\]
+For $(\log X)^2<h\le s^2$ near a possible failure,
+$|j-t|=O(1+|h-s|)$. Unless zero, the expression is
+at least $s^{-O(1)}$ in absolute value by
+\eqref{eq:logs} for the fixed rational $r^*$. The
+change on the new interval is $O_{\rm prev}(a^{-s})$
+near equality. In the old bridge $h<s-L$ the expression
+cannot vanish by \eqref{eq:early}, and the lower
+bound beats $H a^{s'-h}$. In the new bridge
+$s+D_i<h\le s^2$ it cannot vanish by
+\eqref{eq:late}. Here at the center we have both
+the polynomial lower bound and the bound
+$4H a^{s-h}$, so after displacement the bound
+$H a^{s-h}$ holds throughout. The intervening
+window needs no exclusion. Finally $F_{\rm new}=s^2$
+gives \eqref{eq:reserve} since the new interval
+has length $2a^{-2s}$. This proves the induction.
+\end{proof}
+
+\subsection{Returning to actual powers}\label{s:return}
+Write $\{u\}$ for fractional part. We give a quantitative
+observation that will also decide infinitude.
+
+\begin{lemma}[The omitted tail]\label{l:tail}
+Fix a finite list $\cc$ of positive rational slopes. There
+is an effective $C_0$ depending only on this list and the
+bases with the following property. Fix $K_0>0$, an integer
+$F$, and an interval $I\subset(0,1)$. Except on a set of
+$n\in\N$ of upper asymptotic density at most
+\[
+                      C_0 K_0\sum_{h>F}a^{-h},
+\]
+no actual powers $P\in\PP_a,Q\in\PP_b$ satisfy
+\begin{equation}\label{eq:omit}
+             P>a^{n+F},\qquad |P-cQ|\le K_0 a^n
+                           \quad\text{for some }c\in\cc .
+\end{equation}
+In particular if the bound is less than $|I|$ then a set
+of positive lower density has $\{n\tau\}\in I$ and no
+such pair.
+\end{lemma}
+\begin{proof}
+The claim about density is trivial if the bound is at
+least one. Otherwise choose $C_0\ge 4$ so that all the
+tolerances below are less than $1/2$. For $0\le n<X$ put
+$z=\{n\tau\}$ and write $P=a^{n+h}$,
+$Q=b^{\lfloor n\tau\rfloor+j}$. The event at fixed $h>F$
+is contained in
+\[
+              |1-c b^{j-z}a^{-h}|\le K_0 a^{-h}
+                       \quad\text{for some }c,j .
+\]
+For each $c$ this is a single arc modulo one of length at
+most $4K_0 a^{-h}/\log b$ (or the full circle if that
+upper bound exceeds one), by taking logarithms.
+Take $C_0\ge 4|\cc|/\log b$ as well.
+
+Uniformly in an arc, the proportion of the first $X$
+phases therein is its length plus $O(X^{-\delta})$ for
+some $\delta>0$. To see this take the largest convergent
+denominator $Y\le\sqrt X$. The next denominator exceeds
+$\sqrt X$, so $Y\gg X^\eta$ for some $\eta>0$ by
+\eqref{eq:logs} applied to the convergent, which gives
+$\|Y\tau\|_{\R/\Z}\gg Y^{-C}$. Each block of length $Y$
+approximates a translated mesh to within $1/Y$, with
+at most $Y$ leftover entries. This gives error
+$O(1/Y+Y/X)$. Sum over $h\le(\log X)^2$ with total
+error $o(1)$. Beyond that range, near a possible hit
+the exponents are $O(X+h)$, and \eqref{eq:logs} at the
+actual powers bounds a nonzero normalized difference
+below by $(2+X+h)^{-O(1)}$, exceeding $K_0a^{-h}$
+uniformly there for large $X$. Exact equalities have
+bounded exponents. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:menu}]
+In Lemma~\ref{l:extend} take $C_*\ge C_0 H$. Set
+$F=s_m^2$. At $z=\{n\tau\}$ multiply the entire
+temporary grid and every unbounded anchor by $a^n$,
+leaving standard constants unchanged. Then the two
+grids become $a^{n+h}$ and $b^{\lfloor n\tau\rfloor+j}$.
+All chosen anchors and their finitely many required
+shifts have nonnegative exponents for large $n$.
+The fixed signs hold uniformly on $I$ for all such
+$n$, because the estimates for unbounded forms were
+uniform and dilation dominates the constant terms.
+The bridge from the constant scale holds independently
+of $n$ by our choice of $D_0$. The other bridges hold
+through height $F$ by construction. The only untested
+pairs are contained in \eqref{eq:omit} with
+$K_0=H a^{s_m}$, by the generic analysis of
+Section~\ref{s:scales}. Thus by Lemma~\ref{l:tail}
+a set of positive lower density of $n$ gives actual
+solutions. The reverse implication in
+Theorem~\ref{t:menu} is immediate. This completes
+both decision proofs.
+\end{proof}
+
+\section{Infinitude and the shape of large witnesses}\label{s:infinite}
+Call an outer tuple a solution when all its universal
+conditions hold. For a set of nonnegative integers,
+lower density means $\liminf_{X\to\infty}
+X^{-1}\#\{n<X:n\text{ belongs to the set}\}$.
+
+\begin{theorem}\label{t:infinite}
+Under the hypotheses of Theorem~\ref{t:main} one can
+decide whether there are infinitely many solutions.
+If finite, one can list all of them. If infinite, one
+can compute integers $A=a^u,B=b^v$ with $u,v\ge1$
+and rational vectors $w_0,w_1,w_2$ such that
+\begin{equation}\label{eq:family}
+                w_0+w_1 A^n+w_2 B^{\lfloor n\log_B A\rfloor}
+\end{equation}
+gives solutions of norm $\asymps A^n$ on a set of $n$
+of positive lower density, with an effective positive
+lower bound on that density. For independent bases one
+may prescribe a coordinate and a sign that are unbounded
+in the solution set, replacing the norm conclusion by
+the corresponding signed coordinate bound.
+\end{theorem}
+
+\begin{proof}
+First take independent bases and the sorted problems
+\eqref{eq:pair}. Require a distinguished power slot to be
+unbounded. Boundedness is semidecidable by trying integer
+bounds and using Theorem~\ref{t:menu} on the problem with
+that slot above the bound. For unboundedness take a
+sequence of actual solutions with that slot tending to
+infinity. It passes all finite lists, so the proof just
+given applies with an unbounded marked scale for this
+slot.
+
+Here is a finite certificate to search for, which avoids
+computing the chosen subsequence. Specify each slot by
+a constant power or a fixed shift of $a^n$ or
+$b^{\lfloor n\tau\rfloor}$ of its own base, requiring the
+distinguished slot to be nonconstant. Guess a starting
+integer $n_0$ making all exponents nonnegative, integers
+$F\ge0$, $K_0\ge1$ and an interval $I\subset(0,1)$
+with rational endpoints in the coordinate $b^{-z}$.
+Require
+\[
+                     C_0 K_0\sum_{h>F}a^{-h}<|I|/2
+\]
+in the $z$ coordinate, using any rational upper choice
+for $C_0$. This strict inequality can be certified by
+rational approximations. Verify that for every $n\ge n_0$
+with $\{n\tau\}\in I$, the outer condition and every
+clause hold, except that in mixed clauses the pairs
+\eqref{eq:omit} are exempted. Use the slopes of the
+given rows, adding $1$ if needed. This verification is
+decidable by \cite[Thm.~1]{KLNOW}. A failure is existential
+in $U\in\PP_a,V\in\PP_b$ with
+$U\ge a^{n_0},\,V\le U<bV$, and at most two further
+powers. Indeed $V/U=b^{-\{n\tau\}}$, and every test
+including the exemption is linear after clearing
+fixed denominators.
+
+The certificate suffices by Lemma~\ref{l:tail}, with
+any positive rational below $|I|/2$ as a density bound.
+Conversely the construction in Section~\ref{s:return}
+gives precisely this certificate after slightly shrinking
+$I$ to have the stated endpoints. We can take integer
+$H$ and thus integer $K_0$. Search all certificates in
+parallel, including the precision checks. The two searches
+decide unboundedness.
+
+For ordinary integers, test each signed coordinate $y$
+of the outer tuple by adjoining a distinguished existential
+$a$-power $W$ and the inequality $y\ge W$. Leave $W$ as
+a power parameter throughout Section~\ref{s:ordinary}.
+The coordinate is unbounded above exactly when $W$ is
+unbounded in some final alternative. The congruence
+splitting may replace $W$ by a fixed multiple of a power
+of a new base. Every cut substitution records the old
+integer as a rational affine form in later variables and
+new powers. Back-substitute after applying the certificate,
+giving \eqref{eq:family}. All coordinates are $O(A^n)$
+and $W\gg A^n$ on the certified set. In the bounded
+case search for a box containing all solutions by
+Theorem~\ref{t:main}, then test each tuple by existential
+decision on violations.
+
+For dependent bases write $a=g^\alpha,b=g^\beta$ with
+integer $g\ge2$. The solution relation in signed base
+$g$ representations is automatic. To get
+\eqref{eq:family} in this case, use canonical, equally
+padded, most-significant-digit-first representations of
+the absolute values, with signs fixed on a branch and
+no simultaneous leading zero. An infinite language
+contains an accepted family of words $uv^k w$ with
+$|v|>0$, by a repeated state on a sufficiently long
+accepting path. Reading the digits gives rational
+vectors $d_0+d_1g^{k|v|}$ by the geometric sum formula,
+with norm comparable to $g^{k|v|}$ by canonical length.
+Take $k=\alpha n$, $A=a^{|v|}$, $B=b$, $w_2=0$.
+Finiteness and enumeration for regular languages are
+effective.
+\end{proof}
+
+\section{What changes at a third power}\label{s:third}
+The reduction to generic gaps uses a precise two-variable
+fact. In a gap, a row that does not have the generic sign
+must approach one of finitely many \emph{fixed} ratios
+to within a constant times the lower scale divided by
+the larger power. A third power can introduce a moving
+ratio which defeats that implication.
+
+\begin{proposition}\label{p:third}
+For any finite set of positive ratios and any $H>0$,
+there are arbitrarily large $a$-powers $S<P$, another
+$a$-power $Z$, and a $b$-power $Q$, with
+$S/Z\to0$, $Z/P\to0$, $Q/P\to1$, such that
+\[
+          S<P-Q-Z<2S,\qquad
+          |U-cV|>H S
+\]
+for every ordered pair of distinct slots $U,V$ among
+$P,Q,Z$ and every ratio $c$ on the list.
+\end{proposition}
+\begin{proof}
+Take $P=a^n,Z=a^{n-k},S=a^{n-2k}$ with $k\to\infty$.
+For each sufficiently large $k$ choose $n>3k$ and $Q$
+so that $Q/P$ lies strictly between $1-a^{-k}-2a^{-2k}$
+and $1-a^{-k}-a^{-2k}$ by density of the irrational
+rotation. Pairs with $Z$ have separated magnitudes.
+The only limiting ratio for the other two is one, and
+$P-Q>Z\gg S$ with $Z/S\to\infty$.
+\end{proof}
+
+Thus excluding the pair strips in \eqref{eq:bridge}
+does not exclude all third-power cancellations. The
+proposition makes no decision or hardness claim for
+three universal powers.
+
+\paragraph{Finite checks.}
+The companion \path{check_two_challenges.py} uses integer
+and rational arithmetic. It compares short paths with direct
+search in 2,040 cases, checks 2,400 one-slot sign diagrams,
+and separates 30,796 pairs into 21,080 near a threshold,
+9,714 generic pairs and two exceptional pairs. It checks a
+whole interval of the parameter $3^{-z}$ for two linked
+lower errors with $(s,t)=(10,7),(896,566)$ and checks the
+final bridge through depth $1812$, including the tail
+budget. It also exhibits four third-power exceptions.
+These finite tests check parts of the construction. The
+termination arguments are in the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{KLNOW}
+T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine and
+J. Worrell, \emph{On the Decidability of Presburger
+Arithmetic Expanded with Powers},
+\href{https://arxiv.org/abs/2407.05191v2}{arXiv:2407.05191v2}.
+\bibitem{Matveev}
+E. M. Matveev, \emph{An explicit lower bound for a homogeneous
+rational linear form in logarithms of algebraic numbers. II},
+Izv. Math. 64 (2000), 1217--1269.
+\bibitem{Reid}
+S. Reid, \emph{The $\exists\forall$ fragment of Presburger
+arithmetic with two power predicates is undecidable},
+\href{https://arxiv.org/abs/2612.19489v3}{arXiv:2612.19489v3}.
+\bibitem{OnePower}
+N. Etz and J. Gray, \emph{One power witness in Presburger arithmetic},
+\path{staging/one-power-witness/paper.tex}, \S\S1--3.
+\bibitem{OneChallenge}
+\emph{One universal integer can be eliminated from power arithmetic},
+\path{research/exponential-orbits/one-challenge.tex}, \S\S2--3.
+\bibitem{Images}
+\emph{Addition with images of exponential maps},
+\path{research/exponential-orbits/sparse-images.tex}, \S\S4--5.
+\bibitem{Threshold}
+\emph{One quantifier alternation with two power predicates},
+separation and placement proofs, \S\S3--4 of
+\path{research/exponential-orbits/power-threshold.tex}.
+\end{thebibliography}
+\end{document}

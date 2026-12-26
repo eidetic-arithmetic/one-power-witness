@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,amsthm}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\calD}{\mathcal D}
+\title{Two powers inside a window of comparisons\\
+\large Compressing small differences after one or two substitutions}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At an irrational ratio of two power grids, a finite window of
+linear comparisons may still involve two powers with no lower
+bound on their exponents. Freezing just one of them can expose
+a new arbitrarily small difference. We preserve simultaneous
+sign vectors by moving the leading coefficients, leaving room
+exponentially larger than the error at the next visit to a
+rational slope. The number of small coordinates required for
+this step is bounded independently of the window length and
+of the number of comparisons. We apply homogeneous transport
+only after projecting out the remaining leading coefficients.
+\end{abstract}
+
+\section{The comparison problem}\label{s:statement}
+Let $a,b\ge2$ be multiplicatively independent integers. For
+$r>0$ set
+\[
+                  P_a(h;r)=a^h,\qquad P_b(h;r)=r b^h
+                         \quad(h\in\Z).
+\]
+Let $1,r,t_1,\ldots,t_d$ be linearly independent over $\Q$,
+with $t\in\R^d$. Write $\htq$ for the maximum of numerator
+magnitude and positive denominator in lowest terms.
+Fix a finite set $\U\subset\Q^d$ and a finite coefficient set
+$\G\subset\Q$ containing zero. For a parameter $N\to\infty$
+write $L=\log N$ and use $E\ge1$ such that
+\begin{equation}\label{eq:sub}
+                         E L^j=o(N)
+                 \qquad\text{for each fixed } j .
+\end{equation}
+Assume there is a fixed $g\ge1$ such that, for every fixed
+$j$ and all sufficiently large $N$, nonzero rational affine
+forms in $r$ with coefficients of logarithmic height at most
+$w$, $1\le w\le E L^j$, satisfy
+\begin{equation}\label{eq:sep}
+             |A+B r|\ge \exp(-C_j w L^g).
+\end{equation}
+In an application $N$ can be the depth of the next visit,
+with an estimate as in \cite[\S6]{Three}. We use
+\eqref{eq:sep} only up to finitely many fixed values of $j$.
+
+At each $N$ allow an arbitrary finite collection of tests.
+A test uses fixed bases $c,c'\in\{a,b\}$ and integer
+upper bounds $H_1,H_2$ with $|H_1|+|H_2|=O(E)$. It asks
+for the simultaneous signs of finitely many rows
+\begin{equation}\label{eq:rows}
+ U_i+\gamma_i P_c(h;r)+\delta_i P_{c'}(k;r),
+ \qquad U_i=u_i\cdot t+A_i+B_i r,\qquad h\le H_1,\ k\le H_2 .
+\end{equation}
+Here $u_i\in\U$, $\gamma_i,\delta_i\in\G$, and
+$A_i,B_i\in\Q$ have logarithmic heights $O(E)$.
+All implied constants are uniform over the tests and
+rows. A simultaneous sign vector is obtained by one
+choice of $h,k$ for the entire test. Tests without one
+or both powers use zero coefficients. Fixed rational
+sign conditions can be included by enlarging $\U$.
+We may include the signs of the $U_i$ themselves and
+any versions obtained by dropping terms.
+
+Let $\mathcal C$ be the finite set of positive numbers
+of the form $-\gamma/\delta$, $\gamma,\delta\in\G$,
+$\delta\ne0$. Put
+\begin{equation}\label{eq:exception}
+               \calD=\mathcal C a^\Z b^\Z .
+\end{equation}
+This is the possible equality set for two powers
+of different bases in a homogeneous row without a threshold.
+
+\begin{theorem}[Window comparison]\label{t:window}
+Under \eqref{eq:sub}--\eqref{eq:sep} the following
+holds for all sufficiently large $N$. There exist bounded
+$t^*$ and a radius $\varepsilon_N=\exp(-o(N))$ such that,
+if
+\[
+        |r'-r|+\|t'-t^*\|<\varepsilon_N,\qquad
+        r'\notin\calD ,
+\]
+every simultaneous sign vector of each test at $(r',t')$
+occurs at $(r,t)$. The matching uses one common pair of
+old shifts for all rows of the test. Any zero comparison
+in the match is an identity of the rational affine forms
+in the coordinates $1,r,t$. In a row with such an identity,
+the total contribution of the two slots, considered as an
+affine expression in $r$, is unchanged by the matching.
+\end{theorem}
+
+Thus we may choose a rational $r'$ avoiding
+\eqref{eq:exception} in this interval, even with an
+additional exponentially small tail of intervals removed
+by the grid argument of \cite[\S6]{Three} when its size
+and interval count estimates apply. As a statement on an
+entire neighborhood the theorem retains the exception
+\eqref{eq:exception}. For any particular finite collection
+of shifts, only finitely many of the pure equality tests
+arise. The condition on zeros allows terms below the
+current scale to be kept unchanged whenever each slot
+is a fixed shift of an actual power at this scale.
+An exact cancellation between the two same-base slots
+is then exact at the lifted values as well.
+
+\section{The homogeneous input}\label{s:transport}
+We use \cite[Theorems~1.1--1.2]{Transport}. The needed
+systems have finitely many weak or strict rational
+homogeneous linear conditions on a vector $y$ whose
+coordinates have prescribed nonzero signs. For each
+ordered pair of bases, prescribe allowed simultaneous
+sign vectors of rows
+\begin{equation}\label{eq:hom}
+         y_i+\gamma P+\delta Q,\qquad
+         \gamma P+\delta Q,\qquad
+                \gamma,\delta\in\G ,
+\end{equation}
+where $P,Q$ are from the indicated grids. Include
+versions with either term missing. We only need
+membership in the allowed sets. These sets need not
+be realized in their entirety by the replacement.
+
+Suppose this fixed system is realized on grids of
+irrational phase $r$ with both powers bounded above by
+$H$, along a sequence with $H/\|y\|\to\infty$.
+Assume every row involving a $y_i$ has strict sign,
+including the versions obtained by setting either or
+both powers to zero. Take $W$ of the form $E L^j$ for
+a fixed positive $j$. The required phase separation is
+\begin{equation}\label{eq:transport-sep}
+ |r-c a^p b^q|
+       \ge \exp(-C(1+|p|) L^g)
+ \quad\text{for}\quad |p|\le W L^{2g+12}
+\end{equation}
+for $c\in\mathcal C$. Indeed $\mathcal C$ is closed
+under reciprocals. Condition \eqref{eq:sep} implies
+this bound, since near possible equality
+$|q|=O(1+|p|)$ and the coefficients have logarithmic
+heights $O(1+|p|)$. We also have $W\le N$ eventually.
+
+The transport result gives a replacement $y'$ satisfying
+the homogeneous conditions, with strict margins $\gg a^{-s}$
+and $\|y'\|=O(a^{-s})$ for
+\begin{equation}\label{eq:transport}
+               W L^{g+4}\le s\le 2W L^{2g+9}.
+\end{equation}
+All the sign vectors now belong to the prescribed sets for
+powers at most $1$. This last assertion about signs also
+holds after $o(a^{-s})$ changes in $y'$ and $r$, subject to
+\eqref{eq:exception} for pure mixed rows. We never need
+a weak homogeneous equality to persist under such a change.
+In using the input the caps and the allowed sets are chosen
+before performing any replacements.
+
+\section{Two cuts before projection}\label{s:cuts}
+There is an asymmetry between the two free powers. A
+substitution at a moderate shift may create a much
+smaller threshold for the other power. We must therefore
+choose the range of the first substitutions before
+estimating how much precision the second one needs.
+
+Set $m=|\U|$, take an integer $p>2g+20$, and form
+\[
+                         w_j=E L^{p j}
+               \quad(1\le j\le (m+4)^2).
+\]
+Use the following observation repeatedly. In any collection
+of expressions $u\cdot t+A+B r$ with coefficients $A,B$
+of logarithmic heights $O(w_j)$, there are at most $m$
+distinct expressions with nonzero magnitude below
+$\exp(-w_{j+1})$. Two with the same $u$ would differ by
+an affine form in $r$ of heights $O(w_j)$. Apply
+\eqref{eq:sep} to see that this difference must vanish,
+and then independence of $1,r$ gives equality of the
+expressions. Also none can have $u=0$. For the original
+$U_i$ use this observation with $w_0=E$.
+
+\begin{lemma}\label{l:twocuts}
+One can choose two budgets $w=w_j,W=w_l$ from the list,
+with $W\ge w L^p$, and integer cutoffs
+\[
+                     D=\lceil 20w\rceil,\qquad
+                     D'=\lceil 20W\rceil
+\]
+such that the following hold. Write $W^+=W L^p$.
+\begin{enumerate}
+\item Each nonzero $U_i$ has magnitude at least
+$\exp(-w)$ or less than $\exp(-W^+)$.
+\item Adjoin all expressions obtained by substituting
+just one slot in \eqref{eq:rows} at any allowed shift
+$\ge-D$. Thus adjoin
+\begin{equation}\label{eq:residual}
+                U_i+\gamma_i P_c(h;r),\qquad
+                U_i+\delta_i P_{c'}(k;r)
+\end{equation}
+over the corresponding ranges. Every nonzero expression
+in the enlarged collection has magnitude at least
+$\exp(-W)$ or less than $\exp(-W^+)$.
+\item All nonzero expressions of magnitude less than
+$\exp(-W^+)$ in the enlarged collection form a list $y$
+of at most $m$ distinct expressions. They are indexed
+by distinct nonzero $u\in\U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Among the $m+1$ disjoint bands
+\[
+             [\exp(-w_{j+m+3}),\exp(-w_j)),\qquad
+                        j=1+i(m+3),\quad 0\le i\le m ,
+\]
+one contains no original nonzero magnitude. Fix its
+$j$, hence $w$ and $D$. The enlarged collection has
+coefficient heights with logarithms $O(w)$ by the
+definition of the first cutoff. The observation implies
+that among $l=j+1,\ldots,j+m+1$ one interval
+$[\exp(-w_{l+1}),\exp(-w_l))$ contains no enlarged
+nonzero magnitude. Use $W=w_l$. Both classifications
+and the assertion about $y$ follow.
+\end{proof}
+
+Call an expression at the small end of either classification
+\emph{small}, one at the large end \emph{large}. Vanishing
+expressions are identities by the independence hypothesis.
+Every nonzero element of the small list is simultaneously
+available for both kinds of test in \eqref{eq:hom}. We can
+include all these tests even when the original expression
+arose after one substitution and has only one free slot
+left, by recording what is actually true before replacement.
+This is why a separate transport for each substitution
+is unnecessary.
+
+\section{The linear projection}\label{s:projection}
+We want to change the small entries, but each must retain
+its affine dependence on the same $r,t$. We eliminate
+$t$ from a system with explicit positive slack. Keep
+$r,t$ in the interior of a fixed rational box about
+their original values with the phase bounded away from
+zero. Besides the strict box inequalities impose the
+following requirements.
+\begin{enumerate}
+\item For each original large $U_i$ keep its sign with
+strict magnitude bound $>2^{-4\lceil w\rceil}$. For
+each large expression after one substitution in
+\eqref{eq:residual} do the same with $W$ replacing $w$.
+\item For every test and each pair of allowed shifts in
+\begin{equation}\label{eq:finite}
+                 h,k\ge-D',\qquad \max(h,k)\ge-D ,
+\end{equation}
+keep all signs by strict inequalities on nonzero
+evaluations. Zeros are identities and require no condition.
+\item For every distinct small expression impose its sign
+strictly and its exact defining equation
+\begin{equation}\label{eq:equations}
+                         y_u=u\cdot t+A_u+B_u r .
+\end{equation}
+\end{enumerate}
+The old values satisfy the system. Introduce a common
+slack $\lambda>0$ by replacing each strict row
+$l>0$ by $l\ge\lambda$, leaving equations exact.
+Eliminate $t$ by Fourier--Motzkin elimination, treating
+equations as pairs of weak inequalities. This gives
+an equivalent system for existence of $t$ with rows
+\begin{equation}\label{eq:projection}
+                     v\cdot y+A+B r\ge c\lambda .
+\end{equation}
+The coefficient $c$ is nonnegative. Both $v$ and $c$
+are from fixed finite lists independent of $N$, and
+the logarithmic heights of $A,B$ are $O(W)$.
+In fact only the columns of $1,r$ had unbounded
+coefficients. In each elimination step the multipliers
+are drawn from the coefficients of the column being
+eliminated, and each output row uses at most two input
+rows. The number of steps is fixed. This also explains
+why no row count enters the height bound.
+
+Evaluate \eqref{eq:projection} at the original point.
+For a nonzero offset $A+B r$, \eqref{eq:sep} gives
+magnitude at least $\exp(-C W L^g)$. Since
+$\|y\|=O(\exp(-W^+))$ and the original system admits
+strictly positive slack, the offset must be positive.
+All other offsets have $A=B=0$. For these rows it is
+enough, before choosing the new slack, to require
+\begin{equation}\label{eq:homogeneous}
+             v\cdot y>0\quad(c>0),\qquad
+             v\cdot y\ge0\quad(c=0).
+\end{equation}
+Thus the only requirements on the direction of a
+sufficiently small replacement vector belong to one
+of finitely many homogeneous systems. In particular
+a small expression from a one-slot substitution is
+subject to the very same projection as an original
+small expression.
+
+\section{One common record and the matching}\label{s:matching}
+\begin{proof}[Proof of Theorem~\ref{t:window}]
+First suppose the small list is nonempty. For each ordered
+pair of bases take every row in \eqref{eq:hom} simultaneously.
+Its allowed vectors are exactly the sign vectors on the old
+grids with both powers at most
+\begin{equation}\label{eq:cap}
+          H=\min\{a^{-D'-1},r b^{-D'-1}\}.
+\end{equation}
+In particular, any matching in this record gives both
+old shifts below $-D'$, even if the new shifts were only
+below $-D$. We have $H/\|y\|\to\infty$. Every comparison
+with a nonzero threshold is strict, even permitting
+a power to be zero. Indeed after expansion the coefficient
+of $t$ is the corresponding nonzero $u$, so independence
+rules out equality. Record also the signs of the coordinates
+and \eqref{eq:homogeneous}. The possible full records come
+from fixed finite lists. For each one occurring infinitely
+often the hypotheses in Section~\ref{s:transport} therefore
+hold along that subsequence. Discard finitely many other
+occurrences. There are uniform constants for all remaining
+records.
+
+Apply transport with $W$ to obtain $y'$ and $s$ as in
+\eqref{eq:transport}. The projected inequalities
+\eqref{eq:projection} hold at the old $r$, new $y'$ and
+$\lambda=a^{-2s}$. A positive offset dominates both
+$\|y'\|$ and $\lambda$, since $s\ge W L^{g+4}$.
+A zero offset either has $c=0$ or uses the transport
+margin $\gg a^{-s}$. If the small list was empty,
+take $s=\lceil W L^{g+4}\rceil$ and the same slack,
+using the positive-offset argument directly. Lift to
+a solution $t^*$ of the original finite linear system,
+which stays in the fixed box.
+
+Choose for example $\varepsilon_N=a^{-4s}$.
+This is $\exp(-o(N))$ by \eqref{eq:sub}. Under the
+perturbations of Theorem~\ref{t:window}, with the new
+small entries evaluated by their actual expressions
+\eqref{eq:equations}, each finite comparison changes
+by $O(\exp(O(W))a^{-4s})=o(a^{-2s})$.
+Thus the required strict comparisons still hold.
+The changes in $y',r$ are also $o(a^{-s})$, as needed
+in the transport statement. We need the exact projection
+only to find the lift. We do not impose
+\eqref{eq:homogeneous} after perturbing.
+
+Consider any one of the tests at any allowed new pair
+of shifts. The following three cases exhaust its rows
+simultaneously.
+
+\paragraph{Two shifts in the finite list.}
+Under \eqref{eq:finite} use those very shifts in the old
+test. All signs were imposed, except identities which
+persist.
+
+\paragraph{One moderate shift and one very negative shift.}
+Suppose $h\ge-D$ and $k<-D'$. Keep $h$ fixed. Write
+$V_i=U_i+\gamma_i P_c(h;r)$, using the same notation
+for the corresponding expression at the new point.
+For a large $V_i$ the added term $\delta_i P_{c'}(k;r)$
+cannot affect the sign, since
+$O(2^{-D'})$ is smaller than $2^{-4\lceil W\rceil}$.
+For an identical zero $V_i$ the sign is fixed by
+$\delta_i$. For all small $V_i$ together use the
+one-slot portion of the common record, namely the
+rows with first power omitted. The new second power
+is at most one. The record provides an old second
+shift below $-D'$ working for all those rows.
+It therefore works also for the other rows. If
+there are no small $V_i$ simply use the original shift.
+The case with slots interchanged is identical.
+
+\paragraph{Both shifts below the first cutoff.}
+Here $h,k<-D$. Each large $U_i$ dominates both terms
+even after perturbation by the lower bound with $w$
+in place of $W$. For all small $U_i$ and identically
+zero $U_i$ use the full common record, with both
+powers at most one. It gives one old pair below $-D'$
+matching \emph{all} the remaining rows, including pure
+comparisons between the grids. The old large $U_i$
+still dominate there.
+
+If the small list is empty, the pure rows in this last
+case can be matched directly. For equal bases keep the
+exponent difference and shift both indices far down.
+For distinct bases all mixed signs are strict by
+$r'\notin\calD$. They give an open ratio interval,
+met by arbitrarily negative pairs of shifts on the
+old grids by density of the irrational rotation.
+
+In all cases zero signs arise only from identities.
+In the second case a zero needs $V_i=0$ identically
+and $\delta_i=0$. In the last case it requires an
+identically zero $U_i$ and either two absent terms
+or pure same-base cancellation. Thus the contribution
+of the shifted slots in every zero row is unchanged,
+as also follows by subtracting the two affine identities.
+This proves the theorem.
+\end{proof}
+
+\begin{corollary}[Bounded windows]\label{c:fixed}
+If $E$ is bounded, the conclusion holds with $t^*=t$
+and a fixed positive radius, without \eqref{eq:sep}.
+\end{corollary}
+\begin{proof}
+The set of possible expressions $U_i$ and upper indices
+is finite. Choose $D$ so the nonzero $U_i$ dominate
+both powers below $-D$, with strict room. After substituting
+one shift at least $-D$ the resulting list of $V_i$
+is finite as well. Choose $D'>D$ so the nonzero
+$V_i$ dominate the other terms below $-D'$. Preserve
+all comparisons in these two lists and in
+\eqref{eq:finite} by ordinary continuity on nonzero
+values. Apply the three cases above with no small list.
+\end{proof}
+
+\section{Application to a choice of anchors}\label{s:application}
+Suppose one marked scale has anchors $A_0,B_0$ from the two
+bases with ratio tending to irrational $r$, and the other
+normalized basis coefficients there are $t$. In units of
+$A_0$ the first two fixed shifts may give an expression
+\[
+     c_0+c_1 r+u\cdot t+\alpha a^d+\beta b^e r .
+\]
+If $|d|+|e|=O(E)$, its two coefficients on $1,r$
+have logarithmic heights $O(E)$. Adding two further
+powers of shifts bounded above by $O(E)$ fits the
+theorem. The remaining coefficients, including $u$,
+must be drawn from fixed finite lists. This last
+restriction is the source of the bound on the number
+of small coordinates. Merely having finitely many
+coefficients at each $E$ would not provide the two
+empty bands of Lemma~\ref{l:twocuts}.
+
+One may require a fixed shift to be the larger of
+two powers of its base, or compare the two free
+powers, by including the corresponding sign rows.
+When the normalization uses the power anchors themselves
+as lifted basis elements and the remaining terms are
+fixed by the initial pair of shifts, an unchanged affine
+identity gives exactly the same lower expression for a
+zero row. This conclusion is about the current scale.
+Which lower scales must be realized, and how to choose
+the integer spacings between successive scales, are
+separate questions.
+
+\paragraph{An exact check.}
+The companion \path{check_four_window.py} compares
+two rational examples on the grids of bases $2,3$.
+It moves a linked pair of small entries from depth
+$140$ to depth $18$, perturbs the ratio, and tests
+all $174{,}724$ ordered choices of bases and shifts in
+$[-205,3]$. Two of the large thresholds expose new
+small differences after a moderate shift. The $576$
+pairs in the finite list keep their indexed signs.
+Of the $12{,}544$ pairs with one deep shift, $6{,}374$
+require changing the deep index. Of the $161{,}604$
+pairs below the first cutoff, $121{,}847$ require a
+change. In each case one old pair suffices for the
+entire vector of thirteen signs. This finite comparison
+uses rational data and does not test the hypothesis
+on irrational ratios in the theorem.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Transport}
+\emph{Moving a pair of power grids through a prescribed ratio},
+companion manuscript \path{transport.tex}, Theorems~1.1--1.2.
+\bibitem{Three}
+\emph{Three universal integers in arithmetic with two power predicates},
+companion manuscript \path{three-challenges.tex}, Section~6.
+\end{thebibliography}
+\end{document}

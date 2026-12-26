@@ -37,3 +37,7 @@ The [Lean 4.36 library](Lean/) imports Reid's [PresburgerPowers](https://github.
 Nick Etz and Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reid's library remains under its own [MIT license](https://github.com/sean-reid/PresburgerPowers/blob/main/LICENSE).
+
+## Additional dated research drafts — 26 December 2026 UTC
+
+- [Two-power universal boundary](research-drafts/two-power-universal-boundary-2026-12-26/README.md): Decision through four universal power challenges and hardness at five for a finite outer existential block, with the one-outer question distinguished. Research drafts.

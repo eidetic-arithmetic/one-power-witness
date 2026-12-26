@@ -1,0 +1,752 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,amsthm}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\title{Four summands and the placement of power scales\\
+\large Separation with corrections on both grids}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A mixed sum of four powers can give a ratio with geometric
+corrections to both numerator and denominator. We separate
+these ratios from rational points and from one another,
+and find long intervals of depths on which an irrational
+ratio has no close encounters. Within the resulting precision
+budget one can choose a rational target avoiding every exact
+encounter, place a finite list of scales, pay prescribed
+lower order differences and protect all intervening depths.
+An effective upper density bound controls the infinite tail.
+These estimates work for any fixed number of summands. They
+concern the placement of a given finite list of scales and
+leave the choice of that list to the application.
+\end{abstract}
+
+\section{A reduced sum and its centers}\label{s:centers}
+Fix multiplicatively independent integers $a,b\ge2$ and put
+$\tau=\log_b a$. Fix an integer $m\ge2$ and a finite set
+of nonzero rational coefficients. We consider sums of at most
+$m$ terms on the grids $a^\Z,r b^\Z$ with $r>0$.
+Throughout, fixed ratios of reference powers are restricted
+to compact subintervals of $(0,\infty)$. All constants
+in estimates on a fixed list can be taken effective for
+rational compact bounds.
+
+Delete any nonempty zero subsum within either base and repeat.
+This reduction is independent of $r$. In a surviving group
+of one base $g$, divide by its largest power, obtaining
+\begin{equation}\label{eq:group}
+             u=c_0+\sum_{i=1}^l c_i g^{-k_i},
+                   \qquad 0\le k_1\le\cdots\le k_l .
+\end{equation}
+The offsets are integers and ties are permitted.
+Every subsum containing the distinguished term $c_0$ has
+magnitude in $[\eta,M_0]$ for uniform $0<\eta<M_0$.
+Indeed start with the minimum coefficient magnitude.
+Given a lower bound for a partial sum, if the next term
+is smaller than half that bound, halving the bound suffices.
+Otherwise the offset is effectively bounded, as are all
+previous offsets in this subsum, and we take the minimum
+nonzero magnitude from a finite list. The upper bound is
+immediate. This reasoning requires reduction. For example,
+a vanishing pair of leading terms can leave a third term
+arbitrarily small after division by the largest power.
+
+Write $R=m-2$. A reduced mixed sum is
+\begin{equation}\label{eq:sum}
+           a^d u+r b^e v,\qquad d,e\in\Z ,
+\end{equation}
+where $u,v$ have form \eqref{eq:group} on $a,b$ respectively
+and there are at most $R$ correction terms in all.
+For opposite signs its zero in $r$ is a \emph{center}
+\begin{equation}\label{eq:center}
+             \rho=-a^d b^{-e} u/v>0 .
+\end{equation}
+We call $d$ the depth. Thus for $m=4$ two corrections
+can occur in one group or one in each. Write $\cc_d$ for
+the centers at depth $d$. Include all truncations retaining
+both distinguished terms and giving positive centers,
+and allow finite unions of such lists, including specified
+two-term slopes. A bounded shift of $d,e$ can always be
+absorbed into the fixed coefficients by scaling the
+corresponding group. For $r$ in compact bounds, if the
+magnitude in \eqref{eq:sum} is at most $\eta a^d/2$,
+then $|e-d\tau|\le J$ for a fixed $J$ and
+\begin{equation}\label{eq:comparison}
+           |a^d u+r b^e v|/a^d\asymp |r-\rho| .
+\end{equation}
+The same comparison holds whenever $\rho$ stays in fixed
+compact positive bounds.
+
+\begin{lemma}[Separation and covering]\label{l:separation}
+Restrict centers and rational targets to fixed compact
+positive bounds. Let $X\ge2$, $\lambda=\log(2+X)$ and
+$|d|,|d'|\le X$. Use multiplicative rational height
+$\htq(p/q)=\max(|p|,q)$ in lowest terms, $q>0$.
+\begin{enumerate}
+\item For $\rho\in\cc_d$ and positive rational $v_0$ with
+$\log\htq(v_0)\le w$, $w\ge1$, either
+\[
+       |\rho-v_0|\ge \exp(-C w\lambda^{R+1})
+\]
+or some truncation, possibly $\rho$ itself, equals $v_0$,
+in which case $|d|\le C w\lambda^R$.
+\item Two centers $\rho\in\cc_d,\rho'\in\cc_{d'}$ satisfy
+\[
+       |d-d'|\le C\lambda^{2R}
+       \qquad\text{or}\qquad
+       |\rho-\rho'|\ge \exp(-C\lambda^{2R+1}).
+\]
+\item For a fixed $d$ and $0<\xi<1/2$, the
+$\xi$-neighborhood of the centers at that depth is covered
+by $O((1+\log(1/\xi))^R)$ intervals of length $O(\xi)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use Matveev's theorem \cite{Matveev} in the form of
+\cite[(2)]{Two}. For $c\in\Q_{>0}$ and $p,q\in\Z$,
+if $c a^p b^q\ne 1$ then
+\begin{equation}\label{eq:mat}
+ |1-c a^p b^q|\ge
+ \exp\big(-C(1+\log\htq(c))\log(2+|p|+|q|)\big).
+\end{equation}
+Only the height of a single rational coefficient varies.
+Equality $c a^p b^q=1$ implies
+$|p|+|q|\ll 1+\log\htq(c)$ by two linearly independent
+prime valuation rows of $a,b$. Such rows exist by
+multiplicative independence.
+
+Use the ratio $\rho/v_0$ or $\rho/\rho'$. In the first
+case take initial height budget $w$, in the second $1$.
+The exponent pairs are $(d,-e)$ and
+$(d-d',-e+e')$, respectively, of size $O(X)$ since
+$e=d\tau+O(1)$ and likewise for $e'$. Start with all
+corrections omitted and incorporate them in increasing
+order of offset across all groups. Intermediate ratios
+are signed, bounded above and away from zero in magnitude.
+If there are $j$ corrections incorporated with offsets
+$O(w\lambda^j)$, the new rational coefficient has
+logarithmic height $O(w\lambda^j)$ by the elementary
+height inequalities. Here and below $w=1$ for the
+second comparison. At equality to $1$ the valuation
+bound gives the asserted depth restriction. Otherwise
+the distance from $1$ is at least
+$\exp(-C_j w\lambda^{j+1})$ by \eqref{eq:mat}, or
+at least one for a negative ratio. The change still
+possible from all omitted terms is $O(2^{-k})$ for
+next offset $k$, by the group bounds. Thus either
+half the separation persists or $k=O(w\lambda^{j+1})$.
+After at most $R$ or $2R$ steps this proves the two
+alternatives. The depth bound for any specified equal
+truncation follows by applying the argument to that
+truncation.
+
+For the cover there are boundedly many choices of $e$.
+Truncate all offsets larger than $C(1+\log(1/\xi))$.
+Each value moves by $O(\xi)$, with the constant uniform
+in the retained offsets. Counting the remaining choices
+gives the claim.
+\end{proof}
+
+\section{Windows and fixed rational targets}\label{s:selection}
+Fix an initial margin $H_0\ge1$ and any $0\le\theta<1/3$.
+The targets chosen here will stay fixed when we later
+send the bridge margin $H$ to infinity.
+
+\begin{theorem}[Irrational target]\label{t:target}
+Let $r>0$ be irrational. There are arbitrarily large
+integers $N$ with $D=\lfloor N/2\rfloor$ and integers
+$E\ge1$, $E<D$, such that
+\begin{equation}\label{eq:gap}
+     E(\log N)^j=o(N)\quad\text{for each fixed }j,
+     \qquad
+     \operatorname{dist}(r,\cc_d)>a^{-d/2}
+                            \quad(E<d\le D).
+\end{equation}
+Either $E$ is fixed or $E\to\infty$. In the latter case
+for each fixed $j$ and $1\le w\le E(\log N)^j$,
+rational $A,B$ of logarithmic heights at most $w$
+satisfy
+\begin{equation}\label{eq:heightsep}
+ |A+B r|\ \ge\ \exp(-C_j w(\log N)^{R+1})
+                        \quad\text{if } A+B r\ne0 .
+\end{equation}
+One can choose a rational $r^*$ with
+\begin{equation}\label{eq:rational}
+ \begin{gathered}
+    |r^*-r|<a^{-2D/3},\qquad \log\htq(r^*)=O(D),\\
+    r^*\notin\bigcup_{d\in\Z}\cc_d,\qquad
+    \operatorname{dist}(r^*,\cc_d)>4H_0 a^{\theta D-d}
+                                        \quad(d>D).
+ \end{gathered}
+\end{equation}
+In all cases $E$ may be required to exceed any fixed
+initial bound.
+\end{theorem}
+\begin{proof}
+Call a positive depth active if its distance in
+\eqref{eq:gap} is at most $a^{-d/2}$. Choose centers
+within $2a^{-d/2}$ at active depths. Only centers in
+a fixed compact interval matter. For finitely many
+active depths take $E$ past them and $N$ arbitrarily
+large. Otherwise start at an arbitrarily large active
+$U$. All active depths in $[U,U^3]$ are within
+$O((\log U)^{2R})$ of $U$ by Lemma~\ref{l:separation},
+part~2, as their centers are within $4a^{-U/2}$ of
+one another. Take $E$ the last in this cluster and
+$N$ the next active depth. Then $N>U^3$, giving
+\eqref{eq:gap}.
+
+For \eqref{eq:heightsep} the case $B=0$ is immediate.
+Otherwise $|B|\ge e^{-w}$. If $-A/B$ is close to $r$,
+compare it to the center at depth $N$ used above.
+Its logarithmic height is at most $2w$.
+Equality, even to a truncation, would force
+$N\ll w(\log N)^R$, impossible by \eqref{eq:gap}.
+The separation of Lemma~\ref{l:separation}, part~1,
+exceeds $4a^{-N/2}$ for large $N$, proving
+\eqref{eq:heightsep}. Outside a fixed neighborhood
+of $r$ the conclusion follows from the bound on $|B|$.
+
+For \eqref{eq:rational} take $M=a^{2D}$ and use the grid
+$M^{-1}\Z$ in the indicated interval about $r$.
+There are $\gg M a^{-2D/3}$ candidates. For every
+$|d|\le D^4$ remove the closed $M^{-2}$-neighborhoods
+of the centers, discarding $O(D^{R+4})$ candidates by
+part~3 of the lemma. For $D<d\le D^4$ additionally
+remove closed neighborhoods of radius $4H_0 a^{\theta D-d}$.
+These discard at most
+\[
+             O_{H_0}\left(M a^{\theta D}\sum_{d>D}(1+d)^R a^{-d}
+                                      +D^{4(R+1)}\right)
+\]
+candidates. Both losses are $o(M a^{-2D/3})$.
+At $|d|>D^4$, part~1 of the lemma with $w=O(D)$
+excludes all equalities. At $d>D^4$ it also gives
+distance at least $\exp(-C D\log^{R+1}(2+d))$,
+which exceeds $4H_0 a^{\theta D-d}$ uniformly there for large $D$.
+No condition on prime supports is needed.
+\end{proof}
+
+\paragraph{Use in a window.}
+For $m=4$ the exponent in \eqref{eq:heightsep} is $3$.
+Use shifts of a main pair in $-L\le d\le E$,
+$|e-d\tau|\le J$, and up to two more shifts with
+upper bounds of size $O(E)$. Provided the fixed coefficient
+conditions of \cite[Theorem~1.1]{Window} hold, that theorem
+now applies with $g=3$, or its Corollary~5.1 applies when
+$E$ is bounded. Include all pure mixed slopes of that
+theorem in the center lists. Its radius $\exp(-o(N))$
+allows the displacement \eqref{eq:rational}, with room
+for a further perturbation of the same order away from
+pure mixed equalities. At any fixed finite set of shifts
+these equalities are avoided on an open neighborhood
+of $r^*$. No such openness over all depths is asserted.
+
+For $E<d\le D$, even after displacements at most
+$2a^{-2D/3}$ from $r$, the distances at depth $d$
+are at least $a^{-d/2}/2$ for large $N$.
+Thus every reduced mixed sum with largest $a$-term
+at that depth has magnitude $\gg a^{d/2}$ and unchanged
+sign by \eqref{eq:comparison}. The conclusion also
+holds for depths differing from $d$ by any bounded
+offset included in the lists by the shift convention
+of Section~\ref{s:centers}. A single-base reduced sum
+has magnitude at least $\eta$ times its largest power.
+Consequently a bounded threshold cannot change these
+signs when a surviving largest power is comparable
+to $a^d$, taking $E$ large enough. In the mixed case
+either the largest powers are comparable or the larger
+group dominates directly. Rows in which all large
+terms have disappeared must still be tested at the
+appropriate lower sizes.
+
+\section{Passive scales and rational resonances}\label{s:passive}
+At any prescribed rational ratio $r^*$ we can take $L$
+large enough that no center at $|d|>L$ equals $r^*$.
+Moreover, increasing $L$ if necessary, we have
+\begin{equation}\label{eq:fixed}
+       \operatorname{dist}(r^*,\cc_d)
+            \ge \exp(-C\log^{R+1}(2+|d|))
+                                      \qquad (|d|>L)
+\end{equation}
+by Lemma~\ref{l:separation} with $X=\max(2,|d|)$.
+The same $L,C$ work for finitely many such ratios,
+including $1$. At a scale with prescribed rational
+ratio we retain this ratio exactly as target, allowing
+all its original exact resonances. At an irrational
+ratio use Theorem~\ref{t:target}. At a scale needed
+only for its size, called passive, choose a dummy
+rational $r^*$ avoiding every center in any prescribed
+open positive interval of target values. This is
+possible by applying Theorem~\ref{t:target} to an
+irrational inside the interval.
+
+\begin{lemma}[Exact resonances]\label{l:resonance}
+At a fixed positive rational $r^*$ and a fixed real
+threshold $T$, the equation
+\[
+           T+\sum c_j P_j=0,\qquad P_j\in a^\Z\cup r^* b^\Z ,
+\]
+using the fixed lists and at most $m$ powers, allows
+only finitely many formal pairs of coefficients contributed
+by the slots on $1,r^*$ respectively. For rational $T$
+they can be found effectively.
+\end{lemma}
+\begin{proof}
+A solution implies $T$ is rational. Delete same-base
+zero subsums. These contribute the zero formal pair.
+All surviving powers have an effective upper bound.
+Indeed in the single-base case use $\eta$. Otherwise
+if the largest power is sufficiently large compared
+with $1+|T|$, the two largest powers of the two bases
+are comparable and \eqref{eq:fixed} at the largest
+$a$-depth $d$ gives a lower bound for the sum
+$\gg a^d\exp(-C\log^{R+1}(2+d))$ once $d>L$.
+This eventually exceeds $|T|$ effectively.
+
+Split the remaining equation into minimal zero subsums,
+omitting zero terms. Enumerate any subsum containing
+nonzero $T$ starting with $T$. In a subsum without $T$
+both bases occur and the largest $a$-depth satisfies
+$|d|\le L$ by \eqref{eq:fixed}. Start with this term.
+In either case, until the subsum is complete its partial
+sum is a nonzero rational $q$. At least one remaining
+term has magnitude $\ge |q|/m$. Together with the upper
+bound this gives finitely many next choices. The depth
+of the enumeration is bounded by the number of terms.
+One may add back deleted same-base zero subsums without
+changing the formal pair. Feasibility of each such
+subsum is decidable by the same enumeration on minimal
+pieces after normalizing the largest power to one.
+\end{proof}
+
+\begin{lemma}[Passive comparisons]\label{l:passive}
+At a passive scale fix finitely many arbitrary real leading coefficients
+in its own units. Let $v$ range over any fixed finite set
+of nonzero values of linear forms on those coefficients.
+Use the size $t a^s$, with $t$ allowed to vary in
+a given open subinterval of $(0,\infty)$. In units of
+$a^s$ one can arrange a common positive lower bound for
+\[
+                         |t v + W|
+\]
+at the dummy ratio, for every such $v$ and every
+allowed sum $W$ of at most $m$ powers on
+$a^\Z,r^* b^\Z$, including the empty sum. For any
+fixed upper bounds on the shifts, these strict signs
+persist uniformly in a neighborhood of the chosen
+$t,r^*$. One may also require that the rational span
+of all the rescaled leading coefficients have trivial
+intersection with $\Q$.
+\end{lemma}
+\begin{proof}
+Restrict $t$ to a compact interval with nonempty interior
+inside the given one. Only $W$ bounded in magnitude
+need be considered. After reduction all its participating
+powers have bounded size. For a single base this follows
+from $\eta$, and for a mixed sum of unbounded largest
+size the two largest powers would have to be comparable.
+Then $d\to\infty$, but \eqref{eq:fixed} gives magnitude
+$\gg a^d\exp(-C\log^{R+1}(2+d))$ by
+\eqref{eq:comparison}. This tends to infinity.
+
+With bounded upper shifts, adjoin zero to each grid.
+The sums now belong to a compact countable set, so
+the forbidden values of $t$ are contained in a compact
+countable set. Choose $t$ in the interval outside it,
+also avoiding the countably many ratios of nonzero
+rationals to nonzero elements of the rational span
+of the original leading coefficients.
+This gives the positive lower bound. With any fixed
+upper shifts the coefficient of the ratio in $W$ is
+uniformly bounded, proving persistence. The latter
+conclusion uses upper bounds on the original slots
+and does not claim uniformity for arbitrarily large
+positive shifts under a perturbation.
+\end{proof}
+
+\section{Placement with a growing margin}\label{s:placement}
+Fix a finite ordered list of $p\ge1$ positive scales
+with rational targets $r_i^*>0$ chosen once and for all,
+and use $L,C$ as in \eqref{eq:fixed}. In temporary grids
+\[
+           a^h,\ b^{j-z},\qquad h,j\in\Z,\quad 0<z<1
+\]
+place anchors
+\[
+        A_i=a^{s_i},\quad B_i=b^{t_i-z},
+        \quad r_i(z)=B_i/A_i,
+                  \qquad s_i,t_i\in\Z .
+\]
+One may attach arbitrary fixed multiples of $A_i$
+as free coordinates, including the passive sizes
+of Lemma~\ref{l:passive}. At any designated scales
+we require payment of a lower expression
+$\widehat E_i(z)$ by
+\begin{equation}\label{eq:payment}
+           | B_i-r_i^* A_i-\widehat E_i(z) |<1 .
+\end{equation}
+Here $\widehat E_i$ is any prescribed linear expression
+in strictly lower anchors and free coordinates, or more
+generally any continuously differentiable function of
+$z$ determined after the lower placements. In the latter
+case its value and derivative must be bounded on the
+current closed interval after the lower placements.
+There is no payment required at irrational or passive
+targets.
+
+\begin{theorem}[Simultaneous placement]\label{t:placement}
+For each sufficiently large $H$ choose any sufficiently
+large integer $D_H>L$, tending to infinity, such that
+\begin{equation}\label{eq:DH}
+     \exp(-C\log^{R+1}(2+d))>4H a^{-d}
+                                           \quad (d>D_H).
+\end{equation}
+The anchors can be placed with $s_1$ and successive
+differences $s_{i+1}-s_i$ arbitrarily large, even
+subject to successive lower bounds depending on all
+previous placements. There is an open phase interval
+$I$ of length $2a^{-2s_p}$ on which the following
+requirements hold simultaneously.
+\begin{enumerate}
+\item All designated payments \eqref{eq:payment} hold,
+and $|r_i(z)-r_i^*|\le a^{-s_i/2}$.
+\item For $L<|d|\le s_i^2$ one has
+\begin{equation}\label{eq:local}
+     \operatorname{dist}(r_i(z),\cc_d)
+              \ge \tfrac12\exp(-C\log^{R+1}(2+|d|)).
+\end{equation}
+Here $s_i^2>D_H$ at every scale.
+\item For $s_i+D_H<h<s_{i+1}-L$ if $i<p$, or
+$s_p+D_H<h\le s_p^2$ if $i=p$, one has
+\begin{equation}\label{eq:bridge}
+        \operatorname{dist}(r_i(z),\cc_{h-s_i})
+                                      > H a^{s_i-h}.
+\end{equation}
+\end{enumerate}
+The same holds on the closure of $I$.
+\end{theorem}
+
+\begin{proof}
+Proceed upwards. At a scale already placed with
+$s'=s_{i-1}$, $t'=t_{i-1}$, retain an interval $I'$
+of length $2a^{-2s'}$ with all requirements so far,
+including the bridge above it through $F=(s')^2$.
+Maintain the reserve
+\begin{equation}\label{eq:reserve}
+       C_* H\sum_{h>F}(1+h-s')^R a^{s'-h}
+                                                <|I'|/10 ,
+\end{equation}
+where $C_*$ is a sufficiently large fixed constant.
+For the first step take any interval with closure
+inside $(0,1)$ and omit the previous bridge.
+
+Take $X$ a large convergent denominator of $\tau$.
+The trial points
+\[
+          z_s=\{-s\tau-\log_b r_i^*\},
+                   \qquad X\le s<2X
+\]
+satisfy $b^{t-z_s}=r_i^*a^s$ for integers $t$.
+Their proportion in any interval $J$ modulo one is
+$|J|+O(1/X)$ by comparison with a translated
+convergent mesh. Require $z_s$ in the middle half
+of $I'$. Put $Y=(\log X)^{R+2}$. For $F<h\le Y$
+discard any trial point in $I'$ violating the
+previous bridge at twice its tolerance. The previous
+ratio $b^{t'-z}/a^{s'}$ varies in compact positive
+bounds with derivative bounded away from zero in
+magnitude. By Lemma~\ref{l:separation}, part~3,
+the exclusions at each $h$ on $I'$ are covered by
+$O((1+h-s')^R)$ intervals of length $O(H a^{s'-h})$.
+The reserve and the mesh bound show that the discarded
+proportion is less than $|I'|/10+o(1)$, taking $C_*$
+large enough. Thus a point remains. The original
+tolerance persists under any displacement of size
+$O_{\rm prev}(a^{-s})$ at these heights, since
+$Y=o(X)$. The subscript allows constants determined
+by the previous placements.
+
+Set $s_i=s,t_i=t$. At a designated scale adjust
+the point by $O_{\rm prev}(a^{-s})$ to solve
+\[
+          b^{t-z}-r_i^*a^s-\widehat E_i(z)=0 .
+\]
+The lower expression and its derivative are bounded
+independently of $s$ and the derivative of the first
+term has magnitude comparable to $a^s$. At any other
+scale retain the point. Take an interval of radius
+$a^{-2s}$ about the resulting point, with closure
+inside $I'$. We have \eqref{eq:payment} and the
+stated ratio accuracy. In particular \eqref{eq:fixed}
+gives \eqref{eq:local} uniformly, since
+$\log^{R+1}(2+s^2)=o(s)$. This proves the new
+bridge through $s^2$ by \eqref{eq:DH}.
+
+For the rest of the old bridge $Y<h<s-L$, the depth
+in the new scale is $h-s<-L$. Condition \eqref{eq:local}
+at this scale gives separation $\exp(-O(\log^{R+1}s))$.
+Changing reference scales uses exactly the identity
+\[
+ \frac{b^{t'-z}}{a^{s'}}-c a^{h-s'} b^{-e}
+  =
+ b^{t'-t} a^{s-s'}
+ \left( \frac{b^{t-z}}{a^s}
+             -c a^{h-s} b^{-(e+t'-t)}\right)
+\]
+with $c=-u/v$ from \eqref{eq:center}. The outside factor
+is the ratio of two quantities in compact positive
+bounds. Since $Y=(\log X)^{R+2}$, this separation
+beats $H a^{s'-h}$ for large $X$. The new reserve
+follows by increasing $s$, since its left side is
+$O(H(1+s^2)^R a^{s-s^2})$. All earlier requirements
+persist on the nested intervals.
+\end{proof}
+
+\paragraph{What the payments preserve.}
+Consider a finite list of linear forms evaluated by
+substituting $B_i=r_i^* A_i+\widehat E_i$ at designated
+scales in descending order, with linear lower expressions.
+The actual forms differ from these substituted expressions
+by $O(1)$, by \eqref{eq:payment} and finiteness.
+A top nonzero coefficient on $A_j$ after collecting
+the other terms at that scale in the limit decides
+the sign for sufficiently separated placements,
+provided higher scales disappeared by the substitutions
+or by identities in the remaining coordinates.
+This uses the convergence $r_j(z)\to r_j^*$.
+If all scales vanish formally, bounded payment error
+alone asserts no equality. Identities in the actual
+anchors hold exactly, including cancellations of fixed
+shifts on one base.
+
+\section{The orbit and the infinite tail}\label{s:tail}
+For integer $n\ge0$ and $z=\{n\tau\}$, dilation by
+$a^n$ takes the temporary grids to
+\[
+              a^{n+h},\qquad b^{\lfloor n\tau\rfloor+j}.
+\]
+We now use only nonnegative exponents. The real sizes
+are $S_i=a^{n+s_i}$ for $1\le i\le p$, with $S_0=1$.
+Any fixed multiple of $S_i$ used to normalize a passive
+scale gives the same comparisons of orders of growth.
+The first gap, above $S_0$, is covered directly by
+\eqref{eq:fixed} for target $1$ at absolute depths.
+A separate estimate is needed above the top placement.
+
+\begin{lemma}[Effective tail]\label{l:tail}
+For integers $K,F\ge1$, let $\mathcal B(F,K)$ consist
+of the integers $n\ge0$ for which a reduced mixed sum
+$W$ from the fixed lists on actual powers has
+\begin{equation}\label{eq:tail}
+        P>a^{n+F},\qquad |W|\le K a^n ,
+\end{equation}
+where $P$ is its largest $a$-power. The upper density
+of $\mathcal B(F,K)$ is at most
+\begin{equation}\label{eq:density}
+                C_0 K\sum_{h>F}(1+h)^R a^{-h}
+\end{equation}
+for an effective $C_0$ depending only on the lists,
+$m,a,b$.
+\end{lemma}
+\begin{proof}
+Take $C_0$ large enough that when the bound is less
+than one, all $K a^{-h}$ with $h>F$ are smaller
+than $\eta/2$. Otherwise the conclusion is immediate.
+Put $P=a^{n+h}$ and write the largest $b$-power as
+$b^{\lfloor n\tau\rfloor+j}$. By \eqref{eq:comparison},
+$b^{-z}$ is within $O(K a^{-h})$ of a center of depth
+$h$. Thus the excluded phases at each such depth
+are covered by $O((1+h)^R)$ intervals of length
+$O(K a^{-h})$, by Lemma~\ref{l:separation} and the
+lower bound on $|d(b^{-z})/dz|$ for $z\in[0,1]$.
+All constants here are effective by the computation
+of $\eta$, geometric truncation and fixed compact
+bounds. Taking $C_0$ to dominate the resulting
+total length constant and $2/\eta$ suffices.
+
+For $0\le n<X$ the interval discrepancy of
+$\{n\tau\}$ is $O(X^{-\delta})$ for some $\delta>0$.
+Indeed, take consecutive convergent denominators
+$q\le \sqrt X<q'$. By \eqref{eq:mat},
+$q^{-A}\ll\|q\tau\|_{\R/\Z}<1/q'$ for fixed $A>0$.
+Splitting into blocks of $q$ points and comparing each
+with a translated mesh gives discrepancy
+$O(1/q+q/X)$. This proves the claimed bound.
+Summing over $h\le(\log X)^{R+2}$ now gives
+\eqref{eq:density} plus $o(1)$.
+
+For $h>(\log X)^{R+2}$, use reference ratio $1$
+and absolute depth $n+h$. By \eqref{eq:fixed}
+the separation is at least
+$\exp(-C\log^{R+1}(2+X+h))$, exceeding any fixed
+multiple of $K a^{-h}$ uniformly in this range for
+large $X$. Thus no further hits are possible.
+\end{proof}
+
+\begin{theorem}[Separation in every open gap]\label{t:sequence}
+Keep the list of scales, coefficients and rational
+targets fixed. There is a sequence of placements as
+in Theorem~\ref{t:placement} indexed by integers
+$H\to\infty$, with $s_1$ and all successive
+differences tending to infinity. At each placement
+one may choose an interval $I_H$ with rational endpoints
+in the $b^{-z}$ coordinate, a starting index $n_H$,
+and integers $F_H,K_H\ge1$, satisfying
+\begin{equation}\label{eq:certificate}
+           C_0 K_H\sum_{h>F_H}(1+h)^R a^{-h}
+                                         < |I_H|/10 ,
+\end{equation}
+where length is measured in $z$. Use arbitrary
+$n\ge n_H$ with $\{n\tau\}\in I_H$. The actual ratios
+tend to their targets and the payments hold in units
+of $a^n$.
+
+Fix an index $0\le i\le p$ and set $S_{p+1}=+\infty$.
+For each placement take a sum of at most $m$ actual
+powers with coefficients from the lists, all its
+participating powers $P'$ satisfying
+\begin{equation}\label{eq:open}
+             P'/S_i\longrightarrow\infty,\qquad
+             P'/S_{i+1}\longrightarrow0 .
+\end{equation}
+Assume that no reduced mixed subsum satisfies
+\eqref{eq:tail} with $F_H,K_H$. After deleting exact
+same-base zero subsums, either nothing remains or the
+absolute magnitude divided by $S_i$ tends to infinity
+along the indices with a nonempty remainder. The
+assertion holds on every subsequence. In particular
+it holds simultaneously without any subsum hypothesis
+for all $n$ outside $\mathcal B(F_H,K_H)$, leaving
+a set of lower density greater than $9|I_H|/10$ at
+each placement.
+\end{theorem}
+\begin{proof}
+Use $F_H=s_p^2$, $K_H=H a^{s_p}$. In the last step
+of placement take $s_p$ sufficiently large to give
+\eqref{eq:certificate} even after shrinking the
+interval to rational endpoints in $b^{-z}$ and
+retaining at least half the length. This is possible
+since the left side is $O(H(1+s_p^2)^R a^{s_p-s_p^2})$.
+Take $n_H\to\infty$ large enough for every required
+finite shift at this placement. The density claim
+follows by equidistribution and Lemma~\ref{l:tail}.
+
+Suppose a nonempty reduced remainder has magnitude
+$O(S_i)$ along a subsequence. A single-base remainder
+is impossible by $\eta$. For a mixed one the largest
+powers of the two bases must be comparable. Write $P$
+for the largest remaining $a$-power. If $i=0$ take
+$d=\log_a P$. Otherwise set $P=a^{n+h}$,
+$d=h-s_i$. In both cases $d\to\infty$. A hit requires
+distance $O(a^{-d})$ to a center at that depth by
+\eqref{eq:comparison}. This contradicts
+\eqref{eq:fixed} for $i=0$. For $i>0$ and $d\le D_H$
+it contradicts \eqref{eq:local}, since $s_i^2>D_H$.
+For $d>D_H$ and $i<p$, \eqref{eq:open} implies
+$h<s_{i+1}-L$ eventually, so \eqref{eq:bridge}
+contradicts the hit as $H\to\infty$. For $i=p$
+the bridge applies through $h=F_H$. Beyond it the
+remainder itself satisfies \eqref{eq:tail}, which
+was excluded. This proves the assertion.
+\end{proof}
+
+\paragraph{Finite certificates.}
+Suppose a template for outer powers uses fixed powers
+and fixed shifts of $a^n,b^{\lfloor n\tau\rfloor}$.
+To certify universal linear comparison clauses on a
+positive lower density of indices, guess an interval,
+starting index and $F,K$ as in \eqref{eq:certificate}.
+Check the clauses for every eligible $n$ and every
+tuple of powers, allowing an exemption only for a
+tuple having a reduced mixed subsum of its own slot
+terms satisfying \eqref{eq:tail}. The lists in the
+tail lemma include every allowed subsum. Reduction
+can be tested by requiring every nonempty single-base
+subsum of the proposed remainder to be nonzero.
+There are finitely many such tests. This tuple
+formulation is sufficient by Lemma~\ref{l:tail} and
+makes failure of the check existential. Indeed use
+$A\in a^\N$, $B\in b^\N$, $A\ge a^{n_H}$,
+$B\le A<b B$ and $b^{-z}=B/A$.
+Every comparison, including each exemption test,
+is rational linear in powers. Failure is decidable
+by \cite[Theorem~1]{KLNOW}. The strict density
+inequality is semidecidable by rational approximations,
+using a rational upper choice of $C_0$.
+For a completeness proof using Theorem~\ref{t:sequence},
+one argues against a sequence of failing, unexempted
+tuples, one per placement on an infinite subsequence.
+The theorem precludes residual sums of bounded relative
+size in open gaps in that sequence. What happens at
+comparable sizes is a separate part of such a proof.
+
+\paragraph{An exact check.}
+The companion \path{check_four_centers.py} uses $a=2,b=3$,
+$D=30$, $M=2^{60}$ and $r^*=\lfloor M\sqrt{7/10}\rfloor/M$.
+It verifies distance greater than $M^{-2}$ at every
+$|d|\le128$ and greater than $2^{8-d}$ also for
+$30<d\le128$ for all centers
+\[
+        2^d 3^{-e}
+        \frac{1+\sum_{j=1}^{u}2^{-k_j}}
+             {1+\sum_{j=1}^{v}3^{-\ell_j}},
+             \qquad u+v\le2,\quad k_j,\ell_j\in\N .
+\]
+All integer $e$ and arbitrarily large offsets are covered.
+Outside $1/6\le 2^d3^{-e}\le4$ separation is immediate.
+Inside it, deleting offsets beyond $128$ moves a center
+by at most $32\cdot2^{-128}<M^{-2}$. The check certifies
+twice the required margins on the $25{,}277{,}850$
+truncated configurations by bracketing the closest
+numerators or denominators. Separately, among three-term
+groups with coefficients in $\{\pm1,\pm2\}$ and ordered
+offsets at most ten, the smallest magnitudes after
+restricting to reduced groups are $1/4$ and $1/9$
+on the two bases respectively.
+
+For a placement check take $x=3^{-z}$ within $2^{-260}$
+of $7/13$ and use
+\[
+       (A_1,B_1)=(2^{20},3^{13}x),\qquad
+       (A_2,B_2)=(2^{120},3^{76}x).
+\]
+Set the targets to pay $0$ and $B_1-A_1$, respectively,
+exactly at the center. The two errors remain below one
+on the whole interval by affine endpoint checks. For
+the same center families as above, the script also
+certifies both bridge margins $16\cdot2^{-d}$ at
+relative depths $21\le d\le79$ throughout this interval.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Window}
+\emph{Two powers inside a window of comparisons},
+companion manuscript \path{four-window.tex}.
+\bibitem{Two}
+\emph{Two universal integers in arithmetic with two power
+predicates}, companion manuscript \path{two-challenges.tex}.
+\bibitem{Matveev}
+E. M. Matveev, \emph{An explicit lower bound for a homogeneous
+rational linear form in logarithms of algebraic numbers. II},
+Izv. Math. 64 (2000), 1217--1269.
+\bibitem{KLNOW}
+T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine and
+J. Worrell, \emph{On the Decidability of Presburger
+Arithmetic Expanded with Powers},
+\href{https://arxiv.org/abs/2407.05191v2}{arXiv:2407.05191v2}.
+\end{thebibliography}
+\end{document}

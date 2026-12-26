@@ -1,0 +1,685 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spn}{\operatorname{span}_{\Q}}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\setlength{\emergencystretch}{1em}
+\title{Moving a pair of power grids through a prescribed ratio\\
+\large Uniform sign diagrams at vanishing scales}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The thresholds of a family of linear comparisons approach zero.
+Two independently chosen powers may be added to each threshold.
+They may nearly cancel one another at arbitrary exponents.
+We prove that any fixed collection of simultaneous sign requirements
+feasible at arbitrarily small relative sizes has a model on two entire
+geometric grids, with a rational ratio and no new signs.
+We then put this one model on prescribed grids, with a positive
+margin at the new scale. Under a finite separation hypothesis
+on the prescribed ratio, one of two ranges of scales always works.
+The construction uses a gap in the approximations in the reverse
+direction. All comparisons of a tuple of powers move together.
+\end{abstract}
+
+\section{A finite diagram of signs}\label{s:diagram}
+
+Fix multiplicatively independent integers $a,b>1$. For a positive
+real $r$ write
+\[
+               A=a^{\Z},\qquad B_r=r b^{\Z}.
+\]
+The exponents here may be negative. Consider a vector $y\in\R^m$
+and a finite collection of systems of comparisons. In each system
+choose the grid for each of at most two slots, allowing the same grid
+twice. Each row is a rational expression
+\begin{equation}\label{e:rows}
+                f(y)+\alpha P+\beta Q
+\end{equation}
+where $f$ is homogeneous linear and $\alpha,\beta$ are constants.
+In particular a slot may be absent. A system specifies a set
+of \emph{allowed vectors} of signs in $\{-,0,+\}$, one coordinate
+per row. At cap $H$ all choices of the slots in their grids at
+most $H$ must give allowed vectors. The case $H=\infty$ uses
+the whole grids. There may also be homogeneous rational linear
+equations and weak and strict inequalities on $y$ alone.
+
+In each row specify whether $f(y)=0$ or $f(y)\ne0$ is required.
+The former rows are called pure. On the others require that
+\eqref{e:rows} never vanish even on permitting any slots to take
+the additional value zero. We call this the strictness requirement.
+The extra value zero tests strictness only. It need not be tested
+for membership in the allowed vectors. Let $\calC$ be a finite set
+of positive rational slopes containing all those for which a
+comparison of the two different grids in any row uses a nonzero
+multiple of $P-cQ$ with $P\in A,Q\in B_r$, after reordering.
+We may enlarge $\calC$ arbitrarily by a fixed finite set of
+positive rationals. Put
+\[
+              \calD=\{c^{-1}a^d b^e:c\in\calC,\ d,e\in\Z\}.
+\]
+
+\begin{theorem}[Removing the cap]\label{t:cap}
+Suppose all requirements hold along a sequence of nonzero vectors
+$y$, irrational ratios $r>0$ and positive finite caps $H$, with
+$H/\|y\|\to\infty$. There are $y_0\ne0$ and a positive
+\emph{rational} ratio $r_0\notin\calD$ for which all requirements
+hold at cap infinity.
+\end{theorem}
+
+Multiplying a grid by a power of its base does not change that
+grid. We can thus always keep $r$ in $[1/b,1]$. The conclusion
+provides a strict model for the rows whose thresholds are nonzero,
+even though arbitrary limits of the hypotheses need not be strict.
+The distinction between indexed signs and allowed signs matters.
+Moving an irrational ratio by any amount can change the signs
+of $P-cQ$ at some pair of indices.
+
+Here is the quantitative version of putting the model back on
+prescribed grids. In estimates below one may use any fixed norm
+on the vector spaces. Logarithms are natural.
+
+\begin{theorem}[Two ranges suffice]\label{t:move}
+Assume the hypotheses of Theorem~\ref{t:cap}. Fix a compact
+subinterval of $(0,\infty)$ for the ratios $r$ to be prescribed.
+There exist a choice of $y_0$ as above and a constant $\delta>0$
+with the following properties.
+\begin{enumerate}
+\item At any fixed positive irrational ratio $r$ in the interval
+there are arbitrarily large positive integers $k$ such that
+$y'=a^{-k}y_0$ works at cap one with ratio $r$.
+\item Fix $g\ge1$ and $C>0$. Let $N\to\infty$,
+$1\le w\le N^C$, and take a possibly varying $r$ in the interval.
+Suppose
+\begin{equation}\label{e:prescribed}
+ |r-c^{-1}a^d b^e|
+         \ \ge\ \exp\big(-C(1+|d|)(\log N)^g\big)
+\end{equation}
+for $c\in\calC$, all $e\in\Z$, and
+$|d|\le w(\log N)^{2g+12}$.
+For all sufficiently large $N$, the same conclusion holds for
+some $k\in[K,2K]$ where
+\[
+      K=w(\log N)^{g+4}\quad\text{or}\quad
+      K=w(\log N)^{2g+9}.
+\]
+Here take $r\notin\calD$ for tests on arbitrarily small powers.
+\end{enumerate}
+In both parts each nonpure row has absolute value at least
+$2\delta a^{-k}$ even allowing zero slots. Strict homogeneous
+conditions have the same type of margin. The sign-vector conclusions
+for the systems persist under changes of $y'$ and $r$ of norm at
+most $\delta a^{-k}$, keeping pure thresholds zero and the new
+ratio outside $\calD$. The row margins are then at least
+$\delta a^{-k}$. The homogeneous
+equations and weak inequalities on $y'$ are asserted at the
+unperturbed point.
+\end{theorem}
+
+There is a useful finite-choice consequence. If the possible systems,
+allowed sets and homogeneous conditions come from fixed finite lists,
+one may choose the constants simultaneously. Indeed there are only
+finitely many diagrams. Any diagram occurring with unbounded
+$H/\|y\|$ has its own model by Theorem~\ref{t:cap}. The other
+diagrams have a common finite upper bound on that ratio.
+This observation uses no algorithm for recognizing a diagram of
+either kind.
+
+\section{From arbitrarily large caps to whole grids}\label{s:extraction}
+
+We give the extraction carefully. In \cite[Sections 3--5]{Two}
+the outer values themselves are powers, with a constant bottom scale.
+Here the homogeneous real coordinates have to retain their exact
+linear dependences, and there is no smallest grid point.
+We also need a rational final ratio avoiding an \emph{infinite}
+list of coincidences.
+
+\subsection{Scales and independent coordinates}
+Work on a sequence from Theorem~\ref{t:cap}, with $1/b\le r\le1$.
+At each point multiply $y$ by a scalar arbitrarily close to one
+so that
+\begin{equation}\label{e:ind}
+ \spn\{y_1,\ldots,y_m\}\cap(\Q+\Q r)=0 .
+\end{equation}
+This forbids at most countably many scalars. The systems survive.
+Indeed each truncated grid together with zero is compact, so every
+nonpure row is bounded away from zero on the product at this one
+point. Pure rows are unchanged and homogeneous conditions persist.
+
+Take a diagonal subsequence as follows. Start with the coordinates
+of $y$ and close under rational linear operations and taking the
+two grid floors of absolute values, defining the floors of zero to
+be zero. On the countably many resulting expressions require eventual
+signs and limits of all ratios with eventually nonzero denominators,
+allowing infinite limits. Use sequences modulo eventual equality.
+The scale of a nonzero element consists of those with absolute ratio
+to it tending to a finite strictly positive number. The scales are
+totally ordered by magnitude. Every finite-dimensional rational
+span has only finitely many scales, by independence of elements of
+distinct scales.
+
+Let $V_0$ be the rational span of the coordinates of $y$. Choose
+for each of its scales $i$ two anchors $A_i,B_i$ by taking grid
+floors of the absolute value of a representative. Adjoin the anchors
+to obtain $V_1$ by rational span. Repeat on all scales of $V_1$,
+keeping previous anchors, to get $V_2$. Call the scales of $V_0$
+original and those of $V_1$ marked. Every fixed shift of a marked
+anchor by powers of its own base is eventually below the given
+cap, since it is $O(\|y\|)$. A grid point at the same scale is
+a fixed shift upon passing to a subsequence, by discreteness of
+the same-base ratios. This applies in particular to every floor
+of a nonzero expression in $V_1$.
+
+The anchors are rationally independent of one another and of $V_0$.
+In fact \eqref{e:ind} splits any relation into the part in $V_0$
+and the part in the two grids. Irrationality splits the latter into
+its two separate grids. In either, the largest contributing anchor
+dominates all the others. This proves independence, including in
+the presence of exact relations among the $y$ coordinates themselves.
+
+Filter $V_2$ by all its scales. In the quotient at each scale by
+the lower ones choose a rational basis, lifted to $V_2$. At a
+marked scale normalize by $A_i$, include it in the basis and put
+$r_i=\lim B_i/A_i$. If $r_i$ is irrational include $B_i$ too.
+If $r_i$ is rational use the exact expression
+\begin{equation}\label{e:pay}
+                         B_i=r_i A_i+E_i
+\end{equation}
+in which $E_i$ is a combination of lower basis elements. The
+coefficients of the quotient basis after normalization, meaning
+their real leading values, are linearly independent over $\Q$.
+At an unmarked scale use any positive representative to normalize.
+There is no demand to round the free basis elements to integers.
+
+\subsection{What finite signs have to survive?}\label{s:signs}
+
+Include all the prescribed homogeneous signs, and those of every
+$f(y)$ in the systems. Exact relations in $V_0$ will be retained.
+For strictness also track the rows with either slot or both omitted.
+Call the thresholds the $f(y)$, ignoring zero ones for purposes
+of scale assignment. Near an original scale, within a fixed large
+factor of its anchor, a slot has only finitely many possible shifts
+of the corresponding base anchor, allowing a factor of two variation
+in $B_i/A_i$. On inserting a shift the comparisons of the other slot
+are with elements of $V_1$. For each positive cut generated by
+one of those rows use its grid floor and the two neighboring powers
+as samples. They are shifts of marked anchors. Preserve the signs
+identifying the floors, all sample signs, and signs of the terms
+without the remaining slot. Between cuts the signs are constant
+and the samples meet every occupied open interval, including
+the two end intervals. With no positive cut the signs are
+constant on the whole grid and any anchor gives a sample.
+This treats an entire sign vector at once. The samples in the
+sequence are eventually within the cap.
+
+Here are the other comparisons, including those below all
+original scales. Take a fixed upper bound $M>1$ on the absolute
+values of nonzero coefficients of the powers and their reciprocals,
+and on $|f(y)|/A_i$ and its reciprocal at the scale of each nonzero
+threshold, with strict room. Include the needed rational inequalities
+in the finite signs. Take $H_1>4M^2$ and take the neighborhood
+factor $R$ above sufficiently large relative to $M,H_1$. Use
+sufficient separation of consecutive scales. Off the neighborhoods,
+slots in distinct gaps give signs by dominance. The same signs
+occur on the sequence by placing each slot well into its gap,
+using fixed shifts above its lower endpoint or below the first
+scale for the bottom gap. For slots in one gap, thresholds above
+dominate. If the gap has lower endpoint $i$, the signs for
+thresholds at or below $i$ are given by the slot sum when its
+absolute value exceeds $M A_i$, or by the threshold when the
+sum vanishes. For powers on one grid, nonvanishing slot sums are
+bounded below by a fixed positive multiple of the largest
+contributing power, by discreteness. Thus these alternatives
+suffice after enlarging $R$. The actual exponent difference can
+be used on the sequence, sending both slots sufficiently far
+above the lower endpoint with fixed shifts.
+
+On different grids, exact cancellation in a two-term comparison
+will be excluded by the final choice of ratio. The signs of
+the two-term sums specify an open interval of relative ratios.
+They are simultaneously reproduced by fixed shifts of the
+two lower anchors, with the magnitudes of all nonzero sums
+as large relative to the lower anchor as needed. This follows
+from density of the irrational logarithmic rotation, taking a
+smaller interval with closure in the open interval. Below all
+original scales, the same argument uses arbitrarily negative
+shifts of the first anchors, and the only remaining comparisons
+are pure ones. In particular no estimate for the distance between
+very small grid points is required there.
+
+The only outstanding pairs are consequently of the form
+\begin{equation}\label{e:danger}
+            P\in A,\quad Q\in B_r,\qquad
+            |P-cQ|\le H_1 A_i,\qquad c\in\calC
+\end{equation}
+in a gap with lower original scale $i$. In this description
+and the comparisons above, every anchor and grid is interpreted
+in the model under discussion. We must control these pairs
+for the \emph{new} ratio. Both powers are comparable by
+\eqref{e:danger} and the choice of $R$. Write
+$P=a^d A_j,\ Q=b^e B_j$ relative to any marked scale $j$.
+Then $|e-d\log_b a|\le J$ with fixed $J$. Increase $J$ if
+necessary to include the relevant centers in a compact
+enlargement of all the ratio ranges.
+
+Choose $L$ sufficiently large that for every rational marked
+$r_j$ coincidences $r_j=c^{-1}a^d b^{-e}$ require $|d|\le L$.
+This is possible by multiplicative independence. We keep
+windows $-L\le d\le D_j$, $|e-d\log_b a|\le J$ at each
+marked scale, with $D_j$ to be chosen. Between windows impose
+\begin{equation}\label{e:bridge}
+     |P-cQ|>H_1 A_j,\qquad
+     a^{D_j}A_j<P<a^{-L}A_{j+1},\quad c\in\calC ,
+\end{equation}
+with the last upper endpoint infinite. Together these conditions
+cover \eqref{e:danger}. Indeed its $P$ exceeds $A_i$ and is
+therefore in a window or in a gap above a marked scale at
+least as high as $i$. In a window keep all row signs at the
+indicated shifts. They were tested on the sequence. No assumptions
+on the other rows of a system are needed in \eqref{e:danger}.
+
+\subsection{Why the same placements work}\label{s:placements}
+
+We detail the application of the two-power construction to this
+finite-dimensional space. The rational logarithm estimate used
+below is the following consequence of Matveev's theorem
+\cite{Matveev}, as in \cite[Eq.~(2)]{Two}. For a positive rational
+$v$ of multiplicative height $\htq(v)$ (maximum of its reduced
+numerator and denominator) and $|u|,|t|\le D$, a nonzero
+$1-v a^u b^t$ has absolute value at least
+\begin{equation}\label{e:baker}
+           \exp\{-C(1+\log\htq(v))\log(2+D)\}.
+\end{equation}
+In particular the comparison with any fixed rational loses
+only a polynomial factor.
+
+For a marked scale $j$ a window row involves a fixed threshold
+and terms $\alpha a^d A_j+\beta b^e B_j$. If the threshold
+is higher it gives the leading sign independently of the shifts.
+Otherwise the leading evaluation at $j$ has, in addition to the
+fixed part there, the two terms $\alpha a^d+\beta b^e r_j$.
+A zero evaluation vanishes on the entire quotient basis,
+so one needs the lower expression. Only finitely many distinct
+lower expressions occur over $d\ge-L$, with the stated bound
+on $e-d\log_b a$. With both terms present and $r_j$ irrational,
+two different equalities to the same fixed value contradict
+irrationality by subtraction. When $r_j$ is rational,
+\eqref{e:baker} makes the magnitude tend to infinity with $d$,
+apart from finitely many exact cancellations. With just one
+term the assertion is immediate. Add these lower signs to the
+fixed list before choosing the windows.
+
+These are precisely the hypotheses of the construction in the
+proof of \cite[Lemma 4.1]{Two}. For clarity we recall its quantitative
+content. For rational $r_j$ retain it, taking $D_j$ large by
+\eqref{e:baker}. For irrational $r_j$ consider visits of
+$r_j$ to within $a^{-d/2}$ of a center $c^{-1}a^d b^{-e}$.
+For large $U$, any two visits between $U$ and $U^2$ have depths
+differing by a bounded amount. Different centers there in a
+fixed compact positive interval are separated by $U^{-O(1)}$
+by taking their ratio in \eqref{e:baker}, and equal centers
+have bounded depth difference. Hence one can choose arbitrarily
+large $D_j$ and $E=o(D_j)$ with no visits in $(E,D_j]$.
+If there are only finitely many visits take $E$ fixed and large.
+Otherwise take $U$ a visit, $E=U+O(1)$ and $D_j=U^2$.
+
+In the normalized leading coefficients at $j$, including $r_j$,
+preserve the strict rational linear signs through $E$ and those
+of the finite list. Work in a fixed rational box with the original
+point in its interior. A point with common slack at least
+$\exp(-O(1+E))$ exists by maximizing slack capped at one.
+Indeed a vertex in fixed dimension uses coefficients of heights
+$\exp(O(1+E))$ and has the same type of height bound by Cramer's
+rule. Mix it with the old point with weight
+$a^{-2D_j/3}$ on the vertex. The resulting strict inequalities
+have room for a ball of radius $a^{-3D_j/4}$ for large $D_j$.
+On $(E,D_j]$ the original nonvisits leave mixed sums of magnitude
+$\gg a^{d/2}$ in units of $A_j$ with their signs unchanged, so
+all sufficiently large depths here are protected too. The same
+assertion for one term follows directly. Take $E$ beyond any
+fixed exceptions.
+
+Within the ball choose a rational target $r_j^*$ in the ratio
+coordinate satisfying
+\[
+ \left|1-c b^e r_j^* a^{-d}\right|>4H_1 a^{-d}\quad(d>D_j),
+       \qquad r_j^*\notin\calD .
+\]
+For example, use denominator a power of a fixed prime outside
+the supports of $a,b,\calC$, of size $M_0\asymp a^{2D_j}$,
+with numerator prime to that prime. Among
+$\gg M_0 a^{-3D_j/4}$ candidates, depths $D_j<d\le D_j^3$
+remove at most $O(M_0a^{-D_j}+D_j^3)$ by interval length
+and the bounded choices of $e$ at each depth. Greater depths
+are covered by \eqref{e:baker} since $\log\htq(r_j^*)=O(D_j)$.
+For an original rational ratio the same late exclusions hold,
+and we need absence of coincidence only at $d<-L$, already
+ensured. At unmarked scales retain all leading coefficients.
+This argument uses no hypothesis on how the free coordinates
+arose.
+
+We now have finite sign lists, including the windows. Assign
+large increasing positive sizes to the scales, respecting
+minimum successive ratios chosen after the lists are fixed.
+Assign the free quotient basis elements their chosen leading
+values times the scale size. At a marked scale use
+\[
+          \widehat A_j=a^{s_j},\qquad
+          \widehat B_j=b^{t_j-z},\qquad 0<z<1
+\]
+with integers $s_j,t_j$ and size $\widehat A_j$. For an
+irrational original $r_j$ these are basis coordinates,
+with ratio close to $r_j^*$. For a rational original $r_j$
+require
+\[
+              |\widehat B_j-r_j\widehat A_j-\widehat E_j|<1,
+\]
+using the already placed lower coordinates for $E_j$.
+This suffices for all the signs. More explicitly, assign $y$
+its values from the chosen basis, so its homogeneous relations
+hold exactly. In evaluating a form in $y$ and the grid anchors
+there is then only bounded additive error from these last
+inequalities, with bound given by the finite coefficients of the
+nonbasis anchors. Take the smallest size large. A nonzero leading
+margin beats that bounded error and every lower term. A zero
+form involving grid anchors is an identity after collecting each
+anchor separately by \eqref{e:ind} and independence. Hence it
+requires no numerical accuracy.
+
+Apply the interval construction of \cite[Lemma 5.1]{Two}.
+Its input is exactly these lower-error expressions, the rational
+targets with the early and late exclusions, and finitely many
+requirements on ratios and sizes. For precision, it places the
+scales from bottom to top. Before each marked scale give the
+intervening unmarked ones fixed sizes. At a new marked scale
+try $s$ in $[X,2X)$ for large convergent denominators $X$ of
+$\log_b a$ and start at
+$z_s=\{-s\log_b a-\log_b r_j^*\}$, where braces denote
+fractional part. These points have interval discrepancy $O(1/X)$
+by comparison with the convergent mesh. Keep $z_s$ in the middle
+half of the preceding interval. If the last marked exponent
+was $s'$, the previous exclusions already run to height $(s')^2$
+in the $a$ grid. For heights $(s')^2<h\le(\log X)^2$ enforce
+\eqref{e:bridge} with twice the tolerance by deleting a bounded
+number of intervals of lengths $O(a^{s'-h})$ per height.
+Their total length is arbitrarily small compared with the
+previous interval length $2a^{-2s'}$ for large $s'$.
+Discrepancy thus leaves a center. At the first step there are
+no previous exclusions.
+
+For a rational original ratio move the center by $O_{\rm prev}(a^{-s})$
+to solve the lower-error equation exactly. Its main derivative
+has magnitude comparable to $a^s$ and the earlier terms and their
+derivatives are bounded independently of $s$. Retain radius
+$a^{-2s}$ around the resulting point, or around the original center
+in the irrational case. The deletions still suffice through
+$(\log X)^2$. For $(\log X)^2<h\le s^2$, use the ratio at
+the original center relative to the new scale, namely $r_j^*$.
+Relevant quantities are $1-c r_j^* b^e a^{-(h-s)}$ with
+$|e|=O(1+|h-s|)$. In the earlier unfinished bridge $h<s-L$
+nonvanishing follows from the early exclusion. In the new bridge
+$h>s+D_j$ it follows from the late exclusion with its factor four.
+In both cases \eqref{e:baker} gives a polynomial lower bound
+in $s$ for the absolute value. This beats the displacement and
+the old tolerance. In the new bridge combine it with the factor
+four to absorb the displacement even when the new tolerance is
+very small. This proves the required placements with last
+interval of length $2a^{-2s}$, $s$ the last exponent, as large
+as desired.
+
+\begin{proof}[Completion of Theorem~\ref{t:cap}]
+Take $r_0=b^{-z}$ inside the image of the last interval, rational
+of logarithmic height $O(s)$ with a denominator prime outside
+the supports of $a,b,\calC$. This is possible by using a power
+of that prime of size $\asymp a^{3s}$ and the interval length.
+In particular $r_0\notin\calD$. At exponents $h>s^2$,
+a possible violation of the last bridge would imply
+$|1-c r_0 b^j a^{-h}|\le H_1 a^{s-h}$ with $|j|=O(h)$.
+But \eqref{e:baker} gives a lower bound $\exp(-O(s\log h))$,
+which is larger for all these $h$ once $s$ is large.
+
+All windows, sample tests and exclusions now apply on the whole
+grids, extending indefinitely below and above the original scales.
+The sign arguments in Section~\ref{s:signs} give the requirements
+including strictness with omitted slots. A nonzero coordinate
+sign was retained, so the vector $y_0$ is nonzero.
+\end{proof}
+
+\section{An open interval with a small cost above it}\label{s:robust}
+
+Consider the fixed model $y_0,r_0$ just obtained. Normalize
+$r_0$ into $(1/b,1)$ by multiplying by a power of $b$, using
+an extra slope $1$ in Theorem~\ref{t:cap} to avoid endpoints.
+This enlargement is used only for selecting the model.
+For an integer $k$ and a prescribed ratio $r$, passing from
+$a^{-k}y_0$ to $y_0$ means dilating all slot values by $a^k$.
+The grids become $A,B_\rho$ with
+\begin{equation}\label{e:phase}
+                 \rho=r a^k b^{-l},\qquad 1/b\le\rho<1 ,
+\end{equation}
+where $l$ is integral. The new cap is $a^k$.
+
+\begin{lemma}\label{l:arc}
+There is a constant $U>0$ with the following property. For
+arbitrarily large fixed integers $F$ there is an open interval
+$I\subset(1/b,1)$ centered at $r_0$ of length $2a^{-2F}$
+such that the conclusions below hold for every $k>F$.
+Suppose $\rho\in I\setminus\calD$ and
+\begin{equation}\label{e:exclude}
+      |1-c\rho b^j a^{-h}|> U a^{-h}
+  \qquad(c\in\calC,\ j\in\Z,\ F<h\le k+1).
+\end{equation}
+Then the systems hold for $y_0,\rho$ at cap $2a^k$ with a
+uniform positive margin for the nonpure rows, including zero
+slots. Here $F$ is fixed. The same holds when $y_0$ varies
+slightly, keeping pure thresholds zero.
+\end{lemma}
+\begin{proof}
+Choose $U$ so large that the displayed separation makes the
+two-slot term in every such row dominate the threshold by at
+least one in absolute value, for $y$ near $y_0$.
+For $h$ larger than a fixed $F_0$ and through $F$,
+\eqref{e:exclude} already holds for all $\rho\in I$ by
+\eqref{e:baker} at the fixed $r_0$, noncoincidence, and the
+$O(a^{-2F})$ displacement. In fact at the center the lower
+bound is polynomial in $h$ near possible failures.
+
+Choose a large cutoff $T>a^{F_0+1}$. When both slot values
+exceed $T$, increase $T$ so every nonzero slot sum on equal
+grids dominates every threshold by at least one. This uses
+the positive lower bound on the ratio of a nonzero sum
+to its largest participating power. On opposite grids the
+same domination follows either immediately or by
+\eqref{e:exclude} and its extension down to $F_0$. The upper
+bound on $h$ follows from $a^h\le 2a^k$. A zero same-grid
+sum leaves its threshold. These vectors of signs occur at the
+original model, using arbitrarily large powers with the very
+same exponent difference on equal grids, or taking ratios
+in the indicated open interval on different grids.
+
+When just one slot exceeds a still larger fixed cutoff $T'$
+and the other is at most $T$, all rows involving the large slot
+are decided by it. The remaining comparisons are on a bounded
+range. The same discussion handles one slot alone. It remains
+to justify the stability statements on bounded ranges, including
+the case both slots are at most $T'$.
+
+On a bounded range the slots together with their zero limits
+give compact sets. At $r_0$ the nonpure rows are uniformly
+separated from zero. Thus their signs at fixed exponents persist
+for all nearby ratios and $y$, allowing slightly larger bounds
+for the original powers. Pure rows on one grid have the same signs
+at the same exponents. For mixed pure rows, a change of sign
+requires two comparable powers. If at least one exceeds a fixed
+small $\epsilon>0$, only finitely many pairs can then matter and
+$r_0\notin\calD$ suffices for persistence. When both are smaller
+than $\epsilon$, take it small enough that nonpure rows see only
+their thresholds. Every mixed pure sign pattern at a ratio off
+$\calD$ then occurs at the original ratio with two arbitrarily
+small powers by density. The arguments with a zero slot are
+immediate for the nonpure margins. This proves the lemma by
+increasing $F$.
+\end{proof}
+
+\section{A gap in the reverse direction}\label{s:backward}
+
+Write $\tau=\log_b a$. At large $k$ the first part of the
+exclusion in Lemma~\ref{l:arc} is met by equidistribution.
+The second part involves all earlier powers of $a$ seen from
+that $k$. We prove a bound on these earlier approximations
+\emph{before} choosing the precise integer $k$.
+
+\begin{lemma}\label{l:reverse}
+For a fixed irrational $r>0$ there are arbitrarily large $K$
+such that, for every $c\in\calC$ and every $e\in\Z$,
+\begin{equation}\label{e:reverse}
+ |r-c^{-1}a^{h-k}b^e|>a^{-h/2}
+\end{equation}
+when $K\le k\le2K$ and $(\log K)^2<h\le k+1$ are integers.
+Under \eqref{e:prescribed}, at least one of the two indicated
+choices of $K$ in Theorem~\ref{t:move} satisfies
+\eqref{e:reverse} for all sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+On a fixed compact positive interval distinct centers
+$c^{-1}a^d b^e$ with $|d|\le X$ are separated by
+$(2+X)^{-O(1)}$, by taking ratios in \eqref{e:baker}.
+If two coincide their $d$'s differ by at most a fixed constant,
+by independence of $a,b$. Restrict throughout to an enlarged
+compact positive interval about the prescribed ratios.
+
+For fixed irrational $r$, take successive record depths $m$
+for the best approximation by centers with $|d|\le m$. No
+distance can be zero. If records stop, the positive lower
+bound suffices. Otherwise, at an improvement the previous
+distance is at least half the separation between the two
+centers, hence at least $(2+m)^{-O(1)}$. Take $K=m/4$,
+so that the smaller depth range $|h-k|\le2K$ enjoys this
+bound. This gives \eqref{e:reverse} along arbitrarily large
+choices.
+
+For the quantitative assertion denote the smaller and larger
+candidates by $K_1,K_2$. Across both candidates all centers
+violating \eqref{e:reverse} must be identical for large $N$.
+Indeed $\log K_2=O(\log K_1)$, so their distances to $r$
+are negligible compared with the separation at $2K_2$.
+We explain why a common center cannot spoil both choices.
+First, failure at $K_1$ implies its absolute depth is at
+most $2K_1$. At $K_2$ any occurrence of this center then
+has absolute depth at most $2K_1+O(1)$. In particular,
+$h=k+O(K_1)$ there. The hypothesis \eqref{e:prescribed}
+gives a lower bound $\exp(-O(K_1(\log N)^g))$ at this depth.
+This exceeds $a^{-h/2}$ since $h\ge K_2-O(K_1)$ and
+$K_2/K_1=(\log N)^{g+5}$. Thus if the first choice fails,
+the second one works.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{t:move}]
+Work with the model of Lemma~\ref{l:arc}, and take $K$ as in
+Lemma~\ref{l:reverse}. For $k\in[K,2K]$ choose $\rho$ by
+\eqref{e:phase}. The numbers $\log_b\rho\pmod1$ are a translate
+of a consecutive piece of the irrational rotation by $\tau$.
+Their interval discrepancy is $O(K^{-\xi})$ for some $\xi>0$
+uniformly in the translate, by \eqref{e:baker} and the
+Erd\H os--Tur\'an inequality, as in \cite[Lemma 5.2]{Two}.
+Indeed the normalized geometric sums at frequencies
+$m>0$ are $O((1+m)^D/K)$ for a fixed $D$, and one may
+truncate at a small positive power of $K$.
+
+Require $\rho$ to belong to the middle half of $I$.
+For $F<h\le(\log K)^2$, discard those $k$ for which
+\eqref{e:exclude} fails at twice its stated tolerance.
+For each $h$ there are a bounded number of relevant
+integers $j$ and each exclusion is an interval of length
+$O(a^{-h})$ in the rotation coordinate. To make the
+discard small compared with $|I|$, first use the automatic
+protection at $r_0$ as follows. For $F<h\le F^2$ the
+lower bound from \eqref{e:baker} is $F^{-O(1)}$ at the
+center, with no equality. This beats the displacement
+$O(a^{-2F})$ and the tolerance $O(a^{-F})$.
+For $h>F^2$ the sum of lengths is $O(a^{-F^2})$,
+which is smaller than a tenth of the length of the required
+rotation interval for fixed sufficiently large $F$.
+The discrepancy loss over all discarded intervals is
+$O((1+\log^2 K)K^{-\xi})$. Hence some $k$ remains.
+
+For $(\log K)^2<h\le k+1$ a failure even at twice the tolerance
+would imply
+\[
+          |r-c^{-1}a^{h-k}b^{l-j}|=O(a^{-h})
+\]
+by \eqref{e:phase} and the compact ratio bounds. This contradicts
+\eqref{e:reverse} at all sufficiently large $K$. Thus the
+choice has the exclusions with slack. They survive changing
+$r$ by at most $\delta a^{-k}$ for sufficiently small fixed
+$\delta>0$. Indeed $\rho$ changes by at most a constant times
+that amount at fixed $l$, and near a possible failure
+$c b^j a^{-h}$ is bounded. Also $\rho$ stays inside $I$ and
+is outside $\calD$ whenever the changed $r$ is.
+Lemma~\ref{l:arc} and scaling back give all the asserted
+margins and stability, reducing $\delta$ to cover the fixed
+homogeneous strict inequalities. This proves the theorem.
+\end{proof}
+
+\section{Scope and a useful specialization}
+Take any fixed number of small thresholds $y_i$ obeying
+rational homogeneous inequalities and equations. Suppose a
+finite set of sign vectors is allowed for the simultaneous
+comparisons
+\[
+              y_i+\alpha P+\beta Q
+\]
+using any fixed finite coefficient lists and all four choices
+of grid types. Include comparisons with either coefficient
+zero and any pure comparisons desired. In the strict situation
+of Theorem~\ref{t:cap}, feasibility with the cutoff arbitrarily
+large relative to the largest threshold therefore gives a common
+solution on prescribed grids with all new thresholds and all
+nonpure margins of order at least $a^{-k}$, with the cost of
+$k$ controlled by Theorem~\ref{t:move}. Changing a shift is
+allowed only so far as the resulting \emph{whole vector} of
+signs is in the allowed set.
+
+This is the simultaneous version of the final small-threshold
+step in \cite[Section 6]{Three}. A single remaining power
+cannot produce a cancellation between two very large slots.
+For two powers, choosing an arbitrary nearby phase would
+fail at infinitely many possible indices. The two steps here
+remove that difficulty for homogeneous diagrams. They do not
+by themselves reduce a general quantified integer sentence
+to such diagrams.
+
+\paragraph{Checks.}
+The companion \path{check_transport.py} uses exact rational
+comparisons on two power grids at the shifts $35,100,268,753$. It tests
+the movement of whole sign vectors, including pure rows, the
+rational noncoincidence test, and the identity changing the
+reference grid in the reverse separation estimate. The existence
+and uniform bounds for unbounded exponent sets use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Two}\emph{Two universal integers in arithmetic with two
+power predicates}, companion manuscript \path{two-challenges.tex}.
+\bibitem{Three}\emph{Three universal integers in arithmetic with two
+power predicates}, companion manuscript \path{three-challenges.tex}.
+\bibitem{Matveev} E.\,M. Matveev, An explicit lower bound for a
+homogeneous rational linear form in logarithms of algebraic numbers.
+II, \emph{Izv. Math.} \textbf{64} (2000), 1217--1269.
+\end{thebibliography}
+\end{document}

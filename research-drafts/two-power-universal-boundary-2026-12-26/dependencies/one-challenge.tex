@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\B}{\mathcal B}
+\title{One universal integer can be eliminated from power arithmetic\\
+\large Sparse scans and a uniform bound on exceptional positions}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite list of integer bases, truth over ordered
+addition with predicates for the sets of powers is decidable
+for an arbitrary existential block followed by one universal
+integer. This holds even for many finite systems of recurrence
+images, including ranges of strictly increasing integer simple
+linear recurrences. It gives a lower bound on the number of
+universal tests needed for undecidability with two independent
+bases. We prove a more general reduction for arbitrary simple
+recurrences. On scanning one occurrence of a range predicate,
+all other affine range tests cut out a fixed periodic pattern
+on the indices, with a uniformly bounded number of exceptions.
+Only an ordered interval query on one range at a time remains.
+\end{abstract}
+
+\section{Decision with one universal integer}
+
+Write $\N=\{0,1,\ldots\}$. A simple trajectory is
+a vector of integer sequences on $\N$, each of which,
+outside a finite prefix, has the form
+\[
+                F(n)=\sum_{i=1}^s c_i\lambda_i^n,
+                 \qquad c_i\in\A,\quad\lambda_i\in\A^\times.
+\]
+We take algebraic data and exact values on the finite
+prefix as input. Equivalently one may specify integer
+recurrences with distinct nonzero active characteristic
+roots. A trajectory predicate names the range of this
+vector, with no index argument. We can also use finite
+unions of such ranges.
+
+\begin{theorem}\label{decision}
+Consider the ordered integers with addition, constants,
+and finitely many trajectory predicates. Suppose each
+coordinate sequence admits a finite partition of the
+indices into singletons and infinite arithmetic progressions
+on which it is constant or strictly monotone. Then truth
+of sentences with prefix
+\[
+                       \exists x_1\cdots x_d\ \forall y
+\]
+is decidable uniformly in the presentation and in $d$.
+The partition need not be given. The same holds over
+$\N$ with all predicates restricted to nonnegative tuples.
+\end{theorem}
+
+\begin{corollary}\label{power}
+For any finite list of integer bases $b\ge2$, the
+$\exists^*\forall^1$ theory of ordered addition with
+the unary predicates $b^\N$ is decidable, also with
+powers on specified arithmetic progressions and finite
+unions of these sets. The result holds as well for
+finite lists of ranges of increasing simple integer
+recurrences.
+\end{corollary}
+
+For two multiplicatively independent bases, the companion
+\href{power-threshold.pdf}{\emph{One quantifier alternation
+with two power predicates}}, Theorem 1.1, gives recursively
+enumerable completeness for $\exists^4\forall^9$.
+The present corollary rules out a reduction with a single
+universal integer even at the price of arbitrarily many
+existential choices. By contrast a single unary set given
+by a \emph{two-parameter} exponential map with only
+$O(\log^2 X)$ values up to $X$ suffices for hardness
+at $\exists^*\forall^1$, by the companion
+\href{sparse-images.pdf}{\emph{Addition with images of
+exponential maps}} (Images), Theorem 1.2.
+For the existential result with two power predicates see
+Karimov, Luca, Nieuwveld, Ouaknine and Worrell,
+\href{https://arxiv.org/abs/2407.05191}{\emph{On the
+Decidability of Presburger Arithmetic Expanded with Powers}}.
+The power predicates name sets. Exponentiation as a
+function on the ordered integers is a separate problem.
+
+\paragraph{Inputs.}
+Use the following results from Images.
+The structure $\B$ has the additive integers as value sort
+and a separate copy of Presburger arithmetic with order
+as index sort. We allow fixed congruences on both sorts.
+The maps to values are integer-valued sums of algebraic
+characters on any given Presburger partition of index
+tuples. For example each $F$ above is available, using
+zero on negative indices. Denote by $\B^<$ the expansion
+by order on values.
+\begin{enumerate}
+\item The existential theory of $\B^<$ remains decidable
+when any predicates defined by given first-order formulas
+of $\B$ are treated as atoms, in either sign
+(Images, Theorem 1.1). These formulas may use order
+on the indices. In particular a test of monotonicity
+along a fixed progression is decidable by excluding a
+counterexample with two indices. Enumerate proposed
+finite partitions in Theorem~\ref{decision} until
+the promised condition is certified.
+\item The solution sets on indices of equalities
+between these exponential expressions, even with
+algebraic scalar coefficients, are effectively
+Presburger, as are fixed-modulus congruences for
+integer-valued expressions (Images, Section 2).
+\item Given a finitely generated multiplicative subgroup
+$\Gamma\subset\A^\times$, a fixed $h$ and nonzero
+algebraic slopes $d_i$, a computable length $N$
+suffices to ensure that among $N$ consecutive integers
+$y$ there is one for which every $d_i y+e_i$ avoids
+sums of at most $h$ elements of $\Gamma$, uniformly in
+the offsets $e_i$ (Images, Section 3).
+\end{enumerate}
+The arithmetic inputs to these results include the
+effective subspace theorem of
+\href{https://alpo.ge/statements_only.tar.gz}{Alp\"oge and Claude},
+and OpenAI's
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{Schanuel theorem}
+and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{effective mixed Zilber--Pink theorem},
+as specified in Images, Section 1. Only the first
+number-theoretic input is needed for the uniform
+collision calculation below.
+
+\section{A uniform bound independent of the translation}
+
+Pass to finitely many further progressions and finite
+exceptions to arrange that on each infinite progression
+every scalar trajectory in use is written
+\begin{equation}\label{prepared}
+                F(n)=c_F+\sum_i a_i\alpha_i^n ,
+\end{equation}
+with distinct nontorsion $\alpha_i$ and no torsion
+ratio between them. Here $n\ge0$ indexes the progression
+from its new origin. Remove terms with zero coefficient.
+This uses just computation of torsion among algebraic
+numbers. A nonconstant $F$ in this form is nonconstant
+on every nontrivial arithmetic progression, by
+Vandermonde independence.
+
+\begin{lemma}\label{finite}
+Fix a nonconstant $F$ and an arbitrary $G$ in
+\eqref{prepared}, and nonzero rational $a,b$.
+There is a computable $H$ such that for every
+$d\in\C$ either $d=a c_F+b c_G$, or
+\[
+         \#\{n\in\N : \exists m\in\N,\
+                         aF(n)+bG(m)=d\}\le H .
+\]
+At the exceptional translation the set of indices
+in the display is effectively Presburger. A similar
+bound holds for $aF(n)=d$ at all translations.
+\end{lemma}
+\begin{proof}
+Compute a semilinear description of
+\[
+         aF(n)+bG(m)=aF(n')+bG(m').
+\]
+Each linear set has the form $w+\sum_j t_j v_j$
+in the four coordinates, with $t_j\in\N$.
+After substitution the equality holds for every
+integer tuple $t$, extending the root formulas
+to negative arguments. Indeed on $\N$ an identity
+between sums of powers with nonzero bases holds
+on $\Z$ by the invertible recurrence, and we may
+extend one coordinate at a time.
+
+Fix one representation $(n',m')$ of $d$, if any.
+On a single linear set two possible values of $n$
+at these same $(n',m')$ give a difference vector
+of the parameters. Moving along that direction
+with arbitrary integer step $u$ yields an identity
+\[
+               aF(n+k u)+bG(m+l u)=d\qquad(u\in\Z)
+\]
+with $k\ne0$. Then $l\ne0$ since $F$ is nonconstant
+on progressions. Neither varying sum has a constant
+base except its indicated constant term. Comparing
+the coefficient of $1^u$ proves $d=a c_F+b c_G$.
+Thus away from that translation one can take $H$
+equal to the number of linear sets. At the exceptional
+translation use the same equality result and projection
+on indices. For $aF(n)=d$ use $G=0$ and observe
+that even the displayed identity is impossible.
+\end{proof}
+
+The bound also works for a finite union of sources
+by summing their bounds and keeping their exceptional
+translations separately. It does not require a growth
+condition on the trajectory. The exceptional
+translation is algebraic and comparison with an
+integer linear form is either false or comparison
+with a fixed computable integer.
+
+
+\section{The residual interval test}
+
+To state what survives without monotonicity, allow
+a fresh predicate for each trajectory coordinate
+$F$ and fixed arithmetic progression $P\subseteq\N$
+of the form
+\begin{equation}\label{miss}
+                  F(P)\cap [A,B]=\varnothing
+\end{equation}
+on two value variables. We may use unbounded intervals
+and may substitute value terms for finite endpoints.
+These extra predicates will occur only positively.
+
+\begin{theorem}\label{red}
+For arbitrary simple trajectories the sentence problem
+in Theorem~\ref{decision} reduces effectively to
+existential sentences over $\B^<$ with arbitrary
+unordered definable predicates and the additional
+tests \eqref{miss}. The same elimination works with
+free variables. In fact all atoms independent of $y$
+may already use $\B^<$ and unordered definable tests,
+and arbitrary value terms independent of $y$ may
+occur as offsets.
+\end{theorem}
+
+\begin{proof}
+We eliminate the nonexistence of a violating $y$.
+Put the violation into disjunctive normal form.
+Take one conjunction at a time, requiring that it
+have no solution in $y$. Cases where an independent
+condition fails are immediate. Otherwise the order
+conditions, equalities and disequalities yield a
+finite list of intervals on integers, possibly
+empty or unbounded. For instance choose the active
+lower and upper inequalities and split away finitely
+many forbidden points. Clear fixed denominators and
+compute integer endpoints by fixed residue cases,
+using extra existential values for exact quotients.
+Likewise, for congruence tests, choose residues of
+the offsets and treat each possible residue of $y$
+by the substitution $y=r+D u$. Rename $u$ as $y$.
+All transformed trajectory tests still have affine
+arguments with fixed slopes. Thus fix a single
+interval and the trajectory tests on it.
+
+If no positive trajectory condition involves $y$,
+choose on every negative condition one coordinate
+with nonzero slope. All possible values of these
+coordinates lie in the sums of boundedly many elements
+of one fixed finitely generated multiplicative group,
+including the finitely many exceptional values as
+needed. By uniform avoidance, every interval containing
+at least a fixed computable number of integers has
+a solution. For shorter intervals test each of the
+boundedly many points, using the unordered range
+predicates. Empty intervals always give the required
+nonexistence.
+
+Suppose a positive condition involves $y$. Split its
+range into prepared sources and finite exceptions,
+requiring nonexistence on each. In a source fix a
+coordinate with nonzero slope $a$, writing
+\begin{equation}\label{scan}
+                   a y+e=F(n),\qquad n\ge0 .
+\end{equation}
+For a constant $F$ or a single exceptional tuple
+there is at most one candidate $y$, handled as
+before. In the remaining case $F$ is nonconstant.
+Test $F(n)\equiv e\bmod |a|$ by a fixed Presburger
+condition on $n$, splitting on the residue of $e$.
+Substitute $y=(F(n)-e)/a$ throughout and clear
+fixed denominators. The interval becomes one on
+$F(n)$ with endpoints given by the offsets.
+For the other coordinates of the positive source
+we have conditions
+\[
+                           A(n)=d
+\]
+with $A$ a fixed simple sequence and $d$ depending
+on the offsets. Reprepare $A$ on progressions if
+necessary. Such a test is either independent of $n$
+on the progression, or has uniformly bounded support
+by Lemma~\ref{finite}.
+
+For any further trajectory test, treat each prepared
+source of that test separately. Its satisfaction is
+the existence of an index $m$ with
+\begin{equation}\label{matrix}
+            a_i F(n)+b_i G_i(m)=d_i\qquad(1\le i\le k)
+\end{equation}
+for fixed $b_i\ne0$, possibly constant $G_i$, and
+at least one $a_i\ne0$. If all $a_i$ vanish the
+test is independent and may be handled before
+this step. Again finite exceptions are covered
+by constant trajectories. Split according to
+which rows with $a_i\ne0$ have their exceptional
+translation. Any other such row bounds the number
+of possible $n$ uniformly. If all of them have
+exceptional translations, the rows with $a_i=0$
+still have to be included. For constant $G_i$
+they are parameter-only tests. For nonconstant
+$G_i$ they confine $m$ to a uniformly bounded
+number of possibilities by the last assertion of
+Lemma~\ref{finite}. For each such $m$ one row with
+$a_i\ne0$ then bounds $n$ by the same assertion.
+In the only remaining case all rows depending on
+an index have fixed algebraic right sides. Projection
+of \eqref{matrix} to $n$ is then a fixed effective
+Presburger condition.
+
+For every test found to have bounded support, guess
+the number of its true indices through the computed
+bound and choose that many distinct indices
+existentially. Certify the list is exact by one
+unordered definable predicate on these choices and
+the offsets. Indeed the defining test, even including
+the quantification over $m$, uses only equalities
+on the value sort and Presburger conditions on
+indices. The assertion that it holds precisely
+at the named indices is also unordered. Thus at
+every guessed exception the whole conjunction is
+decided by unordered tests together with the interval
+condition, and we can require its failure directly.
+This argument handles a test with either sign.
+
+Off the guessed exceptions, all surviving index
+conditions together give a fixed Presburger pattern
+$P$, after the finite case splits. It remains to
+test that no element of $P$ outside a list of
+at most $H'$ indices yields a value of $F$ in the
+required interval. Here a detail matters. Deleting
+an arbitrary interior index is not a fixed progression
+operation. However if a value occurs both on and
+off the list, the off-list occurrence is still
+forbidden. For each listed index $n_i$, certify
+by an unordered predicate whether any unlisted
+$n\in P$ has $F(n)=F(n_i)$. Keep as removable
+only the values with no such other occurrence.
+Sort the bounded list of removable values and
+split the interval into its subintervals after
+deleting precisely these values, using finite
+order cases. Require that on each remaining
+subinterval $F(P)$ be absent. Splitting $P$ into
+a finite set and finitely many fixed arithmetic
+progressions gives exactly \eqref{miss} and
+finite tests. Thus every new predicate occurs
+positively. All choices used existentially can
+be moved to the front over the finite conjunctions
+and disjunctions. This proves the reduction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{decision}]
+Split each progression in \eqref{miss} again by the
+monotonicity partition. On a strictly increasing
+infinite progression, reindex from zero and write
+$U_j$ for the resulting values. They tend to
+positive infinity by integrality. For a nonempty
+finite interval $[A,B]$, absence is equivalent to
+\[
+               B<U_0\quad\text{or}\quad
+             \exists j\ge0\quad U_j<A\ \land\ B<U_{j+1}.
+\]
+One-sided intervals are immediate, and for decreasing
+progressions negate values and reverse the endpoints.
+Constant and finite pieces only require direct
+comparisons. The resulting formula is existential
+over $\B^<$ with unordered definable predicates.
+The stated result of Images decides it. Relativizing
+all value variables and each range to $\N$ adds
+only linear tests.
+\end{proof}
+
+The same decision applies to arbitrary finite
+conjunctions of separate one-variable universal
+challenges after a common existential block. For
+example two independent scanned integers whose tests
+are combined by Boolean operations but never occur
+together in an atom still reduce to this problem
+by disjunctive normal form on violations. In contrast,
+coupled challenges can observe a difference between
+two unrelated positions.
+
+\end{document}

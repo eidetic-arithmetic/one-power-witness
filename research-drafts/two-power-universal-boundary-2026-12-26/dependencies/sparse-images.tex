@@ -1,0 +1,826 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\title{Addition with images of exponential maps\\
+\large Full decision without order, arbitrary existential tests with order,
+and a sharp rank threshold}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Expand the additive group of the integers by images of
+integer-valued multivariate simple exponential polynomials
+on Presburger sets. We decide its full first-order theory.
+We also decide the existential theory with order, allowing
+negative occurrences of image predicates and even arbitrary
+predicates defined in the original unordered structure.
+These results hold for maps of several outputs and do not
+require increasing, injective or one-parameter enumerations.
+
+With order, the full theory remains decidable at
+multiplicative rank one. At rank two there is a single
+unary predicate, the range of one bivariate simple
+recurrence with $O(\log^2 X)$ values up to $X$, for which
+an existential block followed by one universal integer
+is recursively enumerable complete. The positive results
+use the difference between representing a value and
+avoiding a family of representations. A translated pattern
+in a sum of multiplicative groups loses an entire summand
+when we separate its constant and varying parts.
+\end{abstract}
+
+\section{The languages}
+
+Use a value sort $V=(\Z,+,-,0,1)$ and a separate
+index sort $I=(\Z,+,-,0,1,<)$ with Presburger arithmetic.
+We allow congruence predicates at fixed moduli on both
+sorts. Let $\mathcal B$ denote this structure with
+finitely many named maps $f:I^r\to V$ of the following
+form. On each part of a finite Presburger partition
+of $\Z^r$ the map is
+\begin{equation}\label{map}
+               f(n)=\sum_{i=1}^k c_i
+                              \prod_{j=1}^r \alpha_{ij}^{n_j},
+            \qquad c_i\in\A,\quad\alpha_{ij}\in\A^\times .
+\end{equation}
+The outputs must be integers. This condition is decidable.
+Use tuples of such maps for vector outputs. The word
+\emph{simple} refers to the absence of extra polynomial
+factors in the indices. Let $\mathcal B^<$ add order to
+the value sort. The rank of a presentation is the
+multiplicative rank modulo torsion of the group generated
+by all bases $\alpha_{ij}$ together. The coefficients are
+not counted in this rank.
+
+\begin{theorem}\label{main}
+Uniformly over all finite presentations the following
+hold.
+\begin{enumerate}
+\item The full first-order theory of $\mathcal B$ is
+decidable. Every definable relation on index tuples
+is effectively Presburger.
+\item The existential theory of $\mathcal B^<$ is
+decidable even with new atomic predicates for arbitrary
+relations defined by given first-order formulas of
+$\mathcal B$. Both signs of these predicates are allowed.
+\item At rank at most one the full first-order theory
+of $\mathcal B^<$ is decidable, and its induced relations
+on the index sort are effectively Presburger.
+\end{enumerate}
+\end{theorem}
+
+In particular one can forget the index sort entirely
+and expand the integers by relations of the form
+\begin{equation}\label{image}
+                  R=\{(f_1(n),\ldots,f_a(n)):n\in D\},
+                                  \qquad D\text{ Presburger}.
+\end{equation}
+These are definable in $\mathcal B$. They include the
+value sets of arbitrary integer simple linear recurrences,
+even when oscillations prevent eventual monotonicity,
+and the simultaneous readings of products
+$A_1^{n_1}\cdots A_r^{n_r}$ of diagonalizable integer
+matrices in a specified order. The matrices need
+not commute. Split off exponent zero for any singular
+matrix. Fixed polynomial combinations of readings
+are allowed because products of the expressions
+\eqref{map} have the same form.
+
+\begin{theorem}\label{hard}
+There is a fixed $S\subset\N$ which is the range on
+$\N^2$ of one integer-valued expression \eqref{map}
+of rank two. It has $O(\log^2(2+X))$ values up to $X$
+and membership is decidable in deterministic polynomial
+time in the binary input length. Truth in
+$(\Z,+,-,0,1,<,S)$ of sentences with prefix
+\[
+                        \exists x_1\cdots x_h\ \forall y
+\]
+is recursively enumerable complete, even for some fixed
+$h$. Thus all three boundaries in Theorem~\ref{main}
+matter, including the number of universal variables on
+the ordered side.
+\end{theorem}
+
+The two sorts keep track of whether an argument of an
+exponential is itself available as a value. They have
+no named identification. In the one-sorted language
+of \eqref{image}, one can ask whether a given value is
+a power of two. This alone does not supply the function
+taking a named integer $x$ to $2^x$.
+
+\paragraph{Context and dependencies.}
+Compare Hieronymi, Reitmeir and Wang,
+\href{https://arxiv.org/abs/2602.19602}{\emph{Axiomatizations
+of Presburger Arithmetic With Predicates For Powers}},
+on the unordered theory with several power predicates
+and decidability with two, and Karimov, Luca, Nieuwveld,
+Ouaknine and Worrell,
+\href{https://arxiv.org/abs/2407.05191}{\emph{On the
+Decidability of Presburger Arithmetic Expanded with Powers}},
+on the existential ordered problem with two power predicates
+and undecidability with three alternating blocks.
+The companion \href{alternation.pdf}{\emph{One alternation
+at a single rotation}} (Alternation) gives existential
+decision for any finite list of powers and increasing
+simple recurrence ranges. The two-block lower bound here
+uses a different unary set from the two individual power
+predicates.
+
+For the equality calculations we use the announced
+effective subspace theorem of
+\href{https://alpo.ge/statements_only.tar.gz}{Alp\"oge
+and Claude}, \texttt{EffectiveSubspace.lean}. Alternatively
+one can use the finite covering theorem of
+\href{mixed.pdf}{\emph{Intersections of mixed exponential
+groups}} (Mixed). The general ordered existential result
+also uses \href{semisimple.pdf}{\emph{Semialgebraic
+reachability for commuting semisimple dynamics}}
+(Semisimple), whose inputs include OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1, and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective
+Zilber--Pink for mixed Shimura varieties}}, Theorem
+7.6(i)--(ii) with setting R and Lemma 7.1. The rank-one
+ordered argument and the hardness construction need only
+classical inputs.
+
+
+\section{Arithmetic on the indices}
+
+\begin{lemma}\label{integer}
+The integer-output condition is decidable. For every
+fixed modulus the residues of an integer-valued map
+are effectively Presburger on its domain.
+\end{lemma}
+\begin{proof}
+Write each domain as a finite union of linear sets
+$n=n_0+\sum_{j=1}^s t_j v_j$, $t\in\N^s$, by the
+semilinear description of Presburger sets. On each
+substitute the parameters, combine equal characters
+and remove zero coefficients. The resulting function
+has the form
+\[
+                g(t)=\sum_{i=1}^l b_i \chi_i(t)
+\]
+with distinct characters on $\N^s$. They are linearly
+independent by the usual independence of characters,
+or by successive univariate Vandermonde systems.
+
+Suppose all outputs are integral. The complex vector
+space spanned by all forward translates of $g$ is
+exactly the span of these $l$ characters, again by
+independence applied to the translating parameter.
+Choose $l$ evaluation points giving injective evaluation
+on this space. The additive group spanned by the
+forward translates then embeds in $\Z^l$. It is
+finitely generated free, of rank $l$, and invariant
+under each coordinate shift. Thus every
+$\chi_i(e_j)$ is an algebraic integer, as an eigenvalue
+of such a shift in a lattice basis.
+
+Conversely test that condition first. If it holds,
+each coordinate shift has a known monic integral
+annihilator, for example the product of the minimal
+polynomials of its listed eigenvalues. The initial
+box with side lengths the orders of these recurrences
+then determines the rest by integral operations.
+Check integrality in this finite box. Modulo a given
+integer the box translates deterministically by each
+coordinate shift on a finite state set. The commuting
+shifts on the reachable states yield an effective
+eventual period in each coordinate, by taking powers
+of finite transformations. Return to the original
+domain by Presburger projection. Empty sums are
+constant zero.
+\end{proof}
+
+One may also allow data in the field $\E$ of isolated
+exponential constructions of Mixed. In that case
+test first for algebraic integrality of degree at most
+$l$ of each active $\chi_i(e_j)$ by rational relations
+on powers through degree $l$. This degree bound is
+necessary by the lattice argument. Under integrality
+of all outputs, the coefficients $b_i$ are then
+algebraic by solving the nonsingular evaluation system.
+Thus the restriction to any linear set with integral
+outputs has an effective algebraic presentation in
+its own parameters.
+
+\begin{lemma}\label{zero}
+Any linear equality on a finite list of the maps
+\eqref{map}, with any shared Presburger parameters,
+defines an effectively Presburger set. The same
+holds before requiring the maps to be integer valued.
+\end{lemma}
+\begin{proof}
+It suffices to compute the zero set of
+$\sum_{i=1}^l x_i$ with
+$x_i=c_i\chi_i(n)$, $c_i\ne0$, on the full lattice
+$\Z^r$. Restrictions and projections then use
+Presburger operations. We recall the effective
+subspace argument in \href{shells.pdf}{\emph{The
+full set of critical errors in simultaneous
+approximation}}, Section 4, allowing all bases to
+be units outside a fixed finite set of places.
+
+Use induction on $l$. Zero or one term is immediate
+and two terms require only a multiplicative equation
+on integers. These are solved by ordinary algebraic
+number theory. In a common number field take the
+prime ideal valuations of the bases and target, then
+solve in the ordinary unit group, including the
+torsion congruence.
+
+For $l\ge3$ fix a field containing the data and a
+finite set of places including the infinite ones
+and all places at which any base or coefficient is
+not a unit. At a solution use the vector
+$X=(x_1,\ldots,x_{l-1})$ with the $l$ forms consisting
+of its coordinates and their negative sum $x_l$.
+At each chosen place omit one form with largest
+absolute value at $X$. The remaining forms give
+a basis. Use products weighted by the local degrees
+divided by the field degree. Before normalizing the
+forms by the local max norm of $X$ the product is
+exactly $H(x_1:\cdots:x_l)^{-1}$ by the product
+formula. After normalization it is at most
+$H(X)^{-l}$, for absolute projective heights.
+There are finitely many choices of the omitted
+forms. Apply the effective subspace theorem in
+dimension $l-1$ with saving one, in the form of
+\texttt{exists\_hyperplane\_of\_singleBound} described
+in the cited Section 4.
+
+For the bounded-height alternative enumerate a
+finite list of possible values of $x_1/x_2$ in the
+fixed field. For each value impose that ratio and
+substitute it to shorten the original sum. Each
+exceptional hyperplane supplies a nontrivial relation
+among the first $l-1$ terms. Impose the relation
+and use a multiple of it to eliminate one term from
+the original sum. Both resulting equalities have
+shorter expressions. Their intersection is exact
+and induction applies. This proves the lemma.
+\end{proof}
+
+\section{How to avoid all representations}
+
+Fix a finitely generated subgroup
+$\Gamma\subset\A^\times$ containing $-1$. Let $\Sigma_k$
+be the sums of \emph{at most} $k$ members of $\Gamma$,
+including zero by the empty sum.
+
+\begin{lemma}\label{runs}
+For each fixed $d\in\A^\times$ the lengths of arithmetic
+progressions of step $d$ in $\Sigma_k$ are bounded.
+\end{lemma}
+\begin{proof}
+Induct from $k=0$. Suppose there are arbitrarily
+long progressions. For each fixed $h$ there are then
+infinitely many starts $x$ with
+\[
+                            x+j d\in\Sigma_k
+                                  \qquad(0\le j<h),
+\]
+by sliding inside longer progressions. For one choice
+of term counts there are still infinitely many starts.
+Write each summand as a product of generators to
+integer powers, putting all the exponents in one
+tuple $n$. Let $F_j(n)$ be the resulting sums.
+The equations
+\[
+                     F_j(n)-F_0(n)=jd\qquad(0\le j<h)
+\]
+define a Presburger set by Lemma~\ref{zero}.
+On one linear set in its semilinear description
+$F_0$ takes infinitely many values.
+
+Write the sums on that set as functions of independent
+nonnegative integer parameters. By character independence
+the nonconstant characters, with their combined
+coefficients, are the same for every $F_j$. At least
+one such character occurs since $F_0$ varies. Thus
+in each $F_j$ at most $k-1$ original summands can be
+constant. Their sums form a progression of length
+$h$ and step $d$ in $\Sigma_{k-1}$, contradicting
+induction for large $h$.
+\end{proof}
+
+\begin{lemma}[Uniform avoidance]\label{avoid}
+Given nonzero algebraic slopes $d_1,\ldots,d_l$ one
+can compute $N$ such that for every choice of
+$b_1,\ldots,b_l\in\C$ some $0\le j<N$ satisfies
+\[
+                          b_i+j d_i\notin\Sigma_k
+                                           \quad(1\le i\le l).
+\]
+\end{lemma}
+\begin{proof}
+If the conclusion fails then arbitrarily long initial
+segments can be colored in $l$ colors so that two
+positions $j,j'$ of color $i$ satisfy
+\[
+                        d_i(j-j')\in\Sigma_{2k}.
+\]
+Use as color any failed avoidance. Even this weaker
+coloring condition cannot hold for arbitrarily long
+segments. Otherwise by compactness there is such a
+coloring of $\N$. Fix one occurrence $j_i$ of every
+used color. Every $j$ of that color belongs to
+$j_i+d_i^{-1}\Sigma_{2k}$. Enlarge $\Gamma$ by the
+finitely many slopes and nonzero $j_i$. Now $\N$
+is contained in the new $\Sigma_{2k+1}$, contradicting
+Lemma~\ref{runs}. Search for a length with no such
+coloring, testing each finite difference by
+Lemma~\ref{zero}. The case of no slopes uses $N=1$.
+\end{proof}
+
+The offsets in this lemma need not come with any
+arithmetic or size information. This uniformity
+will allow a residue class or a short path within
+a polyhedron to avoid all possible witnesses to a
+negated image predicate.
+
+
+\section{Transferring quantifiers to the indices}
+
+We give a general elimination statement to separate
+the logical and arithmetic inputs. A formula will
+be called bounded to the indices when all its
+quantifiers are over the index sort. Free variables
+in both sorts are allowed. A value term has the form
+\[
+                           a\cdot x+F(t)
+\]
+with $x$ the value variables, $a$ a fixed integer
+vector and $F$ an integer linear combination of named
+maps on index terms and constants.
+
+\begin{theorem}\label{elim}
+Every formula of $\mathcal B$ is effectively equivalent
+to one bounded to the indices. The same holds for
+$\mathcal B^<$ with its order comparisons retained.
+More generally these conclusions hold for any index
+structure with maps to the additive integers, provided
+that in the unordered case any finite union of translates
+of their linear combination ranges can be avoided in
+each infinite arithmetic progression. The ordered
+elimination needs no avoidance assumption.
+\end{theorem}
+\begin{proof}
+Eliminate an innermost value quantifier, negating
+as needed. Thus consider $\exists y\,\varphi$ with
+$\varphi$ bounded to the indices. Rename bound index
+variables apart. Choose the residue of $y$ modulo
+a common multiple $D$ of all moduli occurring in
+congruences, and remove $y$ from those congruences.
+
+First suppose there is no order. Consider the atoms
+\begin{equation}\label{equal}
+                   a y+B(x,t)=0,\qquad a\ne0 ,
+\end{equation}
+where $t$ includes any locally quantified index
+variables in the atom. If $y$ makes one of these
+equalities true for \emph{some} assignment of its
+local index variables, use fresh existential index
+variables for that assignment. Substitute
+$y=-B(x,t)/a$ in the original formula using these
+fresh variables, requiring integrality and the chosen
+residue. Clear the fixed denominators. We have only
+added index quantifiers. The original local variables
+keep their scopes and quantifiers.
+
+In the other case every such atom is false for
+every assignment. Replace all of them by false.
+For fixed free parameters a $y$ in the prescribed
+residue class avoiding every equality exists by
+Lemma~\ref{avoid}. Indeed the terms arising from
+varying indices belong to $\Sigma_k$ for a common
+$k$ and a finitely generated group enlarged by the
+finitely many nonzero coefficients, fixed integer
+multipliers and $-1$. Terms depending only on the
+free values give the arbitrary offsets. More generally
+this uses just the avoidance hypothesis with the
+fixed nonzero coefficients cleared, or absorbed in
+the slopes of the progressions. Taking the disjunction
+over all cases eliminates this quantifier.
+
+In the ordered language consider all real cuts
+$-B(x,t)/a$ from comparisons and equalities as in
+\eqref{equal}, taking every assignment of the local
+indices. They form a subset of a single rational
+grid of bounded denominator. Suppose first that
+there is a cut at or below a witnessing $y$. Take
+the largest such cut $c$ and replace $y$ by the
+first integer in its residue class strictly above
+$c$ if $y>c$, or keep it if $y=c$. This preserves
+every comparison under every assignment. If there
+are only cuts above $y$, use the last integer of the
+residue class strictly below the least such cut.
+Thus we need test only integers within $D$ of some
+cut, unless there are no cuts, in which case a
+residue representative suffices. For each candidate
+atom choose fresh index variables as before and
+substitute
+\[
+                          y=(-B(x,t)+j)/a,
+                         \qquad |j|\le |a|D
+\]
+with integrality and the residue checked. No
+minimality test on an index assignment is necessary,
+since each substitution is tested against the
+original formula. Iteration completes the elimination.
+\end{proof}
+
+In the general unordered statement, linear combination
+ranges are understood to include fixed rational
+coefficients, equivalently allowing a fixed integer
+to multiply the progression being tested. For
+\eqref{map} this makes no difference.
+
+\begin{proof}[Proof of Theorem~\ref{main}(1)]
+After elimination every remaining value equality
+or congruence with no free value variables becomes
+Presburger in the index variables by Lemmas
+\ref{integer} and \ref{zero}. Use Presburger
+elimination on the result. Fixed value parameters
+can of course be named by integers.
+\end{proof}
+
+This yields a general transfer of full theories.
+For example the index sort in part (1) can itself
+be expanded by arbitrary given automatic relations
+in a common automatic presentation of Presburger
+arithmetic. Every remaining test coming from the
+values is then still automatic, so the full
+unordered theory remains decidable. More generally
+any decidable expansion of the index theory works
+with the same fixed maps.
+
+For the ordered language Theorem~\ref{elim} shows
+that the full problem is equivalent to the full
+index theory expanded by all comparisons of integer
+linear combinations of the map values, including
+congruences. This equivalence is effective in both
+directions since these tests are themselves expressible
+in the original language.
+
+\begin{proof}[Proof of Theorem~\ref{main}(3)]
+It suffices to show that the ordered index comparisons
+are Presburger. Use the linear-set parametrization
+of Lemma~\ref{integer} for each comparison. The
+active bases after combination are still in a group
+of rank at most one. A finite group gives periodic
+terms. If all bases have modulus one, the outputs
+are bounded integers, hence a finite disjunction of
+equalities suffices. Even without the general arithmetic
+input these bounded maps are Presburger. The active
+characters occur with all Galois conjugates, by
+uniqueness on the monoid and rationality of the
+outputs. Their coordinate bases are algebraic integers
+by Lemma~\ref{integer} and all their conjugates have
+modulus one, so they are roots of unity by Kronecker.
+
+Otherwise take an active base $\gamma$ of modulus
+different from one. Its conjugate is also active by
+reality and uniqueness. Rank one gives a nonzero
+relation between $\gamma,\bar\gamma$ modulo torsion,
+and comparison of absolute values forces the two
+exponents to be opposite. Hence $\gamma/\bar\gamma$
+is torsion and all phases in the rank-one group
+are torsion. Split into residue classes to remove
+them. The magnitudes are integral powers of a common
+real algebraic $\rho>1$ after adjoining a common
+root if needed. These calculations are effective by
+multiplicative relations.
+
+A remaining test asks for the sign of a sum
+$\sum_j c_j\rho^{L_j(t)}$ with real algebraic
+coefficients and integer affine exponents. Partition
+by a weak order on the exponents, merging equal
+exponents and dropping zero coefficients. If the
+gap below the largest is greater than a fixed
+computable constant, the first coefficient determines
+the sign by dominance. Otherwise split by the
+finitely many possible gaps and merge the top
+two terms exactly. Induction on the number of terms
+gives an effective Presburger partition, as in
+Alternation, Section 6. This proves (3).
+\end{proof}
+
+
+\section{Adding order to arbitrary unordered predicates}
+
+We prove part (2) of Theorem~\ref{main}. Simply using
+the ordered elimination would introduce index
+quantifier alternations in sign tests. The special
+role of the outer existential variables lets us
+keep every unrestricted index quantifier inside
+Presburger arithmetic.
+
+\begin{proof}[Proof of Theorem~\ref{main}(2)]
+Expand the definitions of all named unordered
+predicates. After finite Boolean splitting and
+treating strict integer inequalities by shifts
+of one, it suffices to decide
+\begin{equation}\label{feas}
+      \exists t\in I^s\ \exists x\in\Z^d\qquad
+           A x\le F(t)\quad\land\quad\varphi(x,t)
+\end{equation}
+where $A$ is fixed integral, $F$ is a list of value
+terms depending only on $t$, and $\varphi$ is an
+arbitrary unordered formula. Eliminate the bound
+value variables of $\varphi$ by Theorem~\ref{elim}.
+Choose $x$ modulo a common modulus $D$ for the
+congruence atoms, removing $x$ from them. The
+remaining atoms in which $x$ occurs have the form
+\begin{equation}\label{dynamic}
+                   a_i x=G_i(t,n),
+\end{equation}
+where $n$ denotes local index variables in that atom.
+
+Guess which atoms \eqref{dynamic} can be met by
+\emph{some} assignment of their local indices for
+the chosen $x,t$. For each such atom introduce fresh
+existential witnesses $n_i$ and impose the exact row
+$a_i x=G_i(t,n_i)$. In $\varphi$ replace the atom by
+$G_i(t,n_i)=G_i(t,n)$. For all other atoms put false
+in $\varphi$ and retain the avoidance requirements
+\begin{equation}\label{avoidrows}
+                    a_i x\ne G_i(t,n)\quad\text{for all }n .
+\end{equation}
+The rewritten $\varphi$ is Presburger on the
+indices by Lemmas~\ref{integer} and \ref{zero},
+even with arbitrarily nested local quantifiers.
+Write $t$ again for all existential index variables.
+All right sides in \eqref{avoidrows} belong to one
+fixed $\Sigma_k$ as in Section 3.
+
+Here is a uniform choice of a slack threshold $H$.
+For every subset of the inequality rows consider
+the matrix $B$ formed from that subset and the
+imposed exact rows. On $\ker B$ consider the
+avoidance rows $a_i$ that are nonzero there.
+Choose
+\[
+                v\in D\Z^d\cap\ker B,\qquad a_i v\ne0
+                       \quad\text{for all such rows}.
+\]
+This is possible by avoiding finitely many proper
+rational hyperplanes. Use zero if there are no such
+rows. Take $N$ from Lemma~\ref{avoid} with the
+nonzero slopes $a_i v$. Choose a common $H$ over
+the finitely many cases with
+\[
+                         H>N\|A v\|_\infty .
+\]
+
+Now split the inequalities in \eqref{feas} into
+those of slack below $H$, with their integer slacks
+specified exactly, and the others with slack at least
+$H$. Take $B$ above using the former subset.
+Write the resulting equalities as $Bx=J(t)$.
+For every avoidance row vanishing on $\ker B$,
+express $a_i$ as a rational combination of the rows
+of $B$. Thus $a_i x$ has a specified value in terms
+of $J(t)$ alone. Testing \eqref{avoidrows} now
+requires only Presburger arithmetic by clearing
+denominators and using Lemma~\ref{zero}.
+
+The other avoidance rows can be dropped in this
+case. Indeed from any integer solution of the
+remaining system, all
+\[
+                        x,\ x+v,\ \ldots,\ x+(N-1)v
+\]
+obey the exact rows, the chosen congruences and
+the original inequalities by the slack bound.
+One of them avoids $\Sigma_k$ on all the moving rows
+at once. The new point need not keep the auxiliary
+slack classification. It satisfies the original
+problem, and conversely every original solution
+gave one of the cases.
+
+Finally eliminate $x$ by ordinary Presburger arithmetic
+from the exact rows, slack tests and congruences,
+temporarily treating the integer-valued right sides
+as formal parameters. The result is a Boolean
+combination of linear comparisons and congruences
+in those parameters. Congruences and the earlier
+index conditions are Presburger. On every piece
+of the input formulas the remaining comparisons
+are semialgebraic tests on exponentials of affine
+forms in the existential indices, as in Semisimple,
+Theorem 1.1. Presburger constraints may be eliminated
+to linear conditions and fixed congruences, with
+the latter expressed by extra existential integers.
+That theorem decides the problem.
+\end{proof}
+
+In particular a negation of \eqref{image} does not
+require us to sort all outputs or find the two
+closest values on either side. The group argument
+handles even images with many variables and many
+different representations of a given value.
+
+\section{One universal value at rank two}
+
+We give an explicit unary construction. Put
+\[
+             \zeta=(3+4i)/5,\qquad Z_j=\zeta^j,\qquad
+             B=5^6,\qquad X_j=B^{j+1}\quad(j\in\N).
+\]
+Use two integer readings
+\[
+     C(T,u)=5^T\Re Z_u,\qquad D(T,u)=5^T\Im Z_u
+                                  \qquad(0\le u\le T).
+\]
+We will combine into one predicate the five unary
+sets given by
+\begin{align*}
+ \mathcal P &=\{X_j:j\in\N\},\\
+ \mathcal A &=\{X_j+5X_k+25X_{j+k}:j,k\in\N\},\\
+ \mathcal H_F&=\{X_T+5X_{T+u}+F(T,u):0\le u\le T\}
+                                        \quad (F=C,D),\\
+ \mathcal M&=\{X_T+5^T-C(T,u):1\le u\le T\}.
+\end{align*}
+All are ranges of bivariate expressions \eqref{map}
+on $\N^2$. For $\mathcal H_F$ take $T=v+u$ and
+for $\mathcal M$ take $u=w+1$, $T=v+w+1$.
+Use a dummy parameter for $\mathcal P$.
+All bases are in the multiplicative group generated
+by $5,3+4i$, since $(3+4i)(3-4i)=25$.
+
+\begin{lemma}\label{codes}
+With these unary predicates in ordered additive
+arithmetic, use $X_j$ as the code for $j$.
+Existential formulas suffice to test index order
+and addition and to retrieve $C(T,u),D(T,u)$
+as ordinary integers from $X_T,X_u$, $0\le u\le T$.
+\end{lemma}
+\begin{proof}
+Require codes to belong to $\mathcal P$ and compare
+them directly for order. The test
+$X_j+5X_k+25X_l\in\mathcal A$ says $l=j+k$
+by uniqueness of the three marked positions in
+base five, disjoint even when some indices coincide.
+
+Form $X_{T+u}$ by this addition test. For $F=C,D$
+require
+\[
+        10|v|\le X_T,\qquad
+                 X_T+5X_{T+u}+v\in\mathcal H_F .
+\]
+This is true of $v=F(T,u)$ since $5^T<X_T/10$.
+For uniqueness consider two representations of this
+shape with reading terms bounded in modulus by one
+tenth of their first markers. If $T<T'$, reduce
+modulo $5 X_{T'}$. The larger first marker gives
+a residue between $0.9X_{T'}$ and $1.1X_{T'}$.
+For the smaller first marker, the second marker
+is either a multiple of $5X_{T'}$ or at most
+$5 X_{T'}/B$. Its whole residue is therefore
+positive and at most $6.1 X_{T'}/B$. These are
+incompatible. With $T=T'$ distinct second markers
+are farther apart than the possible errors. Hence
+$u$ and the reading are forced as well.
+\end{proof}
+
+Consequently any fixed list of polynomial sign
+tests with rational coefficients on the phases of
+existential indices can be implemented with more
+existential variables. To see this, expand real and
+imaginary parts in $Z_j,Z_j^{-1}$. Each monomial
+becomes the phase at a signed integral sum of the
+indices. Split signs of these sums, form the absolute
+indices by addition and take an index $T$ above all
+of them. Multiplying the entire comparison by $5^T$
+allows every term, including constants, to be
+retrieved by Lemma~\ref{codes}. Clear the fixed
+rational denominators. Only additive arithmetic
+on the retrieved integers remains. For tests
+of bounded degree and a fixed number of indices
+the variable count is fixed even when the rational
+coefficients vary.
+
+The extra set $\mathcal M$ is used to test that
+$v\in[1,T]$ minimizes $|Z_u-1|$ for $1\le u\le T$.
+Retrieve $C(T,v)$ and $C(T,0)=5^T$ existentially.
+Use the condition
+\begin{equation}\label{challenge}
+   \forall y\quad
+    \big(y\in\mathcal M\ \land\
+              X_T\le y\ \land\ 10y\le11 X_T\big)
+             \ \Longrightarrow\
+                     y\ge X_T+C(T,0)-C(T,v).
+\end{equation}
+The intervals in the guard for different $T$ are
+disjoint, and the readings of $\mathcal M$ for this
+$T$ all lie in its interval. Since
+$|Z_u-1|^2=2(1-\Re Z_u)$ the test is exact. Any
+fixed number of these tests can share the same
+universal $y$.
+
+
+\begin{proof}[Proof of Theorem~\ref{hard}]
+We use the particular one-universal-time reduction
+of Alternation, Section 6. We specify the features
+needed here, since replacing arbitrary universal
+semialgebraic tests by \eqref{challenge} would
+require an additional argument. With the fixed
+algebraic rotation $\zeta$ that reduction encodes
+a fixed Diophantine system with a positive integer
+input. The existential part uses index addition and
+comparison and a fixed list of rational polynomial
+sign tests on phases. The varying input enters as
+a rational coefficient. The universal tests in its
+proof are exactly
+\begin{itemize}
+\item that $q$ be a record minimum of $|Z_u-1|$
+for $1\le u\le q$,
+\item a bound $c E^M<|Z_u-1|^L$ for $1\le u\le N$,
+where $E=|\Im Z_b|$, $c$ is a fixed positive integer
+and $L,M$ are fixed positive integers.
+\end{itemize}
+The first enforces primitivity of the calibrating
+denominator. The second, with the fixed logarithm
+measure in that paper, turns the approximate
+determinant comparisons into exact proportionality.
+All remaining tests, in particular (4)--(5) there,
+use only the existential part. The second universal
+test is equivalent to naming a minimizer on
+$[1,N]$ existentially, imposing its minimality,
+and checking the bound at that one index by a
+polynomial sign test. The minimizer exists since
+$N\ge1$. Thus Lemma~\ref{codes} and two instances
+of \eqref{challenge} give recursively enumerable
+hardness at the displayed prefix. Any fixed absolute
+values or square roots in the comparisons can be
+removed by sign cases and squaring.
+
+To combine the five unary sets $S_0,\ldots,S_4$
+take
+\[
+                           S=\bigcup_{j=0}^4(5S_j+j).
+\]
+Membership in $S_j$ becomes membership of the
+corresponding affine value in $S$. To realize $S$
+by just one bivariate expression, write $F_j(n,m)$
+for the five bivariate maps above. On $n\equiv j$
+modulo five use $5 F_j((n-j)/5,m)+j$. This
+interleaving is a single sum of the form \eqref{map}.
+Indeed in each term choose a fifth root of its first
+base to implement the division of the exponent and
+multiply by
+$5^{-1}\sum_{h=0}^4\exp(2\pi i h(n-j)/5)$ to select
+the residue. The resulting function is integer
+valued on $\N^2$. All bases lie in the divisible
+hull of $\langle5,3+4i\rangle$ modulo torsion,
+so its rank is at most two. A rank-one presentation
+would contradict Theorem~\ref{main}(3), hence the
+rank is two.
+
+Every value in the list is bounded below by a fixed
+positive multiple of its largest marker. Thus for
+values up to $X$ only $O(\log(2+X))$ choices of
+each relevant index need be checked. The dummy
+parameter can be ignored. This proves the counting
+bound and polynomial-time membership, since forming
+the indicated Gaussian integer powers now takes
+only polynomially many bits. Finally the upper
+recursively enumerable bound follows by enumerating
+existential witnesses and deciding whether there is
+a counterexample to the final test, an existential
+question by Theorem~\ref{main}(2).
+\end{proof}
+
+The range can alternatively be given by a single
+integer matrix reading
+\[
+                        v^{\mathsf T} A^n B^m u
+\]
+of fixed commuting diagonalizable integer matrices.
+Indeed the translation lattice in
+Lemma~\ref{integer} has an integral basis and the
+two shifts act on it by commuting integer matrices,
+diagonalizable on complexification in the character
+basis. Evaluation at zero and the original function
+give the integral row and column. This realizes the
+same rank-two example.
+
+\end{document}
+

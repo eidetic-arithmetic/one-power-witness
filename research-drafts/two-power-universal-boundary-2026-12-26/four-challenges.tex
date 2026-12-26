@@ -1,0 +1,895 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\spn}{\operatorname{span}_{\Q}}
+\newcommand{\scal}{\operatorname{sc}}
+\newcommand{\below}{\prec}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\emergencystretch}{1em}
+\title{Five is the first undecidable universal block\\
+\large Four simultaneous challenges in ordered addition with two power predicates}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix two multiplicatively independent integer bases greater than one
+and name the two sets of powers in ordered addition. For arbitrary
+existential blocks, four universal integer variables give a decidable
+theory. Five give recursively enumerable completeness. The positive
+result counts the rank of the positive power tests in each way of
+violating the matrix and includes a decision of infinitude of the
+outer solution set. We prove the four-variable assertion by replacing
+an entire limiting configuration of powers. The essential step is
+that a scale which was not explicitly represented by powers can
+interfere with a comparison only if at least three of the slots are
+in one gap. A dimension count then makes every nontrivial combination
+of the participating powers stay in that gap. The whole group can
+be moved freely while retaining all its signs. The argument uses
+simultaneous comparison of two powers at arbitrarily small relative
+sizes and protection of the intervals between a finite set of scales.
+\end{abstract}
+
+\section{The boundary}\label{s:boundary}
+Put $\pp_c=\{c^n:n\in\N\}$, where $0\in\N$. Use addition,
+order, constants, fixed congruences and the two unary predicates
+$\pp_a,\pp_b$ on values, for given integers $a,b>1$.
+\begin{theorem}\label{t:main}
+The $\exists^*\forall^4$ theory and its dual are decidable, over
+the integers or the natural numbers. In the existential-outer
+case this remains true with arbitrarily many universal integers
+provided that in each conjunctive alternative of a violation
+the rows of universal coefficients in the positive power literals
+have rank at most four. In this case one can decide whether the
+outer solution set is infinite and list it if finite.
+\end{theorem}
+
+\begin{corollary}\label{c:sharp}
+For multiplicatively independent bases the smallest length of
+a universal block giving undecidability after an arbitrary
+existential block is exactly five. The same answer holds for
+quantification over the powers themselves with just linear
+comparisons and prescribed bases. At five the problem is
+recursively enumerable complete, even with all variables after
+the first bounded by it.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{t:main} and the five-variable construction
+\cite[Theorem 1.1]{Five}. Membership in the recursively enumerable
+class for the unrestricted prefix follows by testing for a
+violation at each candidate witness by existential decision
+\cite[Theorem 1]{KLNOW}. For the bounded version one can use
+finite enumeration.
+\end{proof}
+
+No bound on the initial existential block is imposed in the
+decision theorem. In particular this boundary does not determine
+the minimum for \emph{one} existential power. If the bases are
+dependent the entire first-order theory is decidable by automata
+in a common base.
+
+The reduction of \cite[Section 2]{Two} uses the rank bound only
+to count power slots, so applies unchanged at four. For clarity,
+in one way of violating the matrix choose independent positive
+power rows and name their values. The remaining directions are
+linear, with finitely many negative power tests. A bounded
+arithmetic progression in a common free direction avoids all
+moving tests, since only logarithmically many positions per
+test are forbidden. Rows of small slack are held fixed. Presburger
+elimination and taking cuts at linear comparisons replace the
+outer integers by rational affine expressions in existential
+power slots. Membership tests on powers are eliminated by the
+pure powers lemma \cite[Lemma 1.3]{Two}. Residue progressions
+can replace the bases by positive powers of themselves. This
+reduction also lets one impose a power lower bound on an outer
+coordinate of either sign before testing infinitude.
+
+Consequently we work with multiplicatively independent bases
+and a tuple $x$ of existential powers, each with prescribed base.
+In addition to outer sign conditions, each clause prescribes
+allowed simultaneous sign vectors of finitely many rows
+\begin{equation}\label{e:rows}
+                  T(x)+\sum_{p=1}^l c_p P_p,\qquad l\le4 ,
+\end{equation}
+where $T$ is rational affine and the $c_p$ are rational.
+The $P_p$ run independently through powers in prescribed bases
+and a coefficient may be zero. All comparisons within the
+clause see the same tuple.
+
+Start a menu with $1,x$ and all fixed powers. Each round adds
+the two power floors of every rational linear combination
+of terms and arbitrary fixed shifts of the resulting exponents.
+Use $1$ below the initial value or exponent.
+\begin{theorem}[Finite testing]\label{t:menu}
+An outer witness exists if and only if every finite part of the
+menu admits a tuple $x$ satisfying the outer conditions and all
+clauses on every tuple of terms of their respective bases from
+that finite part. A sufficient finite part can be found effectively.
+\end{theorem}
+Testing a finite part uses only existential decision, by representing
+floors with powers and linear inequalities. Enumerate genuine
+witnesses and test for a violation in parallel with searching for
+a failing finite part. Theorem~\ref{t:menu} suffices for termination.
+In the successful case any finite part gives the correct existence
+answer. Passing a finite part does not require that this very tuple
+work on the whole domain.
+
+\paragraph{Proof strategy.}
+A limiting sequence of witnesses on finite parts gives scales
+of powers and of their linear combinations. There are two distinct
+problems. At one scale, the ratio of the two grids may have to be
+changed to a rational target for the placement argument. We must
+retain whole sign vectors, even when two very small slots interact.
+We do this in Section~\ref{s:one}. The other problem is which
+scales actually need anchors on the two grids. Marking the scales
+of all new differences repeatedly would have no evident stopping
+point. Sections~\ref{s:marks}--\ref{s:free} replace this infinite
+iteration by a finite rule and prove why it suffices at four.
+
+\section{Changing all the comparisons at one scale}\label{s:one}
+
+In this section use the grids $a^\Z,r b^\Z$ including negative
+exponents. Suppose $r$ is positive and irrational and $t$ is a
+fixed vector of reals such that $1,r,t_1,\ldots,t_m$ are linearly
+independent over $\Q$. Consider finitely many systems of rows
+\begin{equation}\label{e:local}
+          T(1,r,t)+\sum_{p=1}^l c_p P_p,\qquad l\le4 ,
+\end{equation}
+with $T$ rational linear and the powers in prescribed grids as
+above. A choice of shifts gives a sign vector for all rows of
+one system. Regard a sum of shifted powers as a formal pair of
+coefficients, on $1$ and $r$ respectively.
+
+\begin{lemma}[All integer shifts]\label{l:one}
+Arbitrarily close to $(r,t)$ there is a choice $(r^*,t^*)$
+with positive rational $r^*$ such that every sign vector at
+the new point occurs at the old one. In a zero row both choices
+of shifts give an identity in the formal coordinates $1,r,t$,
+with the same formal pair from the shifted powers. In particular
+a row vanishes for the new shifts at the new point if and only
+if it vanishes for those very shifts at the old point.
+One may require $r^*$ to avoid any additional fixed list of
+families of centers from \cite[Section 1]{Centers}.
+\end{lemma}
+
+\begin{proof}
+Here are the two arithmetic inputs. In a sum of at most four
+powers delete zero subsums from each base separately. A surviving
+single-base sum has magnitude at least a fixed positive multiple
+of its largest power, by \cite[Section 1]{Centers}. For a
+mixed sum whose two surviving groups could cancel, let the
+largest surviving $a$-power be $a^d$. The ratio for exact
+cancellation is a center in $\mathcal C_d$, in the notation of
+that paper, and the absolute sum is comparable to $a^d$ times
+the distance to that center. The two leading powers must be
+comparable for near cancellation. Include the families from
+every subset of the given rows' terms, every possible truncation
+of their same-base corrections and all pure two-slot slopes
+required below.
+
+Take $N\to\infty$, $D=\lfloor N/2\rfloor$ and $E\ge1$
+as in \cite[Section 2]{Centers}. Thus $E$ is fixed or tends
+to infinity, $E(\log N)^j=o(N)$ for every fixed $j$, and
+the distance of $r$ to $\mathcal C_d$ exceeds $a^{-d/2}$
+for $E<d\le D$. When $E\to\infty$, the finite height
+separation for $r$ in \cite[Theorem 1.1]{Window} holds with
+$g=3$, also with $E\log N$ in place of $E$.
+Choose $r^*=r^*(N)$ as in the rational selection there
+\cite[Section 2]{Centers}, with
+\begin{equation}\label{e:purge}
+ |r^*-r|<a^{-2D/3},\quad r^*\notin\bigcup_d\mathcal C_d,
+ \qquad \operatorname{dist}(r^*,\mathcal C_d)>a^{D/5-d}
+                  \quad(d>D).
+\end{equation}
+For the last assertion take $\theta=1/5$ in
+\cite[Theorem 2.1]{Centers}. Explicitly, use the grid
+of spacing $1/M$, $M=a^{2D}$. At $D<d\le D^4$ the removed
+intervals of radii $a^{D/5-d}$ discard
+$O(M D^2 a^{-4D/5}+D^{12})=o(Ma^{-2D/3})$ points by
+the covering estimate. At $d>D^4$ the lower bound
+$\exp(-O(D\log^3(2+d)))$ there still suffices. The removals
+for exact coincidences are unchanged.
+
+If $E\to\infty$, apply \cite[Theorem 1.1]{Window} as follows.
+For every subset of at most four slots and every choice of up to
+two of them whose substitution will leave at most two others,
+insert all shifts of the chosen slots of absolute value at most
+$\lceil E\log N\rceil$. Here omitting a slot from the subset
+sets its contribution to zero. Allow the remaining slots all
+shifts with the same upper bound and no lower bound. The
+coefficients of $1,r$ now have logarithmic heights $O(E\log N)$
+and the coefficients of $t$ and of the free slots belong to fixed
+finite lists. Include the fixed signs without any slots as well.
+The theorem gives new $t^*$ and a radius $\exp(-o(N))$ in
+the phase, so the chosen $r^*$ works. In these tests the inserted
+shifts do not move. An identity after substitution with the other
+two contributions unchanged is therefore an identity with the same
+total formal pair. We may take $t^*\to t$ along a subsequence by
+including a fixed rational box about $t$ in each application,
+then using a sequence of shrinking boxes and taking a diagonal
+sequence. If $E$ is fixed just take $t^*=t$.
+
+Suppose the conclusion still fails along a subsequence. Choose
+a failing system and tuple at every new point, keeping the system
+fixed. Pass to subsequences so that for each slot its logarithm
+divided by $E$ is bounded or tends to either infinity. Call those
+tending to positive infinity the high slots. For every row the
+sum on the high slots is either zero by separate same-base
+cancellation or has magnitude larger than $\exp(C E)$ for every
+fixed $C$ eventually. Indeed remove the separate zero subsums.
+In a mixed near cancellation the leading depth $d$ now has
+$d/E\to\infty$. For $d\le D$ the distance bound at $r$ and
+\eqref{e:purge} give magnitude $\gg a^{d/2}$, and for $d>D$
+they give $\gg a^{D/5}$. In all other cases dominance or the
+single-base lower bound suffices. Consequently high slots can
+be treated after the others. Use the shifts within each base
+up to a common translation, and choose the two translations
+to give the same signs of \emph{all} high sums at the old ratio.
+Exact zeros here have both formal coefficients zero. The other
+signs impose an open interval on a single ratio. Irrational
+rotation realizes that interval with both translations arbitrarily
+large. Taking a smaller interval with closure inside it ensures
+dominance over the other terms, however large those fixed choices
+are for the tuple in question. A single base just needs one
+translation.
+
+It remains to match the system with all high terms omitted.
+When $E\to\infty$ and at least two of the remaining slots have
+logarithms $O(E)$ in absolute value, freeze two such slots.
+The window comparison above covers all the others, since their
+shifts are bounded above by $O(E)$. This matches all rows
+simultaneously. A row with high sum zero adds the same zero
+formal pair. A nonzero high sum decides the sign itself.
+
+In the remaining case, after passage to a subsequence, at most
+one remaining slot can have shift tending to positive infinity.
+This follows directly for fixed $E$, when every remaining shift
+is bounded above. For growing $E$ at most one remaining slot
+has logarithm bounded in absolute value by $O(E)$, and all
+others tend to zero in value. Any such single growing slot
+can be omitted and restored by dominance. We are now left with
+slots at fixed shifts or tending to zero. The contributions
+from the fixed shifts and the threshold either have nonzero
+limit, or vanish by a formal identity at the old point by
+independence, hence identically at the new points. In the latter
+rows match the signs of the sums of vanishing slots by keeping
+all within-base exponent differences and translating the two groups
+arbitrarily far down. This works by the same open interval argument,
+since \eqref{e:purge} rules out any new mixed zero. The same choices
+can be taken so small that the nonzero limits still decide all
+other rows. Zeros retain the full formal coefficients.
+In all cases this contradicts failure. Finally every old
+identity persists at the new point for those same shifts,
+and the converse for zeros follows from the matching assertion.
+\end{proof}
+
+For a rational marked ratio we shall keep the leading coefficients
+unchanged and use the identical shifts. We need one additional
+finiteness fact.
+\begin{lemma}\label{l:zero}
+Let $r>0$ be rational and $T$ a fixed real number. For at most
+four terms with fixed rational coefficients from $a^\Z,r b^\Z$,
+the equation
+\[
+                     T+\sum c_p P_p=0
+\]
+allows only finitely many formal pairs of total coefficients
+from the two bases.
+\end{lemma}
+\begin{proof}
+An effective version for rational $T$ follows from
+\cite[Lemma 3.1]{Centers} by stripping same-base zero subsums.
+Here is a second proof. If there is a solution then $T$ is
+rational. Split the equation
+into minimal zero subsums, omitting zero terms. A single-base
+subsum without $T$ contributes the zero pair. In every other
+subsum the powers have only finitely many possibilities. This
+follows from the $S$-unit theorem on nondegenerate equations
+\cite{ESS}, by dividing by one term. The ratios of all terms
+in the subsum belong to a finitely generated multiplicative
+group, and no further subsum vanishes. If $T$ occurs it fixes
+the common size. Otherwise a ratio of powers of opposite
+bases fixes both exponents by independence. This use of
+finiteness requires no effective list.
+\end{proof}
+
+\section{Which scales need anchors?}\label{s:marks}
+
+Assume every finite menu test passes. Take a sequence of tuples
+passing an increasing exhaustion. As in \cite[Section 3]{Two},
+pass to a diagonal subsequence such that all rational combinations
+of menu terms have eventual signs and all their ratios with
+eventually nonzero denominator have limits in the extended line.
+Identify eventually equal sequences. For a nonzero sequence $U$
+write $\scal(U)$ for its scale, identifying magnitudes with
+positive finite limiting ratio. Order scales increasingly, so
+$\scal(U)\below\scal(V)$ means $U/V\to0$. The original
+rational grids make bounded sequences in these spans eventually
+constant. The scale of $1$ is the bottom scale, denoted $0$.
+For a rational subspace $W$ write $\scal(W)$ for its set of
+nonzero elements' scales. A finite-dimensional subspace has
+only finitely many scales since representatives of distinct
+scales are independent.
+
+Whenever we use a new scale $i$, take anchors $A_i,B_i$ by
+taking both power floors of a positive representative at that
+scale. These are terms of the menu. Retain the same choice in
+all later uses of the scale. Take $A_0=B_0=1$. A power at a
+given scale in the sequence of terms is a fixed shift of the
+anchor in its base, by discreteness and the existence of the limit.
+In particular each outer power is a fixed shift at an original
+scale, or a constant.
+
+Let $V_0=\spn(1,x)$ and let $V_{j+1}$ adjoin both anchors at
+every scale of $V_j$, taking rational span. The scales of $V_0$
+are original. Start the marked set $\cM$ with all the scales
+of $V_3$. We use the fixed set of boundaries
+\[
+                         \cB=\scal(V_1).
+\]
+Make the following additions in \emph{decreasing} order of
+$b_0\in\cB$. At the step for $b_0$ and for each subset $I$
+of at most three already marked scales strictly above $b_0$,
+form
+\begin{align}
+ W&=V_1+\spn\{A_i,B_i:i\in I\},\label{e:W}\\
+ W^+&=W+\spn\{A_j,B_j:j\in\scal(W),\ j\le b_0\}.\label{e:Wplus}
+\end{align}
+Mark all scales of $W^+$ at or below $b_0$. No addition
+at this step or later will be above $b_0$. Thus the final
+marked set is finite and the rule holds also for subsets
+of the final marked set above $b_0$.
+
+Put
+\begin{equation}\label{e:space}
+ V=V_0+\spn\{A_i,B_i:i\in\cM\},\quad
+ \cS=\scal(V).
+\end{equation}
+Call the scales in $\cS\setminus\cM$ passive.
+They will have leading real coordinates, but no prescribed
+power anchors. We do \emph{not} iterate the rule on them.
+By the pure powers lemma \cite[Lemma 1.3]{Two}, the distinct
+anchors at all positive marked scales, together with $1$,
+are a basis of $V$. Indeed they span since they include
+all outer shifts. A nontrivial relation would force an
+unbounded power to be fixed or two same-base powers at
+different scales to have fixed exponent difference.
+
+\subsection{The cost of reaching a passive scale}\label{s:cost}
+
+We prove the linear observation responsible for the cutoff
+at four. It will be applied to individual tuples. A marked
+slot has value a rational multiple of its anchor in one base,
+or is constant at scale zero. The other slots, for this lemma,
+carry no value in $V$.
+
+\begin{lemma}[One gap has no descent]\label{l:gap}
+Suppose there are at most four slots, of which at most three
+are marked. Start with $D=V_0$ and absorb any marked slot whose
+scale belongs to $\scal(D)$, adjoining both anchors there to
+$D$, until no more can be absorbed. Then $\scal(D)\subseteq\cM$.
+Write $p_1,\ldots,p_q$ for the unabsorbed marked values.
+If a passive scale $g$ occurs in
+\begin{equation}\label{e:res}
+                       D+\spn(p_1,\ldots,p_q),
+\end{equation}
+let $G$ be the open gap between consecutive scales of $D$
+containing $g$, with no upper bound in the last gap. Then
+\begin{enumerate}
+\item at least two unabsorbed marked slots lie in $G$,
+\item every nonzero element of the span of the $p_i$ in $G$
+has scale in $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+After $j$ absorptions $D\subseteq V_j$, so all its scales
+are marked. If at most one marked slot remains, no passive
+scale can arise, since that slot has scale outside $\scal(D)$.
+Hence there have been at most one absorption, $D\subseteq V_1$,
+and $\scal(D)\subseteq\cB$.
+
+Choose a representation of an element of scale $g$ as in
+\eqref{e:res}. Discard any group of terms from a single
+$D$-gap whose sum is zero. Let $G'$ be the highest
+remaining gap with contributing slots. At least one such
+gap remains since $g$ is passive. The contribution from $D$
+cannot be at or above the upper endpoint of $G'$, or its
+scale would decide the answer. Write $b_0$ for the lower
+endpoint of $G'$ and $U$ for the nonzero sum from this gap.
+
+We claim $\scal(U)>b_0$. Otherwise at least two slots
+contribute to $U$ and at most one contributing slot is
+left in lower gaps. Use \eqref{e:W} for the scales of
+the slots in $U$. The sum of $U$ with the term from $D$
+belongs to $W$ and is zero or has scale at most $b_0$.
+If no other term occurs, its scale is marked by the rule.
+With one other slot its scale is also marked unless that
+slot meets the scale of this sum and a cancellation occurs.
+In this last case the slot is a fixed shift at a scale
+of $W$ at or below $b_0$, so the result belongs to $W^+$
+and its scale is again marked. In each case this contradicts
+the choice of $g$.
+
+Thus $U$ stays in $G'$, determines the resulting scale,
+and $G'=G$. It has at least two terms, since its scale
+is passive. Let $L$ be the span of \emph{all} unabsorbed
+marked values in $G$, and let $s$ count their distinct
+scales. The image of $L$ modulo scales at or below $b_0$
+has dimension at least $s+1$, witnessed by those scales
+and by $g$. If $s=1$, the original span has dimension
+at most two, since all values are shifts of the same
+two anchors. If $s\ge2$ its dimension is at most three,
+the total number of available marked slots. In either
+case there is no dimension left for a nonzero vector
+at or below $b_0$. The upper endpoint cannot be reached
+by addition. This proves both assertions.
+\end{proof}
+
+The argument is specific to the arity. With four marked
+slots one could see two scales, produce a third inside
+their gap, and still have a dimension available for a
+fourth scale below the gap. The lemma concerns all linear
+combinations on the indicated gap, so a single interference
+will free the group in every comparison of a clause.
+
+\section{One placement for all clauses}\label{s:placement}
+
+We construct successive actual models of $x$, still using
+the menu sequence as the source of signs. We distinguish
+the scale of a \emph{formal} expression in $V$, evaluated
+on the menu sequence, from its size on the new models.
+We first arrange that all relevant formal expressions have
+the correct scales even if some of their signs are changed.
+The changes of sign will be matched by using other shifts
+on the menu sequence.
+
+\subsection{The finite input at each scale}\label{s:input}
+
+Filter the span of the positive anchors by its scales. Its
+nonzero elements are unbounded since otherwise there would
+be a relation with $1$. Lift a rational basis from each
+successive quotient by smaller scales. In a quotient, the
+leading coefficient map after division by a positive
+representative embeds it $\Q$-linearly into $\R$.
+At a positive marked scale $i$ normalize by $A_i$, include
+it in the basis, and set $r_i=\lim B_i/A_i$. If $r_i$
+is irrational include $B_i$ as well, so the leading
+coordinates are $1,r_i,t$ as in Lemma~\ref{l:one}.
+For a rational $r_i$ we have
+\begin{equation}\label{e:defect}
+                         B_i=r_i A_i+E_i,
+\end{equation}
+with $E_i$ an exact expression in lower basis elements.
+At a passive scale normalize by any positive representative.
+Use the constant $1$ at zero.
+
+Here are the expressions we need. In addition to all outer
+tests, consider each clause, each subset of its slots
+and every assignment of this subset to marked scales.
+Write each assigned slot as an arbitrary integer shift of
+its base anchor at that scale, retaining only actual powers
+at zero. Omit the remaining terms. Include also the same expressions
+with the threshold set to zero. Call the resulting rows
+the \emph{marked rows}. There are infinitely many shifts
+but only finitely many threshold and slot types.
+
+Process the scales in decreasing order. At any scale, for every
+row whose higher contributions have vanished, we have a fixed
+incoming expression in $V$ and the contributions of the slots
+here and below. The incoming expression includes the original
+threshold, with any contributions from higher slots already
+added, and has scale at most the current one unless it is zero.
+If it starts above the highest occupied scale, treat it from
+its own scale downwards. At this scale inspect the leading
+evaluation, including the slots here. A nonzero leading evaluation
+ends the comparison. When it vanishes, add the local contributions
+to the incoming expression and pass this exact lower expression
+to the next scale.
+
+Only finitely many incoming expressions are possible by induction.
+At a rational positive marked scale, Lemma~\ref{l:zero} gives
+only finitely many total formal pairs in a zero. At an irrational
+one a zero is an identity, and the coefficients on the two anchors
+are individually determined by the incoming expression.
+There are no slots in a passive scale for these rows, and zero
+is the last scale. Thus this procedure gives fixed finite lists
+of leading tests at all positive scales, each allowing arbitrary
+shifts of at most four powers. Take them all together at a
+given assignment of the slots, including all rows that could
+arrive. Coefficients absent from a test are given weight zero.
+Available nonzero tests without any slots are included as well.
+
+At every positive irrational marked scale apply Lemma~\ref{l:one}
+to this list, taking a rational target $r_i^*$ and the new
+leading coefficients given by that lemma. At a rational one
+retain all coefficients and set $r_i^*=r_i$. At zero leave
+the actual constants and grid unchanged. In particular,
+vanishing at \emph{specified} shifts is preserved in both
+directions at all these scales. At passive scales keep the
+leading evaluations up to a common factor, chosen next.
+
+\paragraph{Passive scales.}
+At each positive passive scale $g$ use an auxiliary pair of
+grids with a positive rational ratio $r_g^*$ avoiding every
+center for the original coefficients on at most four slots.
+Such a ratio is supplied for instance by the selection in
+\cite[Section 2]{Centers} starting at any irrational ratio.
+The normalization size at this scale will be an auxiliary
+$a$-power. Multiply all the original leading values at $g$
+in these units by one positive real number $\theta_g$ such
+that the span of the resulting leading values has trivial
+intersection with $\Q$. Only countably many choices are
+forbidden. No power requirement was placed on these coordinates.
+A sum of slots at fixed shifts on the two auxiliary grids has
+a rational limiting coefficient. Hence it cannot cancel a
+nonzero incoming leading evaluation at this scale, and it
+can itself vanish only by separate cancellations on the
+two grids.
+
+\subsection{Actual powers and gaps}\label{s:actual}
+
+We state explicitly how we use the placement and tail results
+of \cite[Theorems 4.1 and 5.2]{Centers}. The finite input consists of the ordered
+positive scales in $\cS$, the fixed rational targets just
+chosen, the corrections \eqref{e:defect} at the originally
+rational marked scales, and the finite lists of coefficients
+of slot sums including all sublists. It includes no bounds on
+the shifts in the eventual tests. Write $S_i$ for the size at
+scale $i$, with $S_0=1$. When no positive scale occurs the
+outer values are all constant and work by testing fixed powers,
+so suppose there is at least one.
+
+There is a sequence of actual placements with these properties.
+\begin{enumerate}
+\item The successive ratios of sizes tend to infinity. At every
+positive scale, marked or passive, the placed $a$-power is $S_i$
+and the placed $b$-power divided by $S_i$ tends to $r_i^*$.
+Each rational correction \eqref{e:defect} holds up to an error
+$o(S_{\min})$, where $S_{\min}$ is the smallest positive
+scale size. Here positive refers to scale index, excluding zero.
+The lower expression is evaluated on the chosen basis, giving
+free coordinates their assigned leading values times their sizes,
+and using actual placed powers for basis anchors. The outer
+tuple uses the same fixed shifts as on the menu sequence.
+\item Suppose at most four powers lie strictly between consecutive
+scales in the sense that each divided by the lower size tends
+to infinity and each divided by the upper size tends to zero.
+Allow the top gap with no upper bound. For any listed sum of
+these powers, pass to a subsequence so all separate same-base
+cancellations are fixed. Either the sum vanishes by those
+cancellations or its absolute value divided by the lower size
+tends to infinity. In the latter case it stays strictly in
+the gap in this same sense.
+\end{enumerate}
+
+For clarity, the second property is obtained by letting the
+bridge margin tend to infinity \emph{after} fixing all targets.
+Use exclusion between the fixed-scale neighborhoods as in
+\cite{Centers}. For depths tending to infinity above the lower
+size but still within the increasing lower window, use the
+rational target there. The separation estimate for that fixed
+target beats any fixed multiple of the inverse power at large
+depth, and its equality exceptions have bounded depth. Require
+the actual ratio sufficiently close for each finite window,
+which the placement allows. There is no need for an upper
+bound on the correction offsets. Near the next scale only
+a fixed number of shifts below that scale are exceptional
+at a fixed rational target. They do not occur for powers
+strictly in the gap. At scale zero use the estimate for
+ratio one. The tail beyond the final finite protection is
+removed on the actual integer orbit by the density estimate
+of \cite{Centers}. Same-base cancellations are removed before
+using any of these bounds.
+
+The placements can also be made in the following form. At
+each stage the powers for positive scales are fixed shifts of
+\begin{equation}\label{e:template}
+                   a^n,\qquad b^{\lfloor n\log_b a\rfloor}.
+\end{equation}
+The phase $\{n\log_b a\}$ ranges over a positive length interval,
+and $n$ is above a lower cutoff. For the final infinite gap one
+may exempt a slot tuple whenever a sublist in one of the original
+rows, after deletion of same-base zero subsums until no
+such nonempty subsum remains, gives a mixed sum with both
+groups nonzero and
+\begin{equation}\label{e:exempt}
+      \text{largest participating $a$-power}>a^{n+F},
+                      \qquad |\text{sum}|\le K a^n .
+\end{equation}
+Here $F,K$ are positive integers fixed at that stage. They
+can be taken with the effective upper density cost from
+\cite{Centers} less than a tenth of the interval length.
+For nonexempt tuples the two placement properties apply
+uniformly, even if $n$ is chosen differently at every stage.
+Indeed use $K$ large enough for the required bridge margin
+times the top size in units of $a^n$ and $F$ from the last
+reserve. Take the cutoff large enough for the shifts,
+size ratios at the bottom, and any fixed lower bounds at
+this stage. This is the only extra uniformity used below.
+
+\subsection{Tracking a marked row}\label{s:track}
+Consider fixed shifts at marked scales, eventually genuine
+powers. For every resulting marked row the following facts hold.
+\begin{enumerate}
+\item A formally nonzero row of scale $i$ divided by $S_i$
+tends to the new leading evaluation there, which is nonzero.
+A formal zero is identically zero on the placements.
+\item Given any such tuple there are shifts on the original
+menu sequence for all its marked slots simultaneously which
+give the same eventual signs and the same scales of the
+nonzero rows. This includes all subrows obtained by omitting
+any slots.
+\end{enumerate}
+For the first assertion expand the row in the filtered basis.
+The bounded number of correction errors with fixed coefficients
+contributes $o(S_{\min})$. If a row is formally constant then
+all coefficients of the positive anchors cancel identically
+by independence, so no error is present. The same applies to
+zero. In every positive quotient the new leading evaluation
+is nonzero exactly when the original one is, by Section~\ref{s:input}.
+For the second assertion work downwards. Match all comparisons
+at each irrational marked scale by the single choice of shifts
+from Lemma~\ref{l:one}. A zero retains exactly its previous
+formal pair, so the incoming expression for each undecided row
+is unchanged. At the other marked scales use the same shifts.
+There are no slots to move at passive scales. Induction proves
+both claims. All old shifts obtained this way are fixed menu
+terms, even if the fixed integers are very large.
+
+
+\section{Why the unmarked powers can move}\label{s:free}
+
+\begin{lemma}[Moving a group in a gap]\label{l:move}
+Let a gap have endpoints among the scales of $V$, allowing an
+infinite upper endpoint. Use the power floors of a positive
+representative to supply both anchors at the lower endpoint
+if it is passive. Suppose a group of at most four
+new powers lies strictly in the gap, and every listed linear
+combination of these slots alone is either zero by separate
+same-base cancellations or has magnitude strictly in that
+gap. After passing to a subsequence, all the signs of those
+combinations can be reproduced on the menu sequence by fixed
+shifts of the lower anchors, retaining all zeros. Every
+nonzero combination may be required to have magnitude at
+least an arbitrarily large fixed multiple of the lower
+anchor there, and every power and combination is negligible
+compared to the upper scale when present.
+\end{lemma}
+\begin{proof}
+Pass to a subsequence with constant signs, and take a single
+tuple from it. Keep the exponent differences within each base
+from that tuple. The zero sums then hold for all common
+translations of each base. Every nonzero sum imposes a strict
+condition on the relative size of the two groups, and the
+original choice gives an open interval satisfying all these
+conditions. Using the limiting ratio at the lower endpoint
+on the menu sequence, take two fixed shifts meeting a compact
+subinterval in the open interval, both shifts as large as
+desired. This follows from density of the irrational rotation
+even after omitting any initial segment. Nonzero sums scale
+up without bound in units of the lower anchor. For one base
+just shift upwards. All shifts are fixed before using the
+menu sequence, so remain below the upper endpoint in the
+claimed sense.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:menu}]
+If there are arbitrarily late failures under the uniform
+exemptions of Section~\ref{s:actual}, take failures at a
+sequence of stages tending to infinity. Outer signs already
+hold by Section~\ref{s:track}. Thus we can fix a failing
+clause and take a nonexempt tuple of at most four powers at
+each of these stages. The $n$ in \eqref{e:template} may
+depend on the stage. Take subsequences for all slot ratios
+to the finitely many sizes, all needed comparisons and all
+patterns of separate cancellations.
+
+Each slot is at one scale of $\cS$, with a fixed integer
+shift of its corresponding placed power, or is strictly
+in a gap of $\cS$. Indeed in the former case the ratios are
+bounded above and below, so the possible shifts form a
+finite list. At zero keep only actual powers. Call the slots
+at marked scales marked, those at passive scales passive,
+and the remaining ones intervening. Denote the formal values
+of the marked slots in $V$ by $p_i$.
+
+Group the intervening slots in each gap of $\cS$.
+Section~\ref{s:actual} gives the hypotheses of
+Lemma~\ref{l:move} concerning their sums, including the
+top gap for this nonexempt tuple. A group of passive slots at
+a particular $g$ has every nonzero sum at that scale and every
+zero sum separate by base, by the choice of $r_g^*$.
+We can deal immediately with the case of all slots marked,
+by Section~\ref{s:track}. Otherwise at most three slots are
+marked. Put
+\[
+                      L=V_0+\spn\{p_i:i\text{ marked}\}.
+\]
+
+\paragraph{No passive slot lies at a scale of $L$.}
+In this case the scale of every nonzero marked row is
+distinct from every occupied passive scale. Its magnitude
+cannot be comparable with a nonzero intervening group sum
+either. To move the other slots, use the scales of $L$
+as boundaries. The original scales are included. A boundary
+need not be marked, but the two floors of a positive
+representative are menu terms there as well, which is all
+that is required for the lower shifts in Lemma~\ref{l:move}.
+More explicitly, in a gap of $\scal(L)$ put together the
+passive slots and intervening slots in it. Their nonzero
+group sums at different passive scales and in the different
+gaps of $\cS$ are separated in size. The largest nonzero
+part decides their sum, while a zero is separate by base.
+Thus the lemma applies in this larger gap using the indicated
+floors as anchors. Its proof uses only the two comparable
+floors and the strict separation of endpoints in the original
+sequence.
+
+Match the marked rows first by Section~\ref{s:track}. Their
+nonzero scales on the menu sequence are the same as before.
+Place each of the other groups by the lemma, choosing all
+nonzero sums to dominate the finitely many matched rows at
+its lower endpoint. A higher endpoint, or any row above,
+dominates automatically. In particular the largest contribution
+decides each row with its required sign, even after the moves.
+This gives a fixed menu tuple with the failing sign vector.
+
+\paragraph{Some passive slot lies at a scale $g$ of $L$.}
+Absorb the marked slots as in Lemma~\ref{l:gap}. The space
+in \eqref{e:res} contains $L$, since every absorbed value
+is in $D$. The lemma therefore gives a gap $G$ of $D$
+containing $g$, with at least two unabsorbed marked slots.
+Consider \emph{all} slots in this gap, including the passive
+slot at $g$. There are at least three.
+
+We verify the hypotheses of Lemma~\ref{l:move} for this
+whole group. For any slot sum within $G$, the part from the
+marked slots alone is either formally zero or has scale in $G$
+by Lemma~\ref{l:gap}. Here include slot sums without the
+original threshold among the tracked rows in Section~\ref{s:input},
+as can always be done by adding them to the finite list.
+A formal zero is separate by base by independence of the
+anchors. A nonzero marked part retains its scale on the
+placements by Section~\ref{s:track}. If it meets a passive
+sum at that same scale, the two cannot cancel at leading
+order, since the nonzero marked coefficient belongs to
+the span scaled by $\theta_g$ at that passive scale,
+whereas the passive sum has rational coefficient.
+This argument applies at every passive scale, with its own
+chosen multiplier. All other parts are separated in size,
+including every nonzero sum from an intervening gap.
+Consequently the entire sum is either zero by separate
+same-base cancellations or has magnitude strictly inside $G$.
+
+There is at most one slot outside $G$. If it was absorbed,
+use the matching of Section~\ref{s:track} on that slot
+and all thresholds. The resulting nonzero rows retain
+their scales in $\scal(D)$. Otherwise use just the outer
+thresholds, and if there is an outside slot, it lies in
+a different gap of $D$. Indeed there were then no absorbed
+slots and $\scal(D)$ consists of original marked scales,
+at which any slot would have been absorbed. That single
+slot can be placed in its own gap by the same lemma.
+Move the whole group in $G$ as one unit. All nonzero group
+sums can dominate the comparisons at their lower endpoints
+and stay below the next scale. Thus all signs again occur
+together at a fixed tuple of menu terms.
+
+Both cases contradict eventual success at every fixed menu
+tuple. We have proved that at all sufficiently late stages
+every nonexempt tuple passes. The density bound gives actual
+$n$ with no exemptions, by equidistribution. At any such $n$
+above the cutoff all clauses hold. Necessity of finite testing
+follows by evaluating menu terms at a genuine witness.
+\end{proof}
+
+
+\section{Infinitude and effectivity}\label{s:effective}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Decision follows from Theorem~\ref{t:menu} and the initial
+reduction. For the infinitude assertion it suffices first to
+test unboundedness of a distinguished outer power. One can
+semidecide boundedness by searching for a bound using decision.
+For the other direction, if the power can be arbitrarily large,
+use a sequence of genuine solutions escaping in that coordinate
+in the proof of Theorem~\ref{t:menu}. The proof supplies a
+template \eqref{e:template} with the distinguished slot a
+nonconstant shift. It holds at all large $n$ in an interval
+of phases except for the exemptions \eqref{e:exempt}. The latter
+cost less than a tenth of the interval in upper density.
+
+These certificates can be searched without computing the
+limiting scales or any of the nonconstructive choices in
+the proof. Guess the constant slots, the shifts, a starting
+$n_0$, integers $F,K$ and an open interval with rational
+endpoints in the coordinate $b^{-\{n\log_b a\}}$. Require a
+nonconstant shift for the distinguished slot. Use a slightly smaller interval if needed, verifying that the
+upper density bound from \cite{Centers} costs less than
+half its phase length. This strict comparison is semidecidable
+using a rational upper choice of the effective constant there.
+The test for a nonexempt failure is existential power arithmetic.
+Use $A\in\pp_a,B\in\pp_b$ with $A\ge a^{n_0}$ and
+$B\le A<bB$ so that $B/A$ is the phase coordinate. All
+template shifts are fixed rational multiples of these powers.
+Ensure $n_0$ large enough for their exponents to be nonnegative.
+The exemption is a finite Boolean combination of linear
+comparisons. Try each mixed sublist directly, require every
+nonempty same-base subsum of it to be nonzero and compare its
+largest $a$-power with $a^F A$ and its absolute sum with $K A$. Thus one can decide the
+required absence of a nonexempt failure by \cite{KLNOW}.
+The guessed certificate implies unboundedness by the density
+estimate. It gives a computable family of witnesses on a set
+of effectively positive lower density, as in
+\cite[Theorem 6.1]{Two}.
+
+For each ordinary outer coordinate, impose a new existential
+power as a lower bound in either sign and apply the same
+procedure through the initial reduction. If any direction
+is unbounded, the solutions are infinite. If all are bounded,
+decision finds a finite box containing the solutions. Test
+each tuple in it by existential decision for a violation.
+\end{proof}
+
+\paragraph{Where the argument stops.}
+Two uses of four are worth separating. At one scale, two
+moderate substitutions leave at most two slots to transport
+on arbitrarily small grids. Globally, an interference with
+a passive scale leaves at most three marked powers. These
+uses require different hypotheses. A count of comparisons
+within a clause by itself gives neither reduction. The
+five-power register in \cite{Five} shows that an unconditional
+extension to one more slot is impossible.
+
+\paragraph{Exact checks.}
+The companion \path{check_four_challenges.py} checks the
+finite marking argument on $27{,}826$ tuples in filtered
+rational spaces. There are $204$ occurrences of a passive
+scale, $132$ with a group of two marked slots and $72$ with
+three. A separate example needs the lower anchor in
+\eqref{e:Wplus}. Another shows why the dimension count can
+fail at four marked slots and one passive slot. Exact checks for the two shifts
+inside a window, their simultaneous transport and the
+arithmetic of the centers accompany the respective inputs.
+The subsequence and decision conclusions use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Two}\emph{Two universal integers in arithmetic with two
+power predicates}, \path{two-challenges.tex}.
+\bibitem{Three}\emph{Three universal integers in arithmetic with
+two power predicates}, \path{three-challenges.tex}.
+\bibitem{Five}\emph{Five power challenges suffice},
+\path{five-challenges.tex}.
+\bibitem{Transport}\emph{Moving a pair of power grids through a
+prescribed ratio}, \path{transport.tex}.
+\bibitem{Window}\emph{Two powers inside a window of comparisons},
+\path{four-window.tex}. This uses the homogeneous comparison
+theorems of \cite{Transport}.
+\bibitem{Centers}\emph{Four summands and the placement of power
+scales}, \path{four-centers.tex}.
+\bibitem{KLNOW} T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine and
+J. Worrell, \emph{On the Decidability of Presburger
+Arithmetic Expanded with Powers},
+\href{https://arxiv.org/abs/2407.05191v2}{arXiv:2407.05191v2}.
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+Linear equations in variables which lie in a multiplicative group,
+\emph{Ann. of Math.} (2) \textbf{155} (2002), 807--836.
+\end{thebibliography}
+\end{document}
