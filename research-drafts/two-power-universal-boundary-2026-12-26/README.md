@@ -1,5 +1,7 @@
 # Two-power universal boundary — research drafts, 26 December 2026 UTC
 
+**Research programme: Jason Gray and Nick Etz (Eidetic Arithmetic).** The current attribution-only edition of the manuscript PDFs has a visible credit line and author metadata on the first page; the TeX bylines were updated, preserving the original acknowledgments. The underlying proofs and checks are unchanged. [Prior exact public edition](https://github.com/eidetic-arithmetic/one-power-witness/tree/65cf9404f73ef6aadd94d794f0a772716605ac05/research-drafts/two-power-universal-boundary-2026-12-26) and [source identity register](SOURCE-BLOBS.tsv) preserve the original source; [credited file hashes](CREDIT-EDITION.tsv) distinguish these attribution edits. PDFs retain their original typeset contents with an additional credit line, not a new LaTeX build.
+
 A dated continuation of the two-power definability and decision program. The root paper gives a one-outer-power hardness construction; this draft collection claims a **sharp quantifier boundary**, including that single-witness problem. All statements below are research drafts, not independently certified theorems.
 
 ## 26 December continuation: exact witness budgets
